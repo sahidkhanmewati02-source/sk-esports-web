@@ -49,3 +49,43 @@
 .wish-signoff small{font-size:8px;letter-spacing:.2em;color:#b9a36b}
 @media(max-width:600px){.wish-main{padding-top:38px}.wish-intro{padding-bottom:25px}.wish-intro h1{font-size:clamp(45px,12vw,65px)}.wish-intro .lead{font-size:13px}.wish-yearline{font-size:8px;letter-spacing:.12em}.builder-head{align-items:flex-start}.builder-head h2{font-size:29px}.builder-chip{font-size:8px}.wish-input-row{flex-direction:column}.wish-input-row .btn{width:100%}.premium-wish{margin-top:22px}.wish-actions .btn{min-width:calc(50% - 6px);font-size:11px;padding:10px 8px}.wish-card-footer{margin-top:20px}}
 @media print{body.wish-page{background:#fff!important;color:#111!important}.site-header,.wish-intro,.builder-head,.wish-builder label,.wish-input-row,.wish-hint,.wish-actions,.wish-signoff,.footer{display:none!important}.wish-main{width:100%;padding:0;margin:0}.wish-builder{padding:0;border:0;box-shadow:none;background:white}.premium-wish{margin:0 auto;width:100%;max-width:760px;min-height:520px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wish-card-brand,.wish-card-footer strong{color:#fff}}
+
+
+/* White and gold visual refresh */
+:root{--bg:#f7f8fb;--panel:#fff;--panel2:#fff;--text:#172033;--muted:#667085;--cyan:#176b87;--gold:#b88925;--line:#e4e7ec}
+body{background:var(--bg);color:var(--text)}
+.site-header{background:#ffffffed;border-bottom-color:var(--line)}
+.nav a:hover,.nav a.active{color:var(--gold)}
+.menu-toggle{color:var(--text);border-color:var(--line)}
+.hero p,.lead,.hero-note,.muted{color:var(--muted)}
+.eyebrow{color:var(--cyan)}
+.card{background:#fff;border-color:var(--line);box-shadow:0 12px 32px #1018280d}
+.card p,.card li{color:var(--muted)}
+.outline{border-color:#cbd2dc;color:var(--text);background:#fff}
+.primary{background:var(--gold);color:#fff}
+.tag{border-color:#d7c28e;color:#8b681d}
+.map-card{border-color:var(--line)}
+.feature-banner{border-color:#e4d5ad;background:linear-gradient(120deg,#fffdf7,#fff)}
+.feature-banner h2{color:var(--gold)}
+.page .card{background:#fff}
+.notice{border-color:#e4d5ad;background:#fffdf7}
+.footer{background:#fff;border-top-color:var(--line);color:var(--muted)}
+input,textarea,select{background:#fff;color:var(--text);border-color:#d0d5dd}
+.wish-page{background:#f7f8fb}
+.wish-intro .eyebrow{background:#fffaf0;border-color:#e4d5ad;color:#8b681d}
+.wish-kicker,.wish-intro .lead,.wish-hint,.wish-signoff p{color:#667085}
+.wish-intro h1 span{background:linear-gradient(100deg,#9b741f,#d4ad53 55%,#806018);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wish-yearline,.wish-ornament,.signoff-star{color:#9b741f}
+.wish-builder{background:#fff;border-color:var(--line);box-shadow:0 12px 32px #1018280d}
+.wish-builder label{color:var(--text)}
+.builder-chip{color:#806018;border-color:#e4d5ad}
+.premium-wish{background:radial-gradient(ellipse at 50% 0%,#fff4d8,transparent 55%),linear-gradient(145deg,#fff,#fbfaf6 58%,#fff);border-color:#c6a65c;box-shadow:inset 0 0 0 4px #d9b96712,0 8px 24px #1018280a}
+.card-corner,.mini-mark,.wish-card-footer span,.wish-signoff h2 span{color:#9b741f}
+.wish-card-brand{color:#5b481d}.wish-card-brand small{color:#667085}
+.mini-mark{border-color:#b18a36}
+.wish-card-overline{color:#667085}
+.premium-wish h2{color:#172033}.premium-wish h2 span{color:#b18a36}
+.wish-recipient{color:#806018!important}.wish-message{color:#475467!important}
+.wish-card-footer strong{color:#5b481d}.wish-signoff h2{color:#172033}
+@media(max-width:760px){.nav{background:#fff}}
+@media print{.premium-wish{background:#fff!important}}
