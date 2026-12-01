@@ -15,6 +15,9 @@ if (!configured) {
   $("postForm").addEventListener("submit", savePost);
   $("resetPost").addEventListener("click", resetForm);
   $("refreshPosts").addEventListener("click", loadPosts);
+  $("linkForm").addEventListener("submit", saveLink);
+  $("resetLink").addEventListener("click", resetLinkForm);
+  $("refreshLinks").addEventListener("click", loadLinks);
   supabase.auth.onAuthStateChange((_event, session) => session ? showDashboard(session.user) : showLogin());
   checkSession();
 }
@@ -87,4 +90,32 @@ async function deletePost(p){
  const {error}=await supabase.from("site_posts").delete().eq("id",p.id);
  if(error){message("postMessage","Delete failed: "+error.message);return;}
  message("postMessage","Post deleted.");loadPosts();
+}
+
+async function saveLink(e){
+ e.preventDefault();message("linkMessage","Saving link…");
+ const title=val("linkTitle"),url=val("linkUrl");
+ try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw new Error("Only http/https links are allowed.");}catch(err){message("linkMessage","Enter a valid full URL starting with https://");return;}
+ const payload={title,url,category:val("linkCategory"),status:val("linkStatus"),updated_at:new Date().toISOString()};
+ const id=val("linkId");
+ const result=id?await supabase.from("site_links").update(payload).eq("id",id):await supabase.from("site_links").insert(payload);
+ if(result.error){message("linkMessage","Save failed: "+result.error.message);return;}
+ message("linkMessage","Link saved successfully.");resetLinkForm();loadLinks();
+}
+function resetLinkForm(){$("linkForm").reset();$("linkId").value="";$("saveLink").textContent="Save link";}
+async function loadLinks(){
+ $("linksList").textContent="Loading links…";
+ const {data,error}=await supabase.from("site_links").select("id,title,url,category,status,created_at").order("created_at",{ascending:false});
+ if(error){$("linksList").textContent="Could not load links: "+error.message+" — run the Link Manager SQL setup first.";return;}
+ $("linksList").replaceChildren();
+ if(!data.length){$("linksList").textContent="No links added yet.";return;}
+ data.forEach(link=>{
+  const row=document.createElement("div");row.className="admin-post";
+  const info=document.createElement("div"),title=document.createElement("strong");title.textContent=link.title;
+  const meta=document.createElement("p");meta.textContent=link.category+" • "+link.status+" • "+link.url;info.append(title,meta);
+  const actions=document.createElement("div");actions.className="admin-actions";
+  const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>{ $("linkId").value=link.id;$("linkTitle").value=link.title;$("linkUrl").value=link.url;$("linkCategory").value=link.category;$("linkStatus").value=link.status;$("saveLink").textContent="Update link";$("linkManager").scrollIntoView({behavior:"smooth"});});
+  const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this link?"))return;const {error}=await supabase.from("site_links").delete().eq("id",link.id);if(error){message("linkMessage","Delete failed: "+error.message);return;}loadLinks();});
+  actions.append(edit,del);row.append(info,actions);$("linksList").append(row);
+ });
 }
