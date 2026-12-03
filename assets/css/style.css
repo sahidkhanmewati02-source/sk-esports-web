@@ -145,3 +145,15 @@ input,textarea,select{background:#fff;color:var(--text);border-color:#d0d5dd}
 .ad-slot div{font-size:12px;opacity:.7}
 .footer-links{display:inline-flex;gap:14px;margin-left:12px}
 .footer-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Advertising placement placeholders — replace with approved network ad units */
+.ad-top-strip{display:flex;justify-content:center;align-items:center;min-height:42px;padding:7px 14px;background:#fff8e8;border-bottom:1px solid #eadbb8;color:#8a6b2d;font-size:10px;font-weight:800;letter-spacing:.12em;text-align:center}
+.ad-top-strip span{display:inline-block;margin-right:8px;color:#9a762e}
+.ad-inline-slot{display:flex;min-height:112px;margin:22px auto;padding:12px;max-width:1120px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px dashed #d8c79e;border-radius:10px;background:#fffdf7;color:#8b7547;text-align:center;font-size:11px}
+.ad-inline-slot strong,.ad-bottom-banner strong{font-size:9px;letter-spacing:.16em;color:#a17b2e}
+.ad-inline-slot small,.ad-bottom-banner small{font-size:10px;color:#929292}
+.ad-bottom-banner{position:fixed;left:0;right:0;bottom:0;z-index:30;min-height:68px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e4d5ad;box-shadow:0 -5px 22px #10182814;color:#8b7547;text-align:center;font-size:11px}
+body{padding-bottom:82px}
+@media(min-width:761px){.ad-top-strip{min-height:34px}.ad-bottom-banner{min-height:58px}body{padding-bottom:70px}}
+@media(max-width:600px){.ad-inline-slot{margin:16px 0;min-height:96px}.ad-bottom-banner{min-height:62px}}
