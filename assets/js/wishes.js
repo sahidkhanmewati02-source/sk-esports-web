@@ -9,7 +9,7 @@ function render(){
  const filtered=posts.filter(p=>(category==="all"||categoryOf(p)===category)&&(p.title+" "+(p.content||"")).toLowerCase().includes(q));
  root.replaceChildren();
  if(!filtered.length){const empty=document.createElement("div");empty.className="wishes-empty";empty.textContent="No wishes found. Try another search or category.";root.append(empty);return;}
- filtered.forEach(p=>{
+ filtered.forEach((p,index)=>{
   const card=document.createElement("article");card.className="wish-post";
   if(p.image_url){const img=document.createElement("img");img.src=p.image_url;img.alt=p.title;img.loading="lazy";card.append(img);}
   const body=document.createElement("div");body.className="wish-post-body";
@@ -21,7 +21,7 @@ function render(){
   const actions=document.createElement("div");actions.className="wish-post-actions";
   const share=document.createElement("button");share.type="button";share.textContent="Share ↗";share.addEventListener("click",()=>{const msg=p.title+"\n"+(p.content||"")+"\n"+location.href;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");});
   const copy=document.createElement("button");copy.type="button";copy.textContent="Copy text";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(p.title+"\n"+(p.content||""));copy.textContent="Copied!";}catch{copy.textContent="Copy unavailable";}});
-  actions.append(share,copy);body.append(actions);card.append(body);root.append(card);
+  actions.append(share,copy);body.append(actions);card.append(body);root.append(card);if(index===2&&filtered.length>3){const ad=document.createElement("aside");ad.className="ad-inline-slot wishes-feed-ad";ad.setAttribute("aria-label","Advertisement");const label=document.createElement("strong");label.textContent="ADVERTISEMENT";const note=document.createElement("small");note.textContent="Wishes feed ad placement";ad.append(label,note);root.append(ad);}
  });
 }
 if(ready){const client=createClient(cfg.url,cfg.anonKey);const {data,error}=await client.from("site_posts").select("id,title,content,image_url,created_at").eq("status","published").eq("post_type","announcement").order("created_at",{ascending:false});if(error){root.textContent="Wishes are temporarily unavailable. Please try again later.";}else{posts=data||[];render();}}
