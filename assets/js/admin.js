@@ -59,7 +59,7 @@ async function savePost(e){
   if(error){message("postMessage","Media upload failed: "+error.message);return;}
   imageUrl=supabase.storage.from("site-media").getPublicUrl(path).data.publicUrl;
  }
- const payload={title:val("postTitle"),content:val("postContent"),post_type:"announcement",status:val("postStatus"),image_url:imageUrl,video_url:null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString()};
+ const payload={title:val("postTitle"),content:val("postContent"),post_type:"announcement",status:val("postStatus"),image_url:imageUrl,video_url:val("videoUrl")||null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString()};
  const id=val("postId");
  const result=id?await supabase.from("site_posts").update(payload).eq("id",id):await supabase.from("site_posts").insert({...payload,created_by:userData.user.id});
  if(result.error){message("postMessage","Save failed: "+result.error.message);return;}
@@ -67,7 +67,7 @@ async function savePost(e){
 }
 async function loadPosts(){
  $("postsList").textContent="Loading posts…";
- const {data,error}=await supabase.from("site_posts").select("id,title,content,status,created_at,image_url").eq("post_type","announcement").order("created_at",{ascending:false});
+ const {data,error}=await supabase.from("site_posts").select("id,title,content,status,created_at,image_url,video_url").eq("post_type","announcement").order("created_at",{ascending:false});
  if(error){$("postsList").textContent="Could not load posts: "+error.message;return;}
  $("postsList").replaceChildren();
  if(!data.length){$("postsList").textContent="No creative posts yet. Create your first post above.";return;}
@@ -75,7 +75,7 @@ async function loadPosts(){
   const row=document.createElement("div");row.className="admin-post";
   const info=document.createElement("div"),title=document.createElement("strong");title.textContent=post.title;
   const meta=document.createElement("p");meta.textContent=post.status+" • "+new Date(post.created_at).toLocaleString();info.append(title,meta);
-  if(post.image_url){const img=document.createElement("img");img.className="admin-preview";img.src=post.image_url;img.alt=post.title;info.append(img);}
+  if(post.image_url){const img=document.createElement("img");img.className="admin-preview";img.src=post.image_url;img.alt=post.title;info.append(img);}if(post.video_url){const video=document.createElement("p");video.textContent="Video: "+post.video_url;info.append(video);}
   const actions=document.createElement("div");actions.className="admin-actions";
   const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>editPost(post));
   const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",()=>deletePost(post));
@@ -84,7 +84,7 @@ async function loadPosts(){
 }
 function editPost(p){
  $("postId").value=p.id;$("postStatus").value=p.status;$("postTitle").value=p.title||"";$("postContent").value=p.content||"";
- $("imageUrl").value=p.image_url||"";$("imageFile").value="";$("formHeading").textContent="EDIT CREATIVE POST";$("savePost").textContent="Update creative post";
+ $("imageUrl").value=p.image_url||"";$("videoUrl").value=p.video_url||"";$("imageFile").value="";$("formHeading").textContent="EDIT CREATIVE POST";$("savePost").textContent="Update creative post";
  $("postForm").scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function deletePost(p){
