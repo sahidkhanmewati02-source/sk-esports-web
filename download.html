@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fb">
+<meta name="description" content="Download the official SK ESPORTS BGMI tournament Android app. Latest version 1.0.0.">
+<meta property="og:title" content="SK ESPORTS — Official App Download">
+<meta property="og:description" content="Get the official SK ESPORTS BGMI tournament app for Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sahidkhanmewati02-source.github.io/sk-esports-web/download.html">
+<title>Download SK ESPORTS App | Official</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html"><span class="brand-mark">SK</span><span>SK <b>ESPORTS</b><small>OFFICIAL BGMI APP</small></span></a>
+<button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav class="nav"><a href="index.html">Home</a><a href="updates.html">Updates</a><a href="wish.html">Wishes</a><a href="guide.html">Guide</a><a class="active" href="download.html">Download App</a></nav>
+</header>
+<main class="wrap page download-page">
+<section class="download-hero">
+<div class="download-emblem"><span>SK</span></div>
+<div class="eyebrow">OFFICIAL ANDROID APPLICATION</div>
+<h1>SK <span>ESPORTS</span></h1>
+<p class="lead">Your BGMI custom tournament community. Download the official app and stay ready for your next match.</p>
+<div class="download-version"><span>VERSION 1.0.0</span><i></i><span>ANDROID APK</span><i></i><span>58.7 MB</span></div>
+<a class="btn primary download-main-btn" href="https://github.com/Sahidkhanmewati02-source/sk-esports-app/releases/download/v1.0.0/app-release.apk" download="SK-ESPORTS-v1.0.0.apk">⬇ &nbsp; DOWNLOAD OFFICIAL APK</a>
+<p class="download-safe">Official release • Published 3 December 2026</p>
+</section>
+<section class="download-details cards two">
+<article class="card"><div class="eyebrow">WHAT'S INCLUDED</div><h2>YOUR TOURNAMENT HUB</h2><ul><li>Solo, Duo and Squad tournament registration</li><li>Main Wallet and Bonus Wallet</li><li>Deposit and withdrawal requests</li><li>Match updates and room details</li></ul></article>
+<article class="card"><div class="eyebrow">INSTALLATION</div><h2>HOW TO INSTALL</h2><ol><li>Tap Download Official APK.</li><li>Open the downloaded APK file.</li><li>If prompted, allow installation from your browser or file manager.</li><li>Tap Install, then open SK ESPORTS.</li></ol></article>
+</section>
+<section class="card download-share">
+<div class="eyebrow">SHARE WITH YOUR SQUAD</div><h2>INVITE YOUR TEAM</h2>
+<p>Share this official SK ESPORTS download page with friends and teammates.</p>
+<div class="actions">
+<a class="btn outline" href="https://wa.me/?text=Download%20the%20official%20SK%20ESPORTS%20app%3A%20https%3A%2F%2Fsahidkhanmewati02-source.github.io%2Fsk-esports-web%2Fdownload.html" target="_blank" rel="noopener">WhatsApp ↗</a>
+<a class="btn outline" href="https://t.me/share/url?url=https%3A%2F%2Fsahidkhanmewati02-source.github.io%2Fsk-esports-web%2Fdownload.html&text=Download%20the%20official%20SK%20ESPORTS%20app" target="_blank" rel="noopener">Telegram ↗</a>
+<button class="btn outline" id="copyDownloadLink" type="button">Copy page link</button>
+</div><p class="download-copy-status" id="copyStatus" aria-live="polite"></p>
+</section>
+<p class="download-footnote">Only install APK files shared through official SK ESPORTS channels. Android may ask you to confirm installation from your browser or file manager.</p>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>© <span data-year></span> SK ESPORTS</span><span>Play fair. Respect every player.</span></div></footer>
+<script src="assets/js/main.js"></script>
+<script>
+const copyButton=document.getElementById('copyDownloadLink');
+const copyStatus=document.getElementById('copyStatus');
+copyButton?.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(location.href);copyStatus.textContent='Download page link copied!';}
+ catch(e){copyStatus.textContent='Copy not available. Please copy the page address from your browser.';}
+});
+</script>
+</body>
+</html>
