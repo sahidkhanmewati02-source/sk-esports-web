@@ -157,3 +157,10 @@ input,textarea,select{background:#fff;color:var(--text);border-color:#d0d5dd}
 body{padding-bottom:82px}
 @media(min-width:761px){.ad-top-strip{min-height:34px}.ad-bottom-banner{min-height:58px}body{padding-bottom:70px}}
 @media(max-width:600px){.ad-inline-slot{margin:16px 0;min-height:96px}.ad-bottom-banner{min-height:62px}}
+
+/* Larger above-the-fold ad area so it is visible immediately on page entry */
+.ad-top-strip{min-height:118px;padding:18px 14px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#fffdf7;border-bottom:1px solid #e5d7b7;color:#8b7547;font-size:11px;text-align:center}
+.ad-top-strip strong,.ad-top-strip span{font-size:10px;letter-spacing:.16em;color:#a17b2e}
+.ad-top-strip small{font-size:11px;color:#929292}
+.ad-inline-slot{min-height:150px;margin:24px auto}
+@media(max-width:600px){.ad-top-strip{min-height:110px}.ad-inline-slot{min-height:125px;margin:18px auto}}
