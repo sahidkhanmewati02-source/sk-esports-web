@@ -164,3 +164,15 @@ body{padding-bottom:82px}
 .ad-top-strip small{font-size:11px;color:#929292}
 .ad-inline-slot{min-height:150px;margin:24px auto}
 @media(max-width:600px){.ad-top-strip{min-height:110px}.ad-inline-slot{min-height:125px;margin:18px auto}}
+
+/* Auto-detected social link logos */
+.link-brand-icon{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:10px}
+.link-preview{display:flex;align-items:center;gap:8px;margin-top:9px;color:#667085;font-size:12px}
+.social-links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.social-link-card{display:flex;align-items:center;gap:13px;padding:16px;background:#fff;border:1px solid #e4e7ec;border-radius:12px;color:#202938;box-shadow:0 6px 18px #1018280a;transition:transform .2s,box-shadow .2s}
+.social-link-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px #10182814}
+.social-link-icon{width:34px;height:34px;object-fit:contain;flex:0 0 34px}
+.social-link-copy{display:flex;flex-direction:column;min-width:0;flex:1}
+.social-link-copy strong{font-size:14px;overflow-wrap:anywhere}
+.social-link-copy small{font-size:10px;color:#8a8f98;margin-top:3px}
+.social-link-arrow{font-weight:900;color:#a77b25}
