@@ -89,3 +89,25 @@ input,textarea,select{background:#fff;color:var(--text);border-color:#d0d5dd}
 .wish-card-footer strong{color:#5b481d}.wish-signoff h2{color:#172033}
 @media(max-width:760px){.nav{background:#fff}}
 @media print{.premium-wish{background:#fff!important}}
+
+/* Official APK download page */
+.download-page{max-width:920px}
+.download-hero{text-align:center;padding:30px 12px 45px}
+.download-emblem{width:88px;height:88px;margin:0 auto 22px;border:2px solid var(--gold);border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#fff8e8);box-shadow:0 12px 30px #10182812;transform:rotate(-4deg)}
+.download-emblem span{font-family:'Barlow Condensed',Impact,sans-serif;font-size:47px;font-weight:900;color:var(--gold);transform:rotate(4deg)}
+.download-hero h1{font-size:clamp(58px,10vw,88px);margin:12px 0;color:var(--text)}
+.download-hero h1 span{color:var(--gold)}
+.download-hero .lead{margin:0 auto;max-width:620px}
+.download-version{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:24px auto;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em}
+.download-version i{width:4px;height:4px;background:var(--gold);border-radius:50%}
+.download-main-btn{min-height:58px;padding:15px 28px;font-size:15px;box-shadow:0 10px 24px #b8892528}
+.download-safe{font-size:11px;color:var(--muted);margin-top:13px}
+.download-details{margin:8px 0 22px}
+.download-details .card h2,.download-share h2{font-size:31px;margin:9px 0}
+.download-details ol,.download-details ul{padding-left:20px;margin-bottom:0}
+.download-share{text-align:center}
+.download-share .actions{justify-content:center}
+.download-share .actions .btn{min-width:130px}
+.download-copy-status{min-height:20px;color:var(--cyan);font-size:12px}
+.download-footnote{text-align:center;color:var(--muted);font-size:11px;max-width:650px;margin:24px auto 0}
+@media(max-width:600px){.download-hero{padding:10px 0 32px}.download-main-btn{width:100%;font-size:13px;padding:12px}.download-details{grid-template-columns:1fr}.download-share .actions .btn{flex:1}}
