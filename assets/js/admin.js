@@ -3,6 +3,8 @@ const ADMIN_EMAIL = "sahidkhanmewati02@gmail.com";
 const cfg = window.SK_SUPABASE_CONFIG || {};
 const configured = /^https:\/\//.test(cfg.url || "") && !!cfg.anonKey && !String(cfg.anonKey).startsWith("PASTE_");
 const $ = id => document.getElementById(id);
+function linkBrand(raw){try{const h=new URL(raw).hostname.replace(/^www\./,"").toLowerCase();const rules=[["telegram","telegram.org"],["telegram","t.me"],["youtube","youtube.com"],["youtube","youtu.be"],["whatsapp","whatsapp.com"],["whatsapp","wa.me"],["instagram","instagram.com"],["facebook","facebook.com"],["x","x.com"],["x","twitter.com"],["discord","discord.com"],["discord","discord.gg"],["twitch","twitch.tv"],["kick","kick.com"],["github","github.com"],["linkedin","linkedin.com"],["spotify","spotify.com"],["snapchat","snapchat.com"],["pinterest","pinterest.com"],["reddit","reddit.com"],["website",""]];for(const [brand,domain] of rules){if(domain&& (h===domain||h.endsWith("."+domain)))return brand;}return "website";}catch{return "website";}}
+function linkLogo(raw){const brand=linkBrand(raw),colors={telegram:"26A5E4",youtube:"FF0033",whatsapp:"25D366",instagram:"E4405F",facebook:"0866FF",x:"111111",discord:"5865F2",twitch:"9146FF",kick:"53FC18",github:"181717",linkedin:"0A66C2",spotify:"1DB954",snapchat:"FFFC00",pinterest:"BD081C",reddit:"FF4500",website:"8A8F98"};const slug=brand==="x"?"x":brand==="website"?"link":brand;return {brand,src:"https://cdn.simpleicons.org/"+slug+"/"+(colors[brand]||"8A8F98")};}
 const loginPanel = $("loginPanel"), dashboard = $("dashboard");
 let supabase = null;
 if (!configured) {
@@ -40,7 +42,7 @@ async function signOut(){await supabase.auth.signOut();showLogin();}
 function showDashboard(user){
  if((user.email||"").toLowerCase()!==ADMIN_EMAIL)return showLogin();
  loginPanel.classList.add("admin-hidden");dashboard.classList.remove("admin-hidden");
- $("signedInAs").textContent="Signed in as "+user.email;loadPosts();
+ $("signedInAs").textContent="Signed in as "+user.email;loadPosts();loadLinks();
 }
 function message(id,text){$(id).textContent=text;}
 function resetForm(){$("postForm").reset();$("postId").value="";$("formHeading").textContent="CREATE CREATIVE POST";$("savePost").textContent="Save creative post";$("imageFile").value="";}
@@ -102,7 +104,9 @@ async function saveLink(e){
  if(result.error){message("linkMessage","Save failed: "+result.error.message);return;}
  message("linkMessage","Link saved successfully.");resetLinkForm();loadLinks();
 }
-function resetLinkForm(){$("linkForm").reset();$("linkId").value="";$("saveLink").textContent="Save link";}
+function resetLinkForm(){$("linkForm").reset();$("linkId").value="";$("saveLink").textContent="Save link";updateLinkPreview();}
+function updateLinkPreview(){const box=$("linkPreview");if(!box)return;const url=val("linkUrl");box.replaceChildren();if(!url)return;const icon=document.createElement("img");icon.className="link-brand-icon";icon.src=linkLogo(url).src;icon.alt="Detected platform logo";icon.onerror=()=>{icon.src="https://cdn.simpleicons.org/link/8A8F98";};const label=document.createElement("span");label.textContent="Detected: "+linkLogo(url).brand;box.append(icon,label);}
+$("linkUrl").addEventListener("input",updateLinkPreview);
 async function loadLinks(){
  $("linksList").textContent="Loading links…";
  const {data,error}=await supabase.from("site_links").select("id,title,url,category,status,created_at").order("created_at",{ascending:false});
@@ -111,10 +115,10 @@ async function loadLinks(){
  if(!data.length){$("linksList").textContent="No links added yet.";return;}
  data.forEach(link=>{
   const row=document.createElement("div");row.className="admin-post";
-  const info=document.createElement("div"),title=document.createElement("strong");title.textContent=link.title;
+  const info=document.createElement("div"),title=document.createElement("strong");title.textContent=link.title;const logo=document.createElement("img");logo.className="link-brand-icon";logo.src=linkLogo(link.url).src;logo.alt=linkLogo(link.url).brand+" logo";logo.onerror=()=>{logo.src="https://cdn.simpleicons.org/link/8A8F98";};info.append(logo);
   const meta=document.createElement("p");meta.textContent=link.category+" • "+link.status+" • "+link.url;info.append(title,meta);
   const actions=document.createElement("div");actions.className="admin-actions";
-  const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>{ $("linkId").value=link.id;$("linkTitle").value=link.title;$("linkUrl").value=link.url;$("linkCategory").value=link.category;$("linkStatus").value=link.status;$("saveLink").textContent="Update link";$("linkManager").scrollIntoView({behavior:"smooth"});});
+  const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>{ $("linkId").value=link.id;$("linkTitle").value=link.title;$("linkUrl").value=link.url;$("linkCategory").value=link.category;$("linkStatus").value=link.status;$("saveLink").textContent="Update link";updateLinkPreview();$("linkManager").scrollIntoView({behavior:"smooth"});});
   const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this link?"))return;const {error}=await supabase.from("site_links").delete().eq("id",link.id);if(error){message("linkMessage","Delete failed: "+error.message);return;}loadLinks();});
   actions.append(edit,del);row.append(info,actions);$("linksList").append(row);
  });
