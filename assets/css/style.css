@@ -132,3 +132,8 @@ input,textarea,select{background:#fff;color:var(--text);border-color:#d0d5dd}
 .home-download-meta{margin-top:16px;color:#8a6a28;font-size:10px;font-weight:900;letter-spacing:.16em}
 .home-download-meta span{padding:0 8px}
 @media(max-width:600px){.home-download-only{min-height:calc(100vh - 130px);padding:22px 15px}.home-download-card{border-radius:16px}.home-download-btn{width:100%}}
+
+/* Center the homepage APK download link on every screen */
+.home-download-card{text-align:center!important}
+.home-download-btn{display:flex!important;width:max-content;max-width:100%;margin:28px auto 0!important;align-items:center;justify-content:center;text-align:center}
+@media(max-width:600px){.home-download-btn{width:100%;margin-left:auto!important;margin-right:auto!important}}
