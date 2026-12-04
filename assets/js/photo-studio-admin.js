@@ -6,23 +6,51 @@ else{
  const db=createClient(cfg.url,cfg.anonKey);
  const login=$("psAdminLogin"),tools=$("psAdminTools"),status=$("psAdminStatus"),list=$("psAdminTemplateList");
  const isAdmin=u=>(u?.email||"").toLowerCase()===ADMIN;
+ const builtins=()=>window.SKPhotoStudio?.listTemplates().filter(t=>!t.adminId)||[];
  function setAdmin(u){const yes=isAdmin(u);login.hidden=yes;tools.hidden=!yes;if(yes)loadAdminList();}
+ function makeRow(name,kind,actionText,action,preview){
+  const row=document.createElement("div");row.className="ps-actions";row.style.cssText="align-items:center;justify-content:space-between;border-top:1px solid #e5eaf1;padding:10px 0";
+  if(preview){const img=document.createElement("img");img.src=preview;img.alt=name;img.style.cssText="width:92px;height:64px;object-fit:cover;border-radius:8px";row.append(img);}
+  const label=document.createElement("strong");label.textContent=name+" · "+kind;
+  const btn=document.createElement("button");btn.type="button";btn.className="ps-btn light";btn.textContent=actionText;btn.addEventListener("click",action);row.append(label,btn);list.append(row);
+ }
+ async function getHidden(){
+  const {data,error}=await db.from("photo_studio_hidden_templates").select("template_id");
+  if(error)throw error;
+  return new Set((data||[]).map(x=>x.template_id));
+ }
  async function loadPublic(){
-  const {data,error}=await db.from("photo_studio_templates").select("id,name,image_url").order("created_at",{ascending:false});
-  if(error){console.warn("Photo templates:",error.message);return;}
-  for(const row of data||[])window.SKPhotoStudio?.addTemplate({id:"admin-"+row.id,name:row.name,desc:"Admin uploaded template",artUrl:row.image_url,adminId:row.id});
+  const {data,error}=await db.from("photo_studio_hidden_templates").select("template_id");
+  if(error){console.warn("Hidden templates:",error.message);return;}
+  for(const row of data||[])window.SKPhotoStudio?.removeTemplate(row.template_id);
+  const {data:uploaded,error:uploadError}=await db.from("photo_studio_templates").select("id,name,image_url").order("created_at",{ascending:false});
+  if(uploadError){console.warn("Photo templates:",uploadError.message);return;}
+  for(const row of uploaded||[])window.SKPhotoStudio?.addTemplate({id:"admin-"+row.id,name:row.name,desc:"Admin uploaded template",artUrl:row.image_url,adminId:row.id});
  }
  async function loadAdminList(){
-  list.replaceChildren();const {data,error}=await db.from("photo_studio_templates").select("id,name,image_url,storage_path").order("created_at",{ascending:false});
-  if(error){status.textContent="Templates load nahi hue: "+error.message;return;}
-  if(!data?.length){list.textContent="Abhi koi admin-uploaded template nahi hai.";return;}
-  data.forEach(t=>{
-   const row=document.createElement("div");row.className="ps-actions";row.style.cssText="align-items:center;justify-content:space-between;border-top:1px solid #e5eaf1;padding:10px 0";
-   const img=document.createElement("img");img.src=t.image_url;img.alt=t.name;img.style.cssText="width:92px;height:64px;object-fit:cover;border-radius:8px";
-   const name=document.createElement("strong");name.textContent=t.name;
-   const del=document.createElement("button");del.type="button";del.className="ps-btn light";del.textContent="Delete";
-   del.addEventListener("click",()=>removeTemplate(t));row.append(img,name,del);list.append(row);
+  list.replaceChildren();
+  let hidden;
+  try{hidden=await getHidden();}catch(e){status.textContent="Built-in templates list load nahi hui. SQL update run karo: "+e.message;return;}
+  const defaults=builtins();
+  const heading=document.createElement("h3");heading.textContent="Built-in templates";heading.style.cssText="margin:18px 0 4px;font-size:15px";list.append(heading);
+  defaults.forEach(t=>{
+   const isHidden=hidden.has(t.id);
+   makeRow(t.name,"Built-in",isHidden?"Show to players":"Delete / Hide",async()=>{
+    status.textContent=isHidden?"Restoring template…":"Hiding template…";
+    const result=isHidden
+      ?await db.from("photo_studio_hidden_templates").delete().eq("template_id",t.id)
+      :await db.from("photo_studio_hidden_templates").insert({template_id:t.id,created_by:(await db.auth.getUser()).data.user.id});
+    if(result.error){status.textContent="Action failed: "+result.error.message;return;}
+    if(isHidden)window.SKPhotoStudio?.addTemplate(t);else window.SKPhotoStudio?.removeTemplate(t.id);
+    status.textContent=isHidden?"Template players ko wapas dikh raha hai.":"Template players se hide kar diya.";
+    loadAdminList();
+   });
   });
+  const heading2=document.createElement("h3");heading2.textContent="Admin uploaded templates";heading2.style.cssText="margin:22px 0 4px;font-size:15px";list.append(heading2);
+  const {data,error}=await db.from("photo_studio_templates").select("id,name,image_url,storage_path").order("created_at",{ascending:false});
+  if(error){status.textContent="Templates load nahi hue: "+error.message;return;}
+  if(!data?.length){const empty=document.createElement("p");empty.textContent="Abhi koi admin-uploaded template nahi hai.";list.append(empty);return;}
+  data.forEach(t=>makeRow(t.name,"Uploaded","Delete",()=>removeTemplate(t),t.image_url));
  }
  async function removeTemplate(t){
   if(!confirm('"'+t.name+'" template ko players ke Photo Studio se delete karna hai?'))return;
