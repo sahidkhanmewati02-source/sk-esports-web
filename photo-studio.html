@@ -1,48 +1,21 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d19">
-<meta name="description" content="SK ESPORTS Photo Studio — BGMI photo editing tools coming soon.">
-<title>Photo Studio | SK ESPORTS</title>
-<link rel="stylesheet" href="assets/css/style.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d19"><meta name="description" content="Free BGMI photo card editor by SK ESPORTS."><title>Photo Studio | SK ESPORTS</title><link rel="stylesheet" href="assets/css/style.css">
 <style>
-.photo-studio-page{min-height:100vh;background:#f5f7fb;color:#172033}
-.photo-studio-main{width:min(100% - 32px,900px);margin:0 auto;padding:56px 0 80px}
-.photo-studio-card{position:relative;overflow:hidden;text-align:center;background:linear-gradient(140deg,#101a31,#172b4d 58%,#101827);color:#fff;border:1px solid #d5b56a;border-radius:22px;padding:clamp(28px,7vw,64px) 22px;box-shadow:0 18px 50px #10182820}
-.photo-studio-card:before{content:"";position:absolute;inset:12px;border:1px solid #e8c87866;border-radius:14px;pointer-events:none}
-.photo-studio-icon{font-size:64px;margin-bottom:12px;filter:drop-shadow(0 0 18px #e6bd5c88)}
-.photo-studio-card .eyebrow{color:#f2d58e;letter-spacing:.2em;font-weight:800;font-size:11px}
-.photo-studio-card h1{font-size:clamp(38px,8vw,68px);line-height:1;margin:14px 0;color:#fff}
-.photo-studio-card h1 span{color:#e8c36d}
-.photo-studio-card p{max-width:590px;margin:0 auto;color:#d7deea;line-height:1.7}
-.photo-studio-status{display:inline-flex;margin-top:24px;padding:10px 18px;border:1px solid #e8c36d;border-radius:30px;color:#ffe6a7;font-weight:900;letter-spacing:.08em;font-size:12px}
-.photo-studio-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:24px}
-.photo-studio-feature{background:#fff;border:1px solid #e6eaf0;border-radius:14px;padding:18px;text-align:center}
-.photo-studio-feature b{display:block;color:#172033;margin:0 0 6px}
-.photo-studio-feature span{font-size:13px;color:#667085;line-height:1.5}
-</style>
-</head>
-<body class="photo-studio-page">
+.photo-studio{background:#f5f7fb;color:#172033;min-height:100vh}.photo-main{width:min(100% - 28px,1100px);margin:auto;padding:34px 0 65px}.photo-head{text-align:center;margin-bottom:24px}.photo-head h1{font-size:clamp(34px,7vw,56px);margin:8px 0}.photo-head h1 span{color:#b58a37}.photo-editor{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;align-items:start}.photo-controls,.photo-preview{background:#fff;border:1px solid #e3e7ee;border-radius:16px;padding:18px}.photo-controls h2{margin:0 0 15px;font-size:22px}.photo-field{margin-bottom:13px}.photo-field label{display:block;font-size:11px;font-weight:800;color:#596579;margin-bottom:6px}.photo-field input,.photo-field select{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:11px;border:1px solid #d7dce5;border-radius:8px;background:white;font:inherit}.photo-field input[type=file]{font-size:12px}.photo-field input[type=color]{height:44px;padding:4px}.photo-preview{background:#141b2a}.photo-preview h2{color:white;font-size:17px;margin:0 0 12px}.photo-canvas-wrap{width:100%;overflow:hidden;border-radius:10px;background:#080d19}.photo-canvas-wrap canvas{display:block;width:100%;height:auto}.photo-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.photo-buttons button{flex:1;min-width:120px}.photo-hint{font-size:12px;line-height:1.6;color:#aeb8ca;margin-top:12px}.photo-free-note{margin-top:18px;background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:14px;color:#536074;font-size:13px;line-height:1.6}@media(max-width:800px){.photo-editor{grid-template-columns:1fr}.photo-preview{order:-1}.photo-controls{padding:15px}}
+</style></head><body class="photo-studio">
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">SK</span><span>SK <b>ESPORTS</b><small>BGMI PHOTO STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="download.html">Download App</a><a href="posts.html">Posts</a><a href="card-studio.html">Card Studio</a><a class="active" href="photo-studio.html">Photo Studio</a><a href="about.html">About</a></nav></header>
-<main class="photo-studio-main">
-<section class="photo-studio-card">
-<div class="photo-studio-icon" aria-hidden="true">🎮</div>
-<div class="eyebrow">YOUR CREATIVE BATTLEGROUND</div>
-<h1>PHOTO <span>STUDIO</span></h1>
-<p>BGMI ID posters, esports profile cards, YouTube thumbnails and photo editing tools are planned for this space. We’ll build it step by step without adding paid services right now.</p>
-<div class="photo-studio-status">COMING SOON</div>
-</section>
-<section class="photo-studio-features" aria-label="Planned Photo Studio features">
-<div class="photo-studio-feature"><b>🎯 BGMI ID Posters</b><span>Show your in-game name, ID and player details.</span></div>
-<div class="photo-studio-feature"><b>⚡ Esports Profile Cards</b><span>Create a personal gaming profile design.</span></div>
-<div class="photo-studio-feature"><b>🖼️ Thumbnail Maker</b><span>Prepare designs for gaming videos and streams.</span></div>
-<div class="photo-studio-feature"><b>✨ Photo Effects</b><span>Backgrounds, text styles, stickers and effects.</span></div>
-</section>
-</main>
+<main class="photo-main"><section class="photo-head"><div class="eyebrow">FREE • BROWSER-BASED EDITOR</div><h1>BGMI PHOTO <span>STUDIO</span></h1><p>Upload a photo, add your player details and download your card.</p></section>
+<div class="photo-editor"><section class="photo-controls"><h2>Make your player card</h2>
+<div class="photo-field"><label for="photoInput">UPLOAD PHOTO</label><input id="photoInput" type="file" accept="image/*"></div>
+<div class="photo-field"><label for="playerName">BGMI NAME</label><input id="playerName" maxlength="22" placeholder="Your in-game name"></div>
+<div class="photo-field"><label for="playerId">BGMI ID</label><input id="playerId" maxlength="20" placeholder="Your player ID"></div>
+<div class="photo-field"><label for="playerLevel">LEVEL</label><input id="playerLevel" maxlength="4" inputmode="numeric" placeholder="e.g. 75"></div>
+<div class="photo-field"><label for="playerClan">CLAN / EXTRA TEXT</label><input id="playerClan" maxlength="24" placeholder="Clan name (optional)"></div>
+<div class="photo-field"><label for="photoTemplate">CARD THEME</label><select id="photoTemplate"><option value="gold">Gold / Dark</option><option value="cyan">Cyan / Cyber</option><option value="red">Red / Warrior</option><option value="purple">Purple / Royal</option></select></div>
+<div class="photo-field"><label for="accentColor">ACCENT COLOUR</label><input id="accentColor" type="color" value="#e8c36d"></div>
+<div class="photo-buttons"><button class="btn primary" id="downloadPhoto" type="button">Download PNG</button><button class="btn" id="resetPhoto" type="button">Reset</button></div>
+<p class="photo-hint">Photo editing happens in your browser. Your uploaded photo is not sent to our website.</p>
+</section><section class="photo-preview"><h2>Live Preview</h2><div class="photo-canvas-wrap"><canvas id="photoCanvas" width="1080" height="1350" aria-label="BGMI player card preview"></canvas></div><p class="photo-hint">Preview is a sample layout; more templates and effects can be added later.</p></section></div>
+<div class="photo-free-note"><b>Free test version:</b> This editor uses no AI API and no extra image storage. AI editing can be added later with a separate usage limit and cost control.</div></main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span data-year></span> SK ESPORTS</span><span>Play fair. Respect every player.</span><span class="footer-links"><a href="privacy.html">Privacy Policy</a><a href="admin.html">Website Admin</a></span></div></footer>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/ad-placements.js"></script>
-</body>
-</html>
+<script src="assets/js/main.js"></script><script src="assets/js/photo-studio.js"></script><script src="assets/js/ad-placements.js"></script></body></html>
