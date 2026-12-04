@@ -28,29 +28,9 @@ else{
   for(const row of uploaded||[])window.SKPhotoStudio?.addTemplate({id:"admin-"+row.id,name:row.name,desc:"Admin uploaded template",artUrl:row.image_url,adminId:row.id,storagePath:row.storage_path});
  }
  async function loadAdminList(){
+  // Deletion is handled only by the DELETE control on each gallery photo.
+  // Keep this legacy admin-list container empty to avoid duplicate DELETE buttons.
   list.replaceChildren();
-  let hidden;
-  try{hidden=await getHidden();}catch(e){status.textContent="Built-in templates list load nahi hui. SQL update run karo: "+e.message;return;}
-  const defaults=builtins();
-  const heading=document.createElement("h3");heading.textContent="Built-in templates";heading.style.cssText="margin:18px 0 4px;font-size:15px";list.append(heading);
-  defaults.forEach(t=>{
-   const isHidden=hidden.has(t.id);
-   makeRow(t.name,"Built-in",isHidden?"RESTORE":"DELETE",async()=>{
-    status.textContent=isHidden?"Restoring template…":"Hiding template…";
-    const result=isHidden
-      ?await db.from("photo_studio_hidden_templates").delete().eq("template_id",t.id)
-      :await db.from("photo_studio_hidden_templates").insert({template_id:t.id,created_by:(await db.auth.getUser()).data.user.id});
-    if(result.error){status.textContent="Action failed: "+result.error.message;return;}
-    if(isHidden)window.SKPhotoStudio?.addTemplate(t);else window.SKPhotoStudio?.removeTemplate(t.id);
-    status.textContent=isHidden?"Template players ko wapas dikh raha hai.":"Template players se remove kar diya. Original artwork safe hai.";
-    loadAdminList();
-   });
-  });
-  const heading2=document.createElement("h3");heading2.textContent="Admin uploaded templates";heading2.style.cssText="margin:22px 0 4px;font-size:15px";list.append(heading2);
-  const {data,error}=await db.from("photo_studio_templates").select("id,name,image_url,storage_path").order("created_at",{ascending:false});
-  if(error){status.textContent="Templates load nahi hue: "+error.message;return;}
-  if(!data?.length){const empty=document.createElement("p");empty.textContent="Abhi koi admin-uploaded template nahi hai.";list.append(empty);return;}
-  data.forEach(t=>makeRow(t.name,"Uploaded","DELETE",()=>removeTemplate(t),t.image_url));
  }
  async function removeTemplate(t){
   if(!confirm('"'+t.name+'" template ko players ke Photo Studio se delete karna hai?'))return;
