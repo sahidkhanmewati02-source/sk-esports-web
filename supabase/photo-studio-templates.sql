@@ -59,3 +59,46 @@ using (
   and (storage.foldername(name))[1] = 'photo-templates'
   and lower(coalesce(auth.jwt()->>'email','')) = 'sahidkhanmewati02@gmail.com'
 );
+
+
+-- Hide / restore built-in Photo Studio templates from the player gallery
+create table if not exists public.photo_studio_hidden_templates (
+  template_id text primary key,
+  created_by uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+alter table public.photo_studio_hidden_templates
+enable row level security;
+
+drop policy if exists "SK Hidden photo templates public read"
+on public.photo_studio_hidden_templates;
+
+create policy "SK Hidden photo templates public read"
+on public.photo_studio_hidden_templates
+for select
+to anon, authenticated
+using (true);
+
+drop policy if exists "SK Hidden photo templates admin insert"
+on public.photo_studio_hidden_templates;
+
+create policy "SK Hidden photo templates admin insert"
+on public.photo_studio_hidden_templates
+for insert
+to authenticated
+with check (
+  lower(coalesce(auth.jwt()->>'email','')) = 'sahidkhanmewati02@gmail.com'
+  and created_by = auth.uid()
+);
+
+drop policy if exists "SK Hidden photo templates admin delete"
+on public.photo_studio_hidden_templates;
+
+create policy "SK Hidden photo templates admin delete"
+on public.photo_studio_hidden_templates
+for delete
+to authenticated
+using (
+  lower(coalesce(auth.jwt()->>'email','')) = 'sahidkhanmewati02@gmail.com'
+);
