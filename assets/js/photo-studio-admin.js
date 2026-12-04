@@ -1,12 +1,12 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const cfg=window.SK_SUPABASE_CONFIG||{},ADMIN="sahidkhanmewati02@gmail.com";
 const $=id=>document.getElementById(id);
-if(!cfg.url||!cfg.anonKey){$("psAdminStatus").textContent="Supabase config is missing."; }
+if(!cfg.url||!cfg.anonKey){$("psAdminStatus").textContent="Supabase config is missing. Page refresh karo; config load nahi hua."; }
 else{
  const db=createClient(cfg.url,cfg.anonKey);
  const login=$("psAdminLogin"),tools=$("psAdminTools"),status=$("psAdminStatus"),list=$("psAdminTemplateList");
  const isAdmin=u=>(u?.email||"").toLowerCase()===ADMIN;
- const builtins=()=>window.SKPhotoStudio?.listTemplates().filter(t=>!t.adminId)||[];
+ const builtins=()=>window.SKPhotoStudio?.listBuiltInTemplates()||[];
  function setAdmin(u){const yes=isAdmin(u);login.hidden=yes;tools.hidden=!yes;if(yes)loadAdminList();}
  function makeRow(name,kind,actionText,action,preview){
   const row=document.createElement("div");row.className="ps-actions";row.style.cssText="align-items:center;justify-content:space-between;border-top:1px solid #e5eaf1;padding:10px 0";
@@ -86,7 +86,8 @@ else{
   window.SKPhotoStudio?.addTemplate({id:"admin-"+data.id,name:data.name,desc:"Admin uploaded template",artUrl:data.image_url,adminId:data.id});
   $("psTemplateName").value="";$("psTemplateFile").value="";status.textContent="Template upload successful! Players ko ab Photo Studio mein dikh raha hai.";loadAdminList();
  });
- const {data:{session}}=await db.auth.getSession();if(isAdmin(session?.user))setAdmin(session.user);
+ const {data:{session}}=await db.auth.getSession();
  db.auth.onAuthStateChange((_event,session)=>setAdmin(session?.user||null));
  await loadPublic();
+ if(isAdmin(session?.user))setAdmin(session.user);
 }
