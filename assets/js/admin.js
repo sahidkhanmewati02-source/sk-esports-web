@@ -64,9 +64,9 @@ async function saveTextPost(e){
  e.preventDefault();message("textPostMessage","Saving text post…");
  const {data:userData}=await supabase.auth.getUser();
  if(!userData.user||(userData.user.email||"").toLowerCase()!==ADMIN_EMAIL){message("textPostMessage","Admin session expired. Sign in again.");return;}
- const title=val("textPostTitle"),content=val("textPostContent");
- if(!title||!content){message("textPostMessage","Enter both a title and post text.");return;}
- const payload={title,content,post_type:"announcement",status:$("textPostPublic").checked?"published":"draft",image_url:null,video_url:null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString(),created_by:userData.user.id};
+ const content=val("textPostContent");
+ if(!content){message("textPostMessage","Write your post text first.");return;}
+ const payload={title:"",content,post_type:"text",status:$("textPostPublic").checked?"published":"draft",image_url:null,video_url:null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString(),created_by:userData.user.id};
  const {error}=await supabase.from("site_posts").insert(payload);
  if(error){message("textPostMessage","Save failed: "+error.message);return;}
  message("textPostMessage","Text post published/saved successfully.");$("textPostForm").reset();loadPosts();
