@@ -14,30 +14,22 @@ if (!configured) {
   supabase = createClient(cfg.url, cfg.anonKey);
   $("loginForm").addEventListener("submit", signIn);
   $("signOut").addEventListener("click", signOut);
-  $("postForm").addEventListener("submit", savePost);
+  $("textPostForm").addEventListener("submit", saveTextPost);
+  $("mediaPostForm").addEventListener("submit", saveMediaPost);
   $("quickTextPost").addEventListener("click", () => {
-    resetForm();
-    $("formHeading").textContent = "CREATE TEXT-ONLY POST";
-    $("postTitle").placeholder = "Enter your post title";
-    $("postContent").placeholder = "Write your complete article, announcement or news here...";
-    $("postContent").required = true;
-    $("imageFile").value = "";
-    $("imageUrl").value = "";
-    $("videoUrl").value = "";
-    $("savePost").textContent = "Publish Text Post";
-    $("postContent").focus();
-    $("postForm").scrollIntoView({behavior:"smooth",block:"start"});
+    $("mediaPostPanel").classList.add("admin-hidden");
+    $("textPostPanel").classList.remove("admin-hidden");
+    $("textPostForm").reset();
+    $("textPostPanel").scrollIntoView({behavior:"smooth",block:"start"});
   });
   $("quickMediaPost").addEventListener("click", () => {
-    resetForm();
-    $("formHeading").textContent = "CREATE PHOTO / GIF POST";
-    $("postTitle").placeholder = "Give your photo / GIF post a title";
-    $("postContent").required = false;
-    $("savePost").textContent = "Publish Photo / GIF Post";
-    $("imageFile").focus();
-    $("postForm").scrollIntoView({behavior:"smooth",block:"start"});
+    $("textPostPanel").classList.add("admin-hidden");
+    $("mediaPostPanel").classList.remove("admin-hidden");
+    $("mediaPostForm").reset();
+    $("mediaPostPanel").scrollIntoView({behavior:"smooth",block:"start"});
   });
-  $("resetPost").addEventListener("click", resetForm);
+  $("cancelTextPost").addEventListener("click", () => $("textPostPanel").classList.add("admin-hidden"));
+  $("cancelMediaPost").addEventListener("click", () => $("mediaPostPanel").classList.add("admin-hidden"));
   $("refreshPosts").addEventListener("click", loadPosts);
   $("linkForm").addEventListener("submit", saveLink);
   $("resetLink").addEventListener("click", resetLinkForm);
@@ -67,27 +59,36 @@ function showDashboard(user){
  $("signedInAs").textContent="Signed in as "+user.email;loadPosts();loadLinks();
 }
 function message(id,text){$(id).textContent=text;}
-function resetForm(){$("postForm").reset();$("postId").value="";$("formHeading").textContent="CREATE NEW POST";$("savePost").textContent="Publish Post";$("postContent").required=false;$("imageFile").value="";}
 function val(id){return $(id).value.trim();}
-async function savePost(e){
- e.preventDefault();message("postMessage","Saving…");
+async function saveTextPost(e){
+ e.preventDefault();message("textPostMessage","Saving text post…");
  const {data:userData}=await supabase.auth.getUser();
- if(!userData.user||(userData.user.email||"").toLowerCase()!==ADMIN_EMAIL){message("postMessage","Admin session expired. Sign in again.");return;}
- let imageUrl=val("imageUrl")||null;const file=$("imageFile").files[0];
+ if(!userData.user||(userData.user.email||"").toLowerCase()!==ADMIN_EMAIL){message("textPostMessage","Admin session expired. Sign in again.");return;}
+ const title=val("textPostTitle"),content=val("textPostContent");
+ if(!title||!content){message("textPostMessage","Enter both a title and post text.");return;}
+ const payload={title,content,post_type:"announcement",status:val("textPostStatus"),image_url:null,video_url:null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString(),created_by:userData.user.id};
+ const {error}=await supabase.from("site_posts").insert(payload);
+ if(error){message("textPostMessage","Save failed: "+error.message);return;}
+ message("textPostMessage","Text post published/saved successfully.");$("textPostForm").reset();loadPosts();
+}
+async function saveMediaPost(e){
+ e.preventDefault();message("mediaPostMessage","Uploading and saving media post…");
+ const {data:userData}=await supabase.auth.getUser();
+ if(!userData.user||(userData.user.email||"").toLowerCase()!==ADMIN_EMAIL){message("mediaPostMessage","Admin session expired. Sign in again.");return;}
+ const title=val("mediaPostTitle");if(!title){message("mediaPostMessage","Enter a post title.");return;}
+ let imageUrl=val("mediaPostUrl")||null;const file=$("mediaPostFile").files[0];
  if(file){
-  if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)||file.size>25*1024*1024){message("postMessage","Choose JPG, PNG, WebP or GIF up to 25 MB.");return;}
+  if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)||file.size>25*1024*1024){message("mediaPostMessage","Choose JPG, PNG, WebP or GIF up to 25 MB.");return;}
   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"-"),path="posts/"+Date.now()+"-"+safeName;
   const {error}=await supabase.storage.from("site-media").upload(path,file,{upsert:false,contentType:file.type});
-  if(error){message("postMessage","Media upload failed: "+error.message);return;}
+  if(error){message("mediaPostMessage","Media upload failed: "+error.message);return;}
   imageUrl=supabase.storage.from("site-media").getPublicUrl(path).data.publicUrl;
  }
- if(!val("postTitle")){message("postMessage","Please enter a post title.");return;}
- if(!val("postContent")&&!imageUrl&&!val("videoUrl")){message("postMessage","Add some text, a photo/GIF or a video link before publishing.");return;}
- const payload={title:val("postTitle"),content:val("postContent"),post_type:"announcement",status:val("postStatus"),image_url:imageUrl,video_url:val("videoUrl")||null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString()};
- const id=val("postId");
- const result=id?await supabase.from("site_posts").update(payload).eq("id",id):await supabase.from("site_posts").insert({...payload,created_by:userData.user.id});
- if(result.error){message("postMessage","Save failed: "+result.error.message);return;}
- message("postMessage","Creative post saved successfully.");resetForm();loadPosts();
+ if(!imageUrl&&!val("mediaPostVideo")){message("mediaPostMessage","Upload a photo/GIF, paste its URL, or add a video link.");return;}
+ const payload={title,content:val("mediaPostContent"),post_type:"announcement",status:val("mediaPostStatus"),image_url:imageUrl,video_url:val("mediaPostVideo")||null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString(),created_by:userData.user.id};
+ const {error}=await supabase.from("site_posts").insert(payload);
+ if(error){message("mediaPostMessage","Save failed: "+error.message);return;}
+ message("mediaPostMessage","Media post published/saved successfully.");$("mediaPostForm").reset();loadPosts();
 }
 async function loadPosts(){
  $("postsList").textContent="Loading posts…";
