@@ -4,43 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d19">
-<meta name="description" content="AI-powered BGMI photo editing is coming soon to SK ESPORTS Photo Studio.">
+<meta name="description" content="Create BGMI-style gaming posters with ready-made fictional game-character templates in SK ESPORTS Photo Studio.">
 <title>Photo Studio | SK ESPORTS</title>
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
-.photo-studio{background:#f5f7fb;color:#172033;min-height:100vh}
-.photo-main{width:min(100% - 28px,900px);margin:auto;padding:48px 0 80px}
-.ai-coming{background:#fff;border:1px solid #e3e7ee;border-radius:22px;padding:clamp(24px,6vw,56px);text-align:center;box-shadow:0 14px 40px #1018280d}
-.ai-icon{width:76px;height:76px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#101b35,#255b9b);color:#fff;font-size:35px}
-.ai-coming h1{font-size:clamp(32px,7vw,54px);line-height:1.1;margin:10px 0 16px}
-.ai-coming h1 span{color:#b58a37}
-.ai-coming p{max-width:620px;margin:0 auto;color:#5d687a;line-height:1.75}
-.ai-pill{display:inline-block;border:1px solid #e6d6ae;background:#fff8e8;color:#88651d;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.08em}
-.ai-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 24px;text-align:left}
-.ai-step{background:#f6f8fb;border:1px solid #e7ebf1;border-radius:13px;padding:15px}
-.ai-step b{display:block;margin-bottom:6px;color:#172033}
-.ai-step small{color:#657186;line-height:1.5}
-.ai-note{font-size:13px!important;margin-top:18px!important}
-@media(max-width:620px){.photo-main{padding-top:28px}.ai-steps{grid-template-columns:1fr}.ai-step{text-align:center}}
+.photo-studio{background:#f4f7fb;color:#172033;min-height:100vh}
+.ps-wrap{width:min(100% - 28px,1120px);margin:auto;padding:32px 0 70px}
+.ps-hero{text-align:center;padding:18px 0 24px}.ps-kicker{display:inline-block;border:1px solid #e6d6ae;background:#fff8e8;color:#88651d;border-radius:99px;padding:7px 13px;font-size:11px;font-weight:900;letter-spacing:.1em}.ps-hero h1{font-size:clamp(30px,6vw,48px);margin:13px 0 8px;line-height:1.1}.ps-hero h1 span{color:#b58a37}.ps-hero p{max-width:680px;margin:0 auto;color:#647086;line-height:1.65}
+.ps-section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 13px}.ps-section-title h2{font-size:20px;margin:0}.ps-section-title small{color:#738096}
+.ps-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.ps-template{border:2px solid transparent;background:#fff;border-radius:15px;padding:7px;text-align:left;cursor:pointer;box-shadow:0 5px 18px #15233b0a;transition:.18s;color:#172033}.ps-template:hover{transform:translateY(-2px);box-shadow:0 10px 24px #15233b16}.ps-template.active{border-color:#c49a42;box-shadow:0 0 0 3px #c49a4220}.ps-thumb{height:145px;border-radius:10px;overflow:hidden;position:relative;display:flex;align-items:end;justify-content:center;background:linear-gradient(145deg,#071b40,#1672a7 55%,#071126)}.ps-thumb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#6de7ff70,transparent 42%),linear-gradient(transparent,#030817b8)}.ps-thumb .avatar{position:relative;width:76px;height:116px;margin-bottom:5px;filter:drop-shadow(0 5px 5px #0008)}.ps-thumb .avatar svg{width:100%;height:100%}.ps-thumb .mini-copy{position:absolute;left:8px;top:9px;color:white;font-size:12px;font-weight:1000;text-shadow:0 2px 5px #000;line-height:1.15;max-width:85px}.ps-thumb .mini-id{position:absolute;bottom:8px;left:8px;color:#fff;font-size:9px;font-weight:900;text-shadow:0 1px 4px #000}.ps-template strong{display:block;font-size:13px;margin:9px 3px 2px}.ps-template small{display:block;color:#7a8598;font-size:11px;margin:0 3px 4px}
+.ps-template[data-theme="lying"] .ps-thumb{background:linear-gradient(145deg,#f7a5a0,#7a4c90 55%,#172448)}.ps-template[data-theme="royal"] .ps-thumb{background:linear-gradient(145deg,#4a2508,#d99a24 55%,#241006)}.ps-template[data-theme="attitude"] .ps-thumb{background:linear-gradient(145deg,#031d4c,#087db7 55%,#071126)}.ps-template[data-theme="profile"] .ps-thumb{background:linear-gradient(145deg,#041b36,#0b6b91 55%,#061326)}.ps-template[data-theme="champion"] .ps-thumb{background:linear-gradient(145deg,#39200a,#e9a72a 55%,#170c05)}.ps-template[data-theme="squad"] .ps-thumb{background:linear-gradient(145deg,#260b49,#9c32c8 55%,#100821)}.ps-template[data-theme="sitting"] .ps-thumb{background:linear-gradient(145deg,#123b36,#38a78c 55%,#071b22)}.ps-template[data-theme="action"] .ps-thumb{background:linear-gradient(145deg,#45110b,#e34b27 55%,#1b0909)}.ps-template[data-theme="neon"] .ps-thumb{background:linear-gradient(145deg,#26064d,#a72ac7 55%,#10051e)}.ps-template[data-theme="cinematic"] .ps-thumb{background:linear-gradient(145deg,#1c273b,#77849a 55%,#080d19)}
+.ps-editor{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(290px,.95fr);gap:18px;margin-top:24px;align-items:start}.ps-panel{background:#fff;border:1px solid #e4e9f1;border-radius:18px;padding:18px;box-shadow:0 8px 24px #15233b08}.ps-panel h2{font-size:18px;margin:0 0 14px}.ps-preview{background:#0a1223;border-radius:13px;padding:10px;display:grid;place-items:center}.ps-preview canvas{display:block;width:min(100%,420px);height:auto;max-height:680px;object-fit:contain;border-radius:7px;background:#101a2c}.ps-help{font-size:12px;color:#748096;line-height:1.5;margin:10px 2px 0}.ps-fields{display:grid;gap:12px}.ps-field label{display:block;font-size:12px;font-weight:800;color:#46536a;margin-bottom:6px}.ps-field input{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:12px;font:inherit;color:#172033;background:#fff}.ps-field input[type=file]{font-size:12px;padding:9px}.ps-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ps-check{display:flex;align-items:flex-start;gap:9px;color:#5f6c80;font-size:12px;line-height:1.45}.ps-check input{margin-top:2px}.ps-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:5px}.ps-btn{border:0;border-radius:10px;padding:12px 16px;font-weight:900;cursor:pointer;background:#102344;color:#fff}.ps-btn.gold{background:#b58a37;color:#fff}.ps-btn.light{background:#edf1f7;color:#24334c}.ps-note{background:#f6f8fb;border:1px solid #e5eaf1;border-radius:11px;padding:11px;color:#69758a;font-size:12px;line-height:1.5}
+@media(max-width:900px){.ps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.ps-wrap{padding-top:20px}.ps-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ps-thumb{height:130px}.ps-editor{grid-template-columns:1fr}.ps-panel{padding:13px}.ps-section-title small{display:none}}
 </style>
 </head>
 <body class="photo-studio">
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">SK</span><span>SK <b>ESPORTS</b><small>BGMI PHOTO STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="download.html">Download App</a><a href="posts.html">Posts</a><a href="card-studio.html">Card Studio</a><a class="active" href="photo-studio.html">Photo Studio</a><a href="about.html">About</a></nav></header>
-<main class="photo-main">
-<section class="ai-coming">
-<div class="ai-icon" aria-hidden="true">✦</div>
-<div class="ai-pill">AI PHOTO EDITING · COMING SOON</div>
-<h1>BGMI PHOTO <span>STUDIO</span></h1>
-<p>Apni BGMI photo ya screenshot upload karo, apne words mein prompt likho, aur AI se apni pasand ka edit banao. Sirf name/ID text lagane wala editor ab yahan nahi hai.</p>
-<div class="ai-steps">
-<div class="ai-step"><b>1. Upload</b><small>Apni player photo ya BGMI screenshot select karo.</small></div>
-<div class="ai-step"><b>2. Prompt likho</b><small>Jaise “blue lightning, smoke aur cinematic esports poster look”.</small></div>
-<div class="ai-step"><b>3. AI edit & download</b><small>Edited image preview karo, phir download karo.</small></div>
-</div>
-<p class="ai-note">AI editing abhi available nahi hai. Feature ko secure AI service aur cost limits ke saath baad mein launch kiya jayega. Is page par abhi photo upload ya edit nahi hoti.</p>
+<main class="ps-wrap">
+<section class="ps-hero"><span class="ps-kicker">NO AI API CHARGE · TEMPLATE STUDIO</span><h1>BGMI PHOTO <span>STUDIO</span></h1><p>Apna favourite gaming poster template chuno. Chaaho toh game character ki jagah apni photo lagao — photo upload nahi karoge toh original fictional game character hi rahega.</p></section>
+<div class="ps-section-title"><h2>Choose your poster style</h2><small>10 ready-made designs</small></div>
+<section class="ps-grid" id="templateGrid" aria-label="Poster templates"></section>
+<section class="ps-editor">
+<div class="ps-panel"><h2 id="selectedTitle">Poster preview</h2><div class="ps-preview"><canvas id="posterCanvas" width="900" height="1200" aria-label="Poster preview"></canvas></div><p class="ps-help">Preview tumhare phone/browser mein banta hai. Download se pehle naam aur ID check kar lena.</p></div>
+<div class="ps-panel"><h2>Customize your poster</h2><div class="ps-fields">
+<div class="ps-field"><label for="playerPhoto">Your photo (optional) — game character ko replace karegi</label><input id="playerPhoto" type="file" accept="image/*"><div class="ps-help">Photo nahi doge toh template ka fictional game character rahega. Upload ki hui photo sirf is browser mein use hogi; website par upload nahi hoti.</div></div>
+<div class="ps-row"><div class="ps-field"><label for="playerName">Player name</label><input id="playerName" maxlength="24" value="SK Sahid YT" placeholder="Your name"></div><div class="ps-field"><label for="playerId">BGMI ID</label><input id="playerId" maxlength="16" value="5555555555" placeholder="Your BGMI ID"></div></div>
+<div class="ps-field"><label for="tagline">Tagline (optional)</label><input id="tagline" maxlength="38" value="PLAY • WIN • REPEAT" placeholder="Your tagline"></div>
+<label class="ps-check"><input id="showId" type="checkbox" checked><span>Poster par BGMI ID dikhao</span></label>
+<div class="ps-note">Privacy: koi real player ki sample photo website par use nahi ki gayi. Templates mein original fictional game-character artwork hai. Tumhari uploaded photo local preview aur download ke liye hi rahegi.</div>
+<div class="ps-actions"><button class="ps-btn gold" id="downloadPoster" type="button">Download Poster</button><button class="ps-btn light" id="resetPoster" type="button">Reset</button></div>
+</div></div>
 </section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span data-year></span> SK ESPORTS</span><span>Play fair. Respect every player.</span><span class="footer-links"><a href="privacy.html">Privacy Policy</a><a href="admin.html">Website Admin</a></span></div></footer>
+<script>
+(() => {
+const templates=[
+{id:"lying",name:"Lying Pose",desc:"Relaxed game-character pose",title:"DREAM BIG",sub:"PLAY HARD",tag:"REST • AIM • WIN"},
+{id:"royal",name:"Royal King",desc:"Golden throne & crown theme",title:"KING OF BGMI",sub:"THE ROYAL PLAYER",tag:"RULE YOUR GAME"},
+{id:"attitude",name:"Attitude",desc:"Blue lightning action look",title:"NO FEAR",sub:"ONLY SKILL",tag:"EAT • GAME • SLEEP"},
+{id:"profile",name:"Player Profile",desc:"Name, ID & stats layout",title:"PLAYER PROFILE",sub:"BATTLEGROUNDS",tag:"PLAYER CARD"},
+{id:"champion",name:"Champion",desc:"Trophy & winner celebration",title:"CHAMPION",sub:"WINNER NEVER QUITS",tag:"VICTORY"},
+{id:"squad",name:"Squad",desc:"Four fictional game avatars",title:"SQUAD",sub:"TEAM • STRATEGY",tag:"VICTORY TOGETHER"},
+{id:"sitting",name:"Sitting Pose",desc:"Cool seated character theme",title:"STAY CALM",sub:"PLAY BGMI",tag:"COOL • FOCUSED"},
+{id:"action",name:"Walking / Action",desc:"Dynamic battle-ready look",title:"ON A MISSION",sub:"READY FOR BATTLE",tag:"LOCK • LOAD • WIN"},
+{id:"neon",name:"Neon Effects",desc:"Purple neon gaming style",title:"NEON PLAYER",sub:"LIGHT UP THE GAME",tag:"BE DIFFERENT"},
+{id:"cinematic",name:"Cinematic",desc:"Moody movie-poster style",title:"THE LAST ZONE",sub:"SURVIVE • CONQUER",tag:"LEGEND IN GAME"}
+];
+let chosen=templates[0],uploaded=null;
+const grid=document.getElementById("templateGrid"),canvas=document.getElementById("posterCanvas"),ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
+function avatarSvg(){return '<svg viewBox="0 0 180 280" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="suit" x2="1" y2="1"><stop stop-color="#d9e6ee"/><stop offset="1" stop-color="#354b68"/></linearGradient><linearGradient id="helmet" x2="1" y2="1"><stop stop-color="#e9f4f9"/><stop offset="1" stop-color="#425a76"/></linearGradient></defs><ellipse cx="90" cy="265" rx="58" ry="9" fill="#000" opacity=".4"/><path d="M55 105 Q90 88 125 105 L145 185 124 197 116 145 125 263 94 263 88 188 80 263 49 263 59 145 45 198 25 185Z" fill="url(#suit)" stroke="#101c2e" stroke-width="5"/><path d="M58 112 L32 183 48 192 76 139 M122 112 L148 183 132 192 104 139" fill="url(#suit)" stroke="#101c2e" stroke-width="7"/><path d="M50 69 Q53 14 90 12 Q132 13 132 70 L120 91 61 91Z" fill="url(#helmet)" stroke="#101c2e" stroke-width="6"/><path d="M51 58 Q90 35 131 58 L126 82 Q91 69 57 83Z" fill="#101c2e"/><path d="M61 83 Q90 74 119 83 L115 101 Q90 113 65 101Z" fill="#c9d8df" stroke="#101c2e" stroke-width="5"/><path d="M66 113 L90 135 114 113" fill="none" stroke="#20344d" stroke-width="7"/><path d="M70 147 L111 147 M69 164 L111 164" stroke="#e8f3f7" stroke-width="5" opacity=".7"/><path d="M73 263 L69 277 97 277 96 263 M113 263 L112 277 141 277 127 263" fill="#1c2a3d"/></svg>'}
+function card(t){const b=document.createElement("button");b.type="button";b.className="ps-template"+(t.id===chosen.id?" active":"");b.dataset.theme=t.id;b.innerHTML='<div class="ps-thumb"><span class="mini-copy">'+t.title+'</span><span class="avatar">'+avatarSvg()+'</span><span class="mini-id">SK ESPORTS</span></div><strong>'+t.name+'</strong><small>'+t.desc+'</small>';b.addEventListener("click",()=>{chosen=t;document.querySelectorAll(".ps-template").forEach(x=>x.classList.toggle("active",x.dataset.theme===t.id));$("selectedTitle").textContent=t.name+" preview";render()});return b}
+templates.forEach(t=>grid.appendChild(card(t)));
+function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function drawDefaultCharacter(x,y,w,h){
+ctx.save();ctx.translate(x,y);ctx.scale(w/180,h/280);
+ctx.fillStyle="#0008";ctx.beginPath();ctx.ellipse(90,265,58,9,0,0,Math.PI*2);ctx.fill();
+const suit=ctx.createLinearGradient(20,100,150,260);suit.addColorStop(0,"#e5eef4");suit.addColorStop(1,"#354b68");ctx.fillStyle=suit;ctx.strokeStyle="#101c2e";ctx.lineWidth=5;
+ctx.beginPath();ctx.moveTo(55,105);ctx.quadraticCurveTo(90,88,125,105);ctx.lineTo(145,185);ctx.lineTo(124,197);ctx.lineTo(116,145);ctx.lineTo(125,263);ctx.lineTo(94,263);ctx.lineTo(88,188);ctx.lineTo(80,263);ctx.lineTo(49,263);ctx.lineTo(59,145);ctx.lineTo(45,198);ctx.lineTo(25,185);ctx.closePath();ctx.fill();ctx.stroke();
+ctx.beginPath();ctx.moveTo(50,69);ctx.quadraticCurveTo(53,14,90,12);ctx.quadraticCurveTo(132,13,132,70);ctx.lineTo(120,91);ctx.lineTo(61,91);ctx.closePath();ctx.fillStyle="#aebfcb";ctx.fill();ctx.stroke();
+ctx.fillStyle="#101c2e";ctx.beginPath();ctx.moveTo(51,58);ctx.quadraticCurveTo(90,35,131,58);ctx.lineTo(126,82);ctx.quadraticCurveTo(91,69,57,83);ctx.closePath();ctx.fill();
+ctx.fillStyle="#d7e2e8";ctx.strokeStyle="#101c2e";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(61,83);ctx.quadraticCurveTo(90,74,119,83);ctx.lineTo(115,101);ctx.quadraticCurveTo(90,113,65,101);ctx.closePath();ctx.fill();ctx.stroke();
+ctx.strokeStyle="#20344d";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(66,113);ctx.lineTo(90,135);ctx.lineTo(114,113);ctx.stroke();ctx.restore();
+}
+function drawCover(img,x,y,w,h){const s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.save();ctx.beginPath();ctx.ellipse(x+w/2,y+h*.46,w*.43,h*.46,0,0,Math.PI*2);ctx.clip();ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);ctx.restore();ctx.strokeStyle="#f4c45c";ctx.lineWidth=9;ctx.beginPath();ctx.ellipse(x+w/2,y+h*.46,w*.43,h*.46,0,0,Math.PI*2);ctx.stroke()}
+function render(){
+const W=canvas.width,H=canvas.height,t=chosen,id=t.id;
+let palettes={lying:["#efaaa1","#754a91","#151d3c"],royal:["#59300b","#e5aa32","#190c06"],attitude:["#052b60","#078ac2","#061327"],profile:["#062642","#087e9d","#071426"],champion:["#59310c","#edb633","#170b04"],squad:["#35105d","#b13de0","#100821"],sitting:["#17473f","#47b99c","#071d22"],action:["#601b11","#f05c2d","#1d0808"],neon:["#34075b","#d12fe7","#10051e"],cinematic:["#28384f","#a8b8c7","#090f1d"]};
+const p=palettes[id],g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,p[0]);g.addColorStop(.55,p[1]);g.addColorStop(1,p[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+const glow=ctx.createRadialGradient(W*.52,H*.4,20,W*.52,H*.4,600);glow.addColorStop(0,"#ffffff45");glow.addColorStop(1,"#00000000");ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ctx.save();ctx.globalAlpha=.22;ctx.strokeStyle="#fff";ctx.lineWidth=4;for(let i=0;i<18;i++){ctx.beginPath();ctx.moveTo(i*65-100,0);ctx.lineTo(i*65+250,H);ctx.stroke()}ctx.restore();
+if(id==="royal"){ctx.strokeStyle="#ffd66d";ctx.lineWidth=22;ctx.beginPath();ctx.arc(W/2,390,250,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#ffd66d";ctx.font="bold 115px Georgia";ctx.textAlign="center";ctx.fillText("♛",W/2,300)}
+if(id==="champion"){ctx.fillStyle="#ffd66d";ctx.font="bold 150px Georgia";ctx.textAlign="center";ctx.fillText("🏆",W/2,300)}
+if(id==="squad"){for(let i=0;i<4;i++){ctx.save();ctx.globalAlpha=.5;drawDefaultCharacter(90+i*180,450,150,280);ctx.restore()}}
+const photoX=id==="lying"?W*.17:W*.27,photoY=id==="lying"?H*.42:H*.27,photoW=id==="lying"?W*.66:W*.46,photoH=id==="lying"?H*.2:H*.37;
+if(uploaded){drawCover(uploaded,photoX,photoY,photoW,photoH)}else if(id==="lying"){ctx.save();ctx.translate(W*.12,H*.56);ctx.rotate(-.12);drawDefaultCharacter(0,0,W*.75,H*.23);ctx.restore()}else if(id==="sitting"){drawDefaultCharacter(W*.28,H*.28,W*.45,H*.4)}else{drawDefaultCharacter(photoX,photoY,photoW,photoH)}
+ctx.textAlign="center";ctx.fillStyle="#fff";ctx.shadowColor="#000";ctx.shadowBlur=16;ctx.font="900 78px system-ui";ctx.fillText(t.title,W/2,105,820);ctx.font="800 32px system-ui";ctx.fillText(t.sub,W/2,160,800);ctx.shadowBlur=0;
+const name=$("playerName").value.trim()||"YOUR NAME";ctx.fillStyle="#ffd15b";ctx.font="1000 65px system-ui";ctx.fillText(name.toUpperCase(),W/2,H-205,820);
+if($("showId").checked){ctx.fillStyle="#fff";ctx.font="bold 36px system-ui";ctx.fillText("BGMI ID: "+($("playerId").value.trim()||"YOUR ID"),W/2,H-145,820)}
+ctx.fillStyle="#fff";ctx.font="900 30px system-ui";ctx.fillText(($("tagline").value.trim()||t.tag).toUpperCase(),W/2,H-75,820);
+ctx.fillStyle="#fff";ctx.globalAlpha=.85;ctx.font="bold 25px system-ui";ctx.fillText("SK ESPORTS",W/2,H-25);ctx.globalAlpha=1;
+ctx.strokeStyle="#ffd15b";ctx.lineWidth=10;ctx.strokeRect(22,22,W-44,H-44);
+}
+$("playerPhoto").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f){uploaded=null;render();return}if(!f.type.startsWith("image/")){alert("Please choose an image file.");e.target.value="";return}const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{uploaded=img;render();URL.revokeObjectURL(url)};img.onerror=()=>{alert("Photo could not be opened.");URL.revokeObjectURL(url)};img.src=url});
+["playerName","playerId","tagline","showId"].forEach(id=>$(id).addEventListener("input",render));
+$("downloadPoster").addEventListener("click",()=>{render();const a=document.createElement("a");a.download="SK-ESPORTS-"+chosen.id+"-poster.png";a.href=canvas.toDataURL("image/png");a.click()});
+$("resetPoster").addEventListener("click",()=>{$("playerPhoto").value="";uploaded=null;$("playerName").value="SK Sahid YT";$("playerId").value="5555555555";$("tagline").value=chosen.tag;$("showId").checked=true;render()});
+$("selectedTitle").textContent=chosen.name+" preview";render();
+})();
+</script>
 <script src="assets/js/main.js"></script><script src="assets/js/ad-placements.js"></script>
 </body>
 </html>
