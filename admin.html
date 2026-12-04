@@ -20,14 +20,29 @@
 <div class="admin-actions"><button class="btn primary" type="submit">Sign in securely</button></div><p id="loginMessage" class="muted" role="status"></p></form></section>
 <section id="dashboard" class="admin-hidden">
 <div class="admin-top"><div><div class="eyebrow">SUPER ADMIN CONTROL</div><h2>WISHES & CREATIVE POSTS</h2><p id="signedInAs" class="muted"></p></div><button id="signOut" class="btn outline" type="button">Sign out</button></div>
-<section class="admin-panel"><h2 id="formHeading">CREATE NEW POST</h2><div class="admin-actions" style="margin:10px 0 18px"><button class="btn primary" type="button" id="quickTextPost">＋ Create Text Post</button><button class="btn outline" type="button" id="quickMediaPost">＋ Create Photo / GIF Post</button></div>
-<form id="postForm"><input id="postId" type="hidden"><div class="admin-grid">
-<div class="admin-field"><label for="postTitle">Post title *</label><input id="postTitle" required maxlength="120" placeholder="e.g. Happy Diwali / Eid Mubarak / New Year 2027"></div>
-<div class="admin-field"><label for="postContent">Post text / full article *</label><textarea id="postContent" placeholder="Write your full post, announcement, news or article here..."></textarea><p class="muted">Text-only posts are supported. You do not need to upload a photo or add a link.</p></div>
-<div class="admin-field"><label for="imageFile">Upload photo or animated GIF from mobile gallery (JPG/PNG/WebP/GIF, max 25 MB)</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
-<div class="admin-field"><label for="imageUrl">Or paste photo/GIF URL (optional)</label><input id="imageUrl" type="url" placeholder="https://..."></div><div class="admin-field"><label for="videoUrl">Video / YouTube link (optional)</label><input id="videoUrl" type="url" placeholder="https://youtube.com/watch?v=... or direct video URL"></div>
-<div class="admin-field"><label for="postStatus">Visibility</label><select id="postStatus"><option value="draft">Draft</option><option value="published">Publish on website</option><option value="hidden">Hidden</option></select></div>
-</div><div class="admin-actions"><button class="btn primary" type="submit" id="savePost">Publish Post</button><button class="btn outline" type="button" id="resetPost">Clear form</button></div><p id="postMessage" class="muted" role="status"></p></form></section>
+<section class="admin-panel"><h2>CREATE CONTENT</h2>
+<div class="admin-actions" style="margin:12px 0 20px">
+<button class="btn primary" type="button" id="quickTextPost">＋ Add Text Post</button>
+<button class="btn outline" type="button" id="quickMediaPost">＋ Add Media Post</button>
+</div>
+<section id="textPostPanel" class="admin-panel admin-hidden" style="margin:0 0 18px;background:#fbfcff">
+<h3>ADD TEXT POST</h3><p class="muted">Publish a text-only article or announcement. No image is needed.</p>
+<form id="textPostForm"><div class="admin-grid">
+<div class="admin-field"><label for="textPostTitle">Post title *</label><input id="textPostTitle" required maxlength="120" placeholder="Enter post title"></div>
+<div class="admin-field"><label for="textPostContent">Full text *</label><textarea id="textPostContent" required placeholder="Write your full post or article here..."></textarea></div>
+<div class="admin-field"><label for="textPostStatus">Visibility</label><select id="textPostStatus"><option value="draft">Draft</option><option value="published">Publish on website</option><option value="hidden">Hidden</option></select></div>
+</div><div class="admin-actions"><button class="btn primary" type="submit">Publish Text Post</button><button class="btn outline" type="button" id="cancelTextPost">Cancel</button></div><p id="textPostMessage" class="muted" role="status"></p></form></section>
+<section id="mediaPostPanel" class="admin-panel admin-hidden" style="margin:0;background:#fbfcff">
+<h3>ADD MEDIA POST</h3><p class="muted">Upload a photo or GIF, add a description and optionally attach a video link.</p>
+<form id="mediaPostForm"><div class="admin-grid">
+<div class="admin-field"><label for="mediaPostTitle">Post title *</label><input id="mediaPostTitle" required maxlength="120" placeholder="Enter media post title"></div>
+<div class="admin-field"><label for="mediaPostContent">Description / caption</label><textarea id="mediaPostContent" placeholder="Write a caption or description..."></textarea></div>
+<div class="admin-field"><label for="mediaPostFile">Upload photo or GIF (JPG/PNG/WebP/GIF, max 25 MB)</label><input id="mediaPostFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
+<div class="admin-field"><label for="mediaPostUrl">Or paste photo/GIF URL</label><input id="mediaPostUrl" type="url" placeholder="https://..."></div>
+<div class="admin-field"><label for="mediaPostVideo">Video / YouTube link (optional)</label><input id="mediaPostVideo" type="url" placeholder="https://youtube.com/..."></div>
+<div class="admin-field"><label for="mediaPostStatus">Visibility</label><select id="mediaPostStatus"><option value="draft">Draft</option><option value="published">Publish on website</option><option value="hidden">Hidden</option></select></div>
+</div><div class="admin-actions"><button class="btn primary" type="submit">Publish Media Post</button><button class="btn outline" type="button" id="cancelMediaPost">Cancel</button></div><p id="mediaPostMessage" class="muted" role="status"></p></form></section>
+</section>
 <section class="admin-panel" id="linkManager"><h2>ABOUT PAGE LINKS MANAGER</h2><p class="muted">Add or edit the links displayed on the public About page: YouTube, Telegram, Instagram, WhatsApp and any other website.</p><form id="linkForm"><input id="linkId" type="hidden"><div class="admin-grid"><div class="admin-field"><label for="linkTitle">Link name *</label><input id="linkTitle" required maxlength="70" placeholder="e.g. Official YouTube Channel"></div><div class="admin-field"><label for="linkUrl">Full URL *</label><input id="linkUrl" type="url" required placeholder="https://..."><div id="linkPreview" class="link-preview" aria-live="polite"></div></div><div class="admin-field"><label for="linkCategory">Category</label><select id="linkCategory"><option>Social Media</option><option>Video</option><option>Community</option><option>Download</option><option>Website</option><option>Other</option></select></div><div class="admin-field"><label for="linkStatus">Visibility</label><select id="linkStatus"><option value="published">Show on website</option><option value="hidden">Hidden</option></select></div></div><div class="admin-actions"><button class="btn primary" type="submit" id="saveLink">Save link</button><button class="btn outline" type="button" id="resetLink">Clear</button></div><p id="linkMessage" class="muted" role="status"></p></form><div class="admin-top"><h3>ALL LINKS</h3><button id="refreshLinks" class="btn outline" type="button">Refresh</button></div><div id="linksList"><p class="muted">Loading links…</p></div></section><section class="admin-panel"><div class="admin-top"><h2>ALL CREATIVE POSTS</h2><button id="refreshPosts" class="btn outline" type="button">Refresh</button></div><div id="postsList"><p class="muted">Loading posts…</p></div></section>
 </section></main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span data-year></span> SK ESPORTS</span><a href="posts.html">Public posts</a></div></footer>
