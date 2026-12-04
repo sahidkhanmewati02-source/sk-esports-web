@@ -7,7 +7,7 @@ else{
  const login=$("psAdminLogin"),tools=$("psAdminTools"),status=$("psAdminStatus"),list=$("psAdminTemplateList");
  const isAdmin=u=>(u?.email||"").toLowerCase()===ADMIN;
  const builtins=()=>window.SKPhotoStudio?.listBuiltInTemplates()||[];
- function setAdmin(u){const yes=isAdmin(u);login.hidden=yes;tools.hidden=!yes;if(yes)loadAdminList();}
+ function setAdmin(u){const yes=isAdmin(u);login.hidden=yes;tools.hidden=!yes;window.SKPhotoStudio?.setAdminMode(yes);if(yes)loadAdminList();}
  function makeRow(name,kind,actionText,action,preview){
   const row=document.createElement("div");row.className="ps-actions";row.style.cssText="align-items:center;justify-content:space-between;border-top:1px solid #e5eaf1;padding:10px 0";
   if(preview){const img=document.createElement("img");img.src=preview;img.alt=name;img.style.cssText="width:92px;height:64px;object-fit:cover;border-radius:8px";row.append(img);}
@@ -23,9 +23,9 @@ else{
   const {data,error}=await db.from("photo_studio_hidden_templates").select("template_id");
   if(error){console.warn("Hidden templates:",error.message);return;}
   for(const row of data||[])window.SKPhotoStudio?.removeTemplate(row.template_id);
-  const {data:uploaded,error:uploadError}=await db.from("photo_studio_templates").select("id,name,image_url").order("created_at",{ascending:false});
+  const {data:uploaded,error:uploadError}=await db.from("photo_studio_templates").select("id,name,image_url,storage_path").order("created_at",{ascending:false});
   if(uploadError){console.warn("Photo templates:",uploadError.message);return;}
-  for(const row of uploaded||[])window.SKPhotoStudio?.addTemplate({id:"admin-"+row.id,name:row.name,desc:"Admin uploaded template",artUrl:row.image_url,adminId:row.id});
+  for(const row of uploaded||[])window.SKPhotoStudio?.addTemplate({id:"admin-"+row.id,name:row.name,desc:"Admin uploaded template",artUrl:row.image_url,adminId:row.id,storagePath:row.storage_path});
  }
  async function loadAdminList(){
   list.replaceChildren();
@@ -62,6 +62,7 @@ else{
   window.SKPhotoStudio?.removeTemplate("admin-"+t.id);
   status.textContent="Template deleted.";loadAdminList();
  }
+ window.addEventListener("ps-delete-template",async e=>{const t=e.detail||{};if(!isAdmin((await db.auth.getUser()).data.user)){status.textContent="Only Super Admin can delete photos.";return;}if(String(t.id).startsWith("admin-")){await removeTemplate({id:t.adminId||String(t.id).slice(6),name:t.name,storage_path:t.storagePath});return;}if(!confirm('"'+t.name+'" design ko player gallery se hide karna hai?'))return;status.textContent="Hiding template…";const {data:userData}=await db.auth.getUser();const {error}=await db.from("photo_studio_hidden_templates").insert({template_id:t.id,created_by:userData.user.id});if(error){status.textContent="Delete failed: "+error.message;return;}window.SKPhotoStudio?.removeTemplate(t.id);status.textContent="Design player gallery se hide kar diya.";loadAdminList();});
  $("psAdminSignIn").addEventListener("click",async()=>{
   status.textContent="Signing in…";const email=$("psAdminEmail").value.trim().toLowerCase();
   if(email!==ADMIN){status.textContent="Only authorised Super Admin can sign in.";return;}
@@ -83,7 +84,7 @@ else{
   const imageUrl=db.storage.from("site-media").getPublicUrl(path).data.publicUrl;
   const {data,error}=await db.from("photo_studio_templates").insert({name,storage_path:path,image_url:imageUrl,created_by:userData.user.id}).select("id,name,image_url").single();
   if(error){await db.storage.from("site-media").remove([path]);status.textContent="Template save failed: "+error.message;return;}
-  window.SKPhotoStudio?.addTemplate({id:"admin-"+data.id,name:data.name,desc:"Admin uploaded template",artUrl:data.image_url,adminId:data.id});
+  window.SKPhotoStudio?.addTemplate({id:"admin-"+data.id,name:data.name,desc:"Admin uploaded template",artUrl:data.image_url,adminId:data.id,storagePath:path});
   $("psTemplateName").value="";$("psTemplateFile").value="";status.textContent="Template upload successful! Players ko ab Photo Studio mein dikh raha hai.";loadAdminList();
  });
  const {data:{session}}=await db.auth.getSession();
