@@ -66,7 +66,7 @@ async function saveTextPost(e){
  if(!userData.user||(userData.user.email||"").toLowerCase()!==ADMIN_EMAIL){message("textPostMessage","Admin session expired. Sign in again.");return;}
  const title=val("textPostTitle"),content=val("textPostContent");
  if(!title||!content){message("textPostMessage","Enter both a title and post text.");return;}
- const payload={title,content,post_type:"announcement",status:val("textPostStatus"),image_url:null,video_url:null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString(),created_by:userData.user.id};
+ const payload={title,content,post_type:"announcement",status:$("textPostPublic").checked?"published":"draft",image_url:null,video_url:null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString(),created_by:userData.user.id};
  const {error}=await supabase.from("site_posts").insert(payload);
  if(error){message("textPostMessage","Save failed: "+error.message);return;}
  message("textPostMessage","Text post published/saved successfully.");$("textPostForm").reset();loadPosts();
@@ -85,7 +85,7 @@ async function saveMediaPost(e){
   imageUrl=supabase.storage.from("site-media").getPublicUrl(path).data.publicUrl;
  }
  if(!imageUrl&&!val("mediaPostVideo")){message("mediaPostMessage","Upload a photo/GIF, paste its URL, or add a video link.");return;}
- const payload={title,content:val("mediaPostContent"),post_type:"announcement",status:val("mediaPostStatus"),image_url:imageUrl,video_url:val("mediaPostVideo")||null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString(),created_by:userData.user.id};
+ const payload={title,content:val("mediaPostContent"),post_type:"announcement",status:$("mediaPostPublic").checked?"published":"draft",image_url:imageUrl,video_url:val("mediaPostVideo")||null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString(),created_by:userData.user.id};
  const {error}=await supabase.from("site_posts").insert(payload);
  if(error){message("mediaPostMessage","Save failed: "+error.message);return;}
  message("mediaPostMessage","Media post published/saved successfully.");$("mediaPostForm").reset();loadPosts();
