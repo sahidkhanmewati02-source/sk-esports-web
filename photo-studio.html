@@ -23,7 +23,19 @@
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">SK</span><span>SK <b>ESPORTS</b><small>BGMI PHOTO STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="download.html">Download App</a><a href="posts.html">Posts</a><a href="card-studio.html">Card Studio</a><a class="active" href="photo-studio.html">Photo Studio</a><a href="about.html">About</a></nav></header>
 <main class="ps-wrap">
 <section class="ps-hero"><span class="ps-kicker">NO AI API CHARGE · TEMPLATE STUDIO</span><h1>BGMI PHOTO <span>STUDIO</span></h1><p>Apna favourite gaming poster template chuno. Chaaho toh game character ki jagah apni photo lagao — photo upload nahi karoge toh original fictional game character hi rahega.</p></section>
-<div class="ps-section-title"><h2>Choose your poster style</h2><small>13 ready-made designs</small></div>
+<section class="ps-panel" id="templateAdmin" style="margin:12px 0 20px">
+<div class="ps-section-title" style="margin:0"><h2>Admin: Manage Templates</h2><small>Super Admin only</small></div>
+<p class="ps-help">Yahan upload kiye gaye templates players ko isi Photo Studio mein dikhai denge.</p>
+<div id="psAdminLogin">
+<div class="ps-row" style="margin-top:12px"><div class="ps-field"><label for="psAdminEmail">Admin email</label><input id="psAdminEmail" type="email" value="sahidkhanmewati02@gmail.com" autocomplete="username"></div><div class="ps-field"><label for="psAdminPassword">Admin password</label><input id="psAdminPassword" type="password" autocomplete="current-password"></div></div>
+<div class="ps-actions"><button class="ps-btn" id="psAdminSignIn" type="button">Admin Sign In</button></div>
+</div>
+<div id="psAdminTools" hidden>
+<div class="ps-row" style="margin-top:12px"><div class="ps-field"><label for="psTemplateName">Template name</label><input id="psTemplateName" maxlength="32" placeholder="e.g. Dragon Warrior"></div><div class="ps-field"><label for="psTemplateFile">Upload artwork (JPG / PNG / WebP, max 15 MB)</label><input id="psTemplateFile" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+<div class="ps-actions"><button class="ps-btn gold" id="psUploadTemplate" type="button">Upload Template</button><button class="ps-btn light" id="psAdminSignOut" type="button">Sign Out</button></div>
+<div id="psAdminStatus" class="ps-help" role="status"></div><div id="psAdminTemplateList"></div>
+</div></section>
+<div class="ps-section-title"><h2>Choose your poster style</h2><small>Ready-made designs + Admin uploads</small></div>
 <section class="ps-grid" id="templateGrid" aria-label="Poster templates"></section>
 <section class="ps-editor">
 <div class="ps-panel"><h2 id="selectedTitle">Poster preview</h2><div class="ps-preview"><canvas id="posterCanvas" width="900" height="1200" aria-label="Poster preview"></canvas></div><p class="ps-help">Preview tumhare phone/browser mein banta hai. Download se pehle naam aur ID check kar lena.</p></div>
@@ -57,7 +69,7 @@ const templates=[
 ];
 let chosen=templates[0],uploaded=null;
 const artworkCache={};
-function artwork(t){if(!t.art)return null;if(!artworkCache[t.id]){const img=new Image();img.src="photo-templates/"+t.art;artworkCache[t.id]=img;}return artworkCache[t.id]}
+function artwork(t){const src=t.artUrl||(t.art?"photo-templates/"+t.art:"");if(!src)return null;if(!artworkCache[t.id]){const img=new Image();img.crossOrigin="anonymous";img.src=src;artworkCache[t.id]=img;}return artworkCache[t.id]}
 const grid=document.getElementById("templateGrid"),canvas=document.getElementById("posterCanvas"),ctx=canvas.getContext("2d");
 const $=id=>document.getElementById(id);
 function avatarSvg(theme){
@@ -69,8 +81,9 @@ else if(sitting){body='<path d="M55 105 Q90 88 125 105 L139 175 111 184 105 145 
 else{body='<path d="M55 105 Q90 88 125 105 L145 185 124 197 116 145 125 263 94 263 88 188 80 263 49 263 59 145 45 198 25 185Z" fill="url(#armor)" stroke="#101c2e" stroke-width="6"/>'+helmet;}
 return '<svg viewBox="0 0 180 280" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="armor" x2="1" y2="1"><stop stop-color="'+(royal?'#ffe29a':'#d9e6ee')+'"/><stop offset="1" stop-color="'+(royal?'#98651d':'#354b68')+'"/></linearGradient><linearGradient id="helm" x2="1" y2="1"><stop stop-color="#e9f4f9"/><stop offset="1" stop-color="#425a76"/></linearGradient></defs><ellipse cx="90" cy="265" rx="58" ry="9" fill="#000" opacity=".4"/>'+body+'<path d="M66 113 L90 135 114 113" fill="none" stroke="#20344d" stroke-width="7"/>'+(royal?'<path d="M48 48 L57 9 82 30 92 3 108 30 132 9 137 49Z" fill="#f3c34e" stroke="#6d4311" stroke-width="5"/>':'')+(action?'<path d="M28 122 L4 80 M145 125 L174 74" stroke="#7ceaff" stroke-width="8" stroke-linecap="round"/>':'')+'</svg>';
 }
-function card(t){const b=document.createElement("button");b.type="button";b.className="ps-template"+(t.id===chosen.id?" active":"");b.dataset.theme=t.id;b.innerHTML='<div class="ps-thumb">'+(t.art?'<img class="ps-thumb-art" src="photo-templates/'+t.art+'" alt="" loading="lazy">':'<span class="avatar">'+avatarSvg(t.id)+'</span>')+'<span class="mini-copy">'+t.title+'</span><span class="mini-id">SK ESPORTS</span></div><strong>'+t.name+'</strong><small>'+t.desc+'</small>';b.addEventListener("click",()=>{chosen=t;document.querySelectorAll(".ps-template").forEach(x=>x.classList.toggle("active",x.dataset.theme===t.id));$("selectedTitle").textContent=t.name+" preview";render()});return b}
+function card(t){const b=document.createElement("button");b.type="button";b.className="ps-template"+(t.id===chosen.id?" active":"");b.dataset.theme=t.id;b.innerHTML='<div class="ps-thumb">'+(t.art||t.artUrl?'<img class="ps-thumb-art" src="'+(t.artUrl||("photo-templates/"+t.art))+'" alt="" loading="lazy">':'<span class="avatar">'+avatarSvg(t.id)+'</span>')+'<span class="mini-copy">'+t.title+'</span><span class="mini-id">SK ESPORTS</span></div><strong>'+t.name+'</strong><small>'+t.desc+'</small>';b.addEventListener("click",()=>{chosen=t;document.querySelectorAll(".ps-template").forEach(x=>x.classList.toggle("active",x.dataset.theme===t.id));$("selectedTitle").textContent=t.name+" preview";render()});return b}
 templates.forEach(t=>grid.appendChild(card(t)));
+window.SKPhotoStudio={addTemplate(t){if(templates.some(x=>x.id===t.id))return false;templates.push(t);grid.appendChild(card(t));const img=artwork(t);img.onload=()=>{if(chosen.id===t.id)render()};return true;},removeTemplate(id){const i=templates.findIndex(x=>x.id===id);if(i<0)return false;const wasChosen=chosen.id===id;templates.splice(i,1);const el=grid.querySelector('[data-theme="'+id+'"]');if(el)el.remove();delete artworkCache[id];if(wasChosen){chosen=templates[0];document.querySelectorAll(".ps-template").forEach(x=>x.classList.toggle("active",x.dataset.theme===chosen.id));$("selectedTitle").textContent=chosen.name+" preview";render();}return true;}};
 function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function drawDefaultCharacter(x,y,w,h){
 ctx.save();ctx.translate(x,y);ctx.scale(w/180,h/280);
@@ -110,6 +123,6 @@ $("resetPoster").addEventListener("click",()=>{$("playerPhoto").value="";uploade
 $("selectedTitle").textContent=chosen.name+" preview";render();
 })();
 </script>
-<script src="assets/js/main.js"></script><script src="assets/js/ad-placements.js"></script>
+<script src="assets/js/main.js"></script><script src="assets/js/ad-placements.js"></script><script src="assets/js/supabase-config.js"></script><script type="module" src="assets/js/photo-studio-admin.js?v=20261204-1"></script>
 </body>
 </html>
