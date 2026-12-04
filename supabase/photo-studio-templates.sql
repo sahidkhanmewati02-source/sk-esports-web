@@ -102,3 +102,12 @@ to authenticated
 using (
   lower(coalesce(auth.jwt()->>'email','')) = 'sahidkhanmewati02@gmail.com'
 );
+
+
+-- Explicit table privileges required in addition to the RLS policies above.
+-- These grants do not bypass RLS; the policies still restrict admin writes.
+grant usage on schema public to anon, authenticated;
+grant select on table public.photo_studio_templates to anon, authenticated;
+grant insert, delete on table public.photo_studio_templates to authenticated;
+grant select on table public.photo_studio_hidden_templates to anon, authenticated;
+grant insert, delete on table public.photo_studio_hidden_templates to authenticated;
