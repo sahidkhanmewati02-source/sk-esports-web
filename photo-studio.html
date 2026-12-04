@@ -53,21 +53,7 @@
 <footer class="footer"><div class="wrap footer-inner"><span>© <span data-year></span> SK ESPORTS</span><span>Play fair. Respect every player.</span><span class="footer-links"><a href="privacy.html">Privacy Policy</a><a href="admin.html">Website Admin</a></span></div></footer>
 <script>
 (() => {
-const templates=[
-{id:"lying",name:"Lying Pose",desc:"Relaxed game-character pose",art:"lying-pose.jpg",title:"DREAM BIG",sub:"PLAY HARD",tag:"REST • AIM • WIN"},
-{id:"royal",name:"Royal King",desc:"Golden throne & crown theme",art:"royal-king.jpg",title:"KING OF BGMI",sub:"THE ROYAL PLAYER",tag:"RULE YOUR GAME"},
-{id:"attitude",name:"Attitude",desc:"Blue lightning action look",art:"attitude.jpg",title:"NO FEAR",sub:"ONLY SKILL",tag:"EAT • GAME • SLEEP"},
-{id:"profile",name:"Player Profile",desc:"Name, ID & stats layout",title:"PLAYER PROFILE",sub:"BATTLEGROUNDS",tag:"PLAYER CARD"},
-{id:"champion",name:"Champion",desc:"Trophy & winner celebration",title:"CHAMPION",sub:"WINNER NEVER QUITS",tag:"VICTORY"},
-{id:"squad",name:"Squad",desc:"Four fictional game avatars",title:"SQUAD",sub:"TEAM • STRATEGY",tag:"VICTORY TOGETHER"},
-{id:"sitting",name:"Sitting Pose",desc:"Cool seated character theme",art:"sitting-pose.jpg",title:"STAY CALM",sub:"PLAY BGMI",tag:"COOL • FOCUSED"},
-{id:"action",name:"Walking Pose",desc:"Dynamic battle-ready look",art:"walking-pose.jpg",title:"ON A MISSION",sub:"READY FOR BATTLE",tag:"LOCK • LOAD • WIN"},
-{id:"fire",name:"Fire Effect",desc:"Flame-powered battle artwork",art:"fire-effect.jpg",title:"BORN IN FIRE",sub:"FEAR THE FLAME",tag:"IGNITE • DOMINATE"},
-{id:"neon",name:"Neon Effect",desc:"Purple neon gaming style",art:"neon-effect.jpg",title:"NEON PLAYER",sub:"LIGHT UP THE GAME",tag:"BE DIFFERENT"},
-{id:"anime",name:"Anime Style",desc:"Anime-inspired game artwork",art:"anime-style.jpg",title:"ANIME WARRIOR",sub:"UNLEASH YOUR POWER",tag:"LEVEL UP"},
-{id:"conqueror",name:"Conqueror Profile",desc:"Conqueror rank showcase",art:"conqueror-profile.jpg",title:"CONQUEROR",sub:"TOP TIER PLAYER",tag:"CLAIM YOUR CROWN"},
-{id:"cinematic",name:"Cinematic",desc:"Moody movie-poster style",title:"THE LAST ZONE",sub:"SURVIVE • CONQUER",tag:"LEGEND IN GAME"}
-];
+const templates=[];
 let chosen=templates[0],uploaded=null;
 const artworkCache={};
 function artwork(t){const src=t.artUrl||(t.art?"photo-templates/"+t.art:"");if(!src)return null;if(!artworkCache[t.id]){const img=new Image();img.crossOrigin="anonymous";img.src=src;artworkCache[t.id]=img;}return artworkCache[t.id]}
