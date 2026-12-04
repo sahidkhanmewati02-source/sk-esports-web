@@ -1,21 +1,46 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d19"><meta name="description" content="Free BGMI photo card editor by SK ESPORTS."><title>Photo Studio | SK ESPORTS</title><link rel="stylesheet" href="assets/css/style.css">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="AI-powered BGMI photo editing is coming soon to SK ESPORTS Photo Studio.">
+<title>Photo Studio | SK ESPORTS</title>
+<link rel="stylesheet" href="assets/css/style.css">
 <style>
-.photo-studio{background:#f5f7fb;color:#172033;min-height:100vh}.photo-main{width:min(100% - 28px,1100px);margin:auto;padding:34px 0 65px}.photo-head{text-align:center;margin-bottom:24px}.photo-head h1{font-size:clamp(34px,7vw,56px);margin:8px 0}.photo-head h1 span{color:#b58a37}.photo-editor{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;align-items:start}.photo-controls,.photo-preview{background:#fff;border:1px solid #e3e7ee;border-radius:16px;padding:18px}.photo-controls h2{margin:0 0 15px;font-size:22px}.photo-field{margin-bottom:13px}.photo-field label{display:block;font-size:11px;font-weight:800;color:#596579;margin-bottom:6px}.photo-field input,.photo-field select{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:11px;border:1px solid #d7dce5;border-radius:8px;background:white;font:inherit}.photo-field input[type=file]{font-size:12px}.photo-field input[type=color]{height:44px;padding:4px}.photo-preview{background:#141b2a}.photo-preview h2{color:white;font-size:17px;margin:0 0 12px}.photo-canvas-wrap{width:100%;overflow:hidden;border-radius:10px;background:#080d19}.photo-canvas-wrap canvas{display:block;width:100%;height:auto}.photo-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.photo-buttons button{flex:1;min-width:120px}.photo-hint{font-size:12px;line-height:1.6;color:#aeb8ca;margin-top:12px}.photo-free-note{margin-top:18px;background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:14px;color:#536074;font-size:13px;line-height:1.6}@media(max-width:800px){.photo-editor{grid-template-columns:1fr}.photo-preview{order:-1}.photo-controls{padding:15px}}
-</style></head><body class="photo-studio">
+.photo-studio{background:#f5f7fb;color:#172033;min-height:100vh}
+.photo-main{width:min(100% - 28px,900px);margin:auto;padding:48px 0 80px}
+.ai-coming{background:#fff;border:1px solid #e3e7ee;border-radius:22px;padding:clamp(24px,6vw,56px);text-align:center;box-shadow:0 14px 40px #1018280d}
+.ai-icon{width:76px;height:76px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#101b35,#255b9b);color:#fff;font-size:35px}
+.ai-coming h1{font-size:clamp(32px,7vw,54px);line-height:1.1;margin:10px 0 16px}
+.ai-coming h1 span{color:#b58a37}
+.ai-coming p{max-width:620px;margin:0 auto;color:#5d687a;line-height:1.75}
+.ai-pill{display:inline-block;border:1px solid #e6d6ae;background:#fff8e8;color:#88651d;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.ai-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 24px;text-align:left}
+.ai-step{background:#f6f8fb;border:1px solid #e7ebf1;border-radius:13px;padding:15px}
+.ai-step b{display:block;margin-bottom:6px;color:#172033}
+.ai-step small{color:#657186;line-height:1.5}
+.ai-note{font-size:13px!important;margin-top:18px!important}
+@media(max-width:620px){.photo-main{padding-top:28px}.ai-steps{grid-template-columns:1fr}.ai-step{text-align:center}}
+</style>
+</head>
+<body class="photo-studio">
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">SK</span><span>SK <b>ESPORTS</b><small>BGMI PHOTO STUDIO</small></span></a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="download.html">Download App</a><a href="posts.html">Posts</a><a href="card-studio.html">Card Studio</a><a class="active" href="photo-studio.html">Photo Studio</a><a href="about.html">About</a></nav></header>
-<main class="photo-main"><section class="photo-head"><div class="eyebrow">FREE • BROWSER-BASED EDITOR</div><h1>BGMI PHOTO <span>STUDIO</span></h1><p>Upload a photo, add your player details and download your card.</p></section>
-<div class="photo-editor"><section class="photo-controls"><h2>Make your player card</h2>
-<div class="photo-field"><label for="photoInput">UPLOAD PHOTO</label><input id="photoInput" type="file" accept="image/*"></div>
-<div class="photo-field"><label for="playerName">BGMI NAME</label><input id="playerName" maxlength="22" placeholder="Your in-game name"></div>
-<div class="photo-field"><label for="playerId">BGMI ID</label><input id="playerId" maxlength="20" placeholder="Your player ID"></div>
-<div class="photo-field"><label for="playerLevel">LEVEL</label><input id="playerLevel" maxlength="4" inputmode="numeric" placeholder="e.g. 75"></div>
-<div class="photo-field"><label for="playerClan">CLAN / EXTRA TEXT</label><input id="playerClan" maxlength="24" placeholder="Clan name (optional)"></div>
-<div class="photo-field"><label for="photoTemplate">CARD THEME</label><select id="photoTemplate"><option value="gold">Gold / Dark</option><option value="cyan">Cyan / Cyber</option><option value="red">Red / Warrior</option><option value="purple">Purple / Royal</option></select></div>
-<div class="photo-field"><label for="accentColor">ACCENT COLOUR</label><input id="accentColor" type="color" value="#e8c36d"></div>
-<div class="photo-buttons"><button class="btn primary" id="downloadPhoto" type="button">Download PNG</button><button class="btn" id="resetPhoto" type="button">Reset</button></div>
-<p class="photo-hint">Photo editing happens in your browser. Your uploaded photo is not sent to our website.</p>
-</section><section class="photo-preview"><h2>Live Preview</h2><div class="photo-canvas-wrap"><canvas id="photoCanvas" width="1080" height="1350" aria-label="BGMI player card preview"></canvas></div><p class="photo-hint">Preview is a sample layout; more templates and effects can be added later.</p></section></div>
-<div class="photo-free-note"><b>Free test version:</b> This editor uses no AI API and no extra image storage. AI editing can be added later with a separate usage limit and cost control.</div></main>
+<main class="photo-main">
+<section class="ai-coming">
+<div class="ai-icon" aria-hidden="true">✦</div>
+<div class="ai-pill">AI PHOTO EDITING · COMING SOON</div>
+<h1>BGMI PHOTO <span>STUDIO</span></h1>
+<p>Apni BGMI photo ya screenshot upload karo, apne words mein prompt likho, aur AI se apni pasand ka edit banao. Sirf name/ID text lagane wala editor ab yahan nahi hai.</p>
+<div class="ai-steps">
+<div class="ai-step"><b>1. Upload</b><small>Apni player photo ya BGMI screenshot select karo.</small></div>
+<div class="ai-step"><b>2. Prompt likho</b><small>Jaise “blue lightning, smoke aur cinematic esports poster look”.</small></div>
+<div class="ai-step"><b>3. AI edit & download</b><small>Edited image preview karo, phir download karo.</small></div>
+</div>
+<p class="ai-note">AI editing abhi available nahi hai. Feature ko secure AI service aur cost limits ke saath baad mein launch kiya jayega. Is page par abhi photo upload ya edit nahi hoti.</p>
+</section>
+</main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span data-year></span> SK ESPORTS</span><span>Play fair. Respect every player.</span><span class="footer-links"><a href="privacy.html">Privacy Policy</a><a href="admin.html">Website Admin</a></span></div></footer>
-<script src="assets/js/main.js"></script><script src="assets/js/photo-studio.js"></script><script src="assets/js/ad-placements.js"></script></body></html>
+<script src="assets/js/main.js"></script><script src="assets/js/ad-placements.js"></script>
+</body>
+</html>
