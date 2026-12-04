@@ -15,6 +15,15 @@ if (!configured) {
   $("loginForm").addEventListener("submit", signIn);
   $("signOut").addEventListener("click", signOut);
   $("postForm").addEventListener("submit", savePost);
+  $("quickTextPost").addEventListener("click", () => {
+    $("postTitle").placeholder = "Write an article or announcement title";
+    $("postContent").placeholder = "Write your complete text post here...";
+    $("postContent").focus();
+  });
+  $("quickMediaPost").addEventListener("click", () => {
+    $("postTitle").placeholder = "Give your photo / GIF post a title";
+    $("imageFile").focus();
+  });
   $("resetPost").addEventListener("click", resetForm);
   $("refreshPosts").addEventListener("click", loadPosts);
   $("linkForm").addEventListener("submit", saveLink);
