@@ -26,6 +26,7 @@
 <section class="ps-panel" id="templateAdmin" style="margin:12px 0 20px">
 <div class="ps-section-title" style="margin:0"><h2>Admin: Manage Templates</h2><small>Super Admin only</small></div>
 <p class="ps-help">Yahan upload kiye gaye templates players ko isi Photo Studio mein dikhai denge.</p>
+<div id="psAdminStatus" class="ps-help" role="status"></div>
 <div id="psAdminLogin">
 <div class="ps-row" style="margin-top:12px"><div class="ps-field"><label for="psAdminEmail">Admin email</label><input id="psAdminEmail" type="email" value="sahidkhanmewati02@gmail.com" autocomplete="username"></div><div class="ps-field"><label for="psAdminPassword">Admin password</label><input id="psAdminPassword" type="password" autocomplete="current-password"></div></div>
 <div class="ps-actions"><button class="ps-btn" id="psAdminSignIn" type="button">Admin Sign In</button></div>
@@ -33,7 +34,7 @@
 <div id="psAdminTools" hidden>
 <div class="ps-row" style="margin-top:12px"><div class="ps-field"><label for="psTemplateName">Template name</label><input id="psTemplateName" maxlength="32" placeholder="e.g. Dragon Warrior"></div><div class="ps-field"><label for="psTemplateFile">Upload artwork (JPG / PNG / WebP, max 15 MB)</label><input id="psTemplateFile" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
 <div class="ps-actions"><button class="ps-btn gold" id="psUploadTemplate" type="button">Upload Template</button><button class="ps-btn light" id="psAdminSignOut" type="button">Sign Out</button></div>
-<div id="psAdminStatus" class="ps-help" role="status"></div><div id="psAdminTemplateList"></div>
+<div id="psAdminTemplateList"></div>
 </div></section>
 <div class="ps-section-title"><h2>Choose your poster style</h2><small>Ready-made designs + Admin uploads</small></div>
 <section class="ps-grid" id="templateGrid" aria-label="Poster templates"></section>
