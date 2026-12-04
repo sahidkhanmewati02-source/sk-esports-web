@@ -16,13 +16,26 @@ if (!configured) {
   $("signOut").addEventListener("click", signOut);
   $("postForm").addEventListener("submit", savePost);
   $("quickTextPost").addEventListener("click", () => {
-    $("postTitle").placeholder = "Write an article or announcement title";
-    $("postContent").placeholder = "Write your complete text post here...";
+    resetForm();
+    $("formHeading").textContent = "CREATE TEXT-ONLY POST";
+    $("postTitle").placeholder = "Enter your post title";
+    $("postContent").placeholder = "Write your complete article, announcement or news here...";
+    $("postContent").required = true;
+    $("imageFile").value = "";
+    $("imageUrl").value = "";
+    $("videoUrl").value = "";
+    $("savePost").textContent = "Publish Text Post";
     $("postContent").focus();
+    $("postForm").scrollIntoView({behavior:"smooth",block:"start"});
   });
   $("quickMediaPost").addEventListener("click", () => {
+    resetForm();
+    $("formHeading").textContent = "CREATE PHOTO / GIF POST";
     $("postTitle").placeholder = "Give your photo / GIF post a title";
+    $("postContent").required = false;
+    $("savePost").textContent = "Publish Photo / GIF Post";
     $("imageFile").focus();
+    $("postForm").scrollIntoView({behavior:"smooth",block:"start"});
   });
   $("resetPost").addEventListener("click", resetForm);
   $("refreshPosts").addEventListener("click", loadPosts);
@@ -54,7 +67,7 @@ function showDashboard(user){
  $("signedInAs").textContent="Signed in as "+user.email;loadPosts();loadLinks();
 }
 function message(id,text){$(id).textContent=text;}
-function resetForm(){$("postForm").reset();$("postId").value="";$("formHeading").textContent="CREATE CREATIVE POST";$("savePost").textContent="Save creative post";$("imageFile").value="";}
+function resetForm(){$("postForm").reset();$("postId").value="";$("formHeading").textContent="CREATE NEW POST";$("savePost").textContent="Publish Post";$("postContent").required=false;$("imageFile").value="";}
 function val(id){return $(id).value.trim();}
 async function savePost(e){
  e.preventDefault();message("postMessage","Saving…");
@@ -68,6 +81,8 @@ async function savePost(e){
   if(error){message("postMessage","Media upload failed: "+error.message);return;}
   imageUrl=supabase.storage.from("site-media").getPublicUrl(path).data.publicUrl;
  }
+ if(!val("postTitle")){message("postMessage","Please enter a post title.");return;}
+ if(!val("postContent")&&!imageUrl&&!val("videoUrl")){message("postMessage","Add some text, a photo/GIF or a video link before publishing.");return;}
  const payload={title:val("postTitle"),content:val("postContent"),post_type:"announcement",status:val("postStatus"),image_url:imageUrl,video_url:val("videoUrl")||null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString()};
  const id=val("postId");
  const result=id?await supabase.from("site_posts").update(payload).eq("id",id):await supabase.from("site_posts").insert({...payload,created_by:userData.user.id});
