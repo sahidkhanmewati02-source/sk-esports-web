@@ -13,13 +13,12 @@ async function loadPosts(){
  data.forEach(post=>{
   const card=document.createElement("article");card.className="post-card";card.style.cursor="default";
   const displayImage=post.youtube_thumbnail_url||post.image_url;
-  if(displayImage){const img=document.createElement("img");img.src=displayImage;img.alt=post.title||"SK ESPORTS post";img.loading="lazy";card.append(img);}
+  if(displayImage){const img=document.createElement("img");img.src=displayImage;img.alt=post.title||"SK ESPORTS post";img.loading="lazy";if(post.video_url){const thumbLink=document.createElement("a");thumbLink.href=post.video_url;thumbLink.target="_blank";thumbLink.rel="noopener noreferrer";thumbLink.setAttribute("aria-label","YouTube par video dekhein");thumbLink.append(img);card.append(thumbLink);}else{card.append(img);}}
   if(post.is_pinned)card.append(safeText("span","📌 PINNED","post-meta"));
   const copy=document.createElement("div");copy.className="post-card-body";
   copy.append(safeText("p",new Date(post.created_at).toLocaleDateString(),"post-meta"));
   if(post.title)copy.append(safeText("h2",post.title));
   if(post.content)copy.append(safeText("p",post.content,"post-full-content"));
-  if(post.video_url){const link=document.createElement("a");link.className="btn primary post-video";link.href=post.video_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open video / link ↗";copy.append(link);}
   card.append(copy);list.append(card);
  });
 }
