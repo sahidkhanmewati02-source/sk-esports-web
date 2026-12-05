@@ -48,11 +48,7 @@ if (!configured) {
     if(view === "list") loadAds();
     $("adsManager").scrollIntoView({behavior:"smooth",block:"start"});
   };
-  window.addEventListener("sk:ads-view", event => {
-    if (event.detail?.view === "list") loadAds();
-    if (event.detail?.view === "create") resetAdForm();
-  });
-  $("openAdsList").addEventListener("click", () => showAdsView("list"));
+$("openAdsList").addEventListener("click", () => showAdsView("list"));
   $("openCreateAd").addEventListener("click", () => { resetAdForm(); showAdsView("create"); });
   $("backToAdsList").addEventListener("click", () => showAdsView("list"));
   $("createAdFromList").addEventListener("click", () => { resetAdForm(); showAdsView("create"); });
