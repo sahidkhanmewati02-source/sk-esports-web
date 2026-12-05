@@ -1,4 +1,6 @@
 -- SK ESPORTS Website Ads Manager
+-- IMPORTANT: The website code uses public.site_ads (not public.website_ads).
+-- Run this file in Supabase SQL Editor to create the exact table used by admin.js and ad-placements.js.
 create table if not exists public.site_ads (
  id uuid primary key default gen_random_uuid(),
  name text not null,
