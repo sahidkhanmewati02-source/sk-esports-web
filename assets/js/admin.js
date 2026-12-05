@@ -37,23 +37,7 @@ if (!configured) {
   $("appUpdateForm").addEventListener("submit", saveAppUpdate);
   $("resetAppUpdate").addEventListener("click", resetAppUpdateForm);
   $("refreshAppUpdates").addEventListener("click", loadAppUpdates);
-  const showAppReleaseView = (view, toggle = false) => {
-    const formPanel = $("appReleaseFormPanel");
-    const listPanel = $("appReleaseListPanel");
-    const currentOpen = view === "form" ? !formPanel.hidden : !listPanel.hidden;
-    const nextView = toggle && currentOpen ? "closed" : view;
-    formPanel.hidden = nextView !== "form";
-    listPanel.hidden = nextView !== "list";
-    formPanel.classList.toggle("admin-hidden", nextView !== "form");
-    listPanel.classList.toggle("admin-hidden", nextView !== "list");
-    if (nextView === "list") loadAppUpdates();
-  };
-  $("openAppReleaseForm").addEventListener("click", () => showAppReleaseView("form", true));
-  $("openAppReleaseList").addEventListener("click", () => showAppReleaseView("list", true));
-  $("closeAppReleaseForm").addEventListener("click", () => showAppReleaseView("form", true));
-  $("closeAppReleaseList").addEventListener("click", () => showAppReleaseView("list", true));
-
-  $("adsForm").addEventListener("submit", saveAd);
+$("adsForm").addEventListener("submit", saveAd);
   const showAdsView = (view, toggleCurrent = false) => {
     const createPanel = $("adsCreatePanel");
     const listPanel = $("adsListPanel");
