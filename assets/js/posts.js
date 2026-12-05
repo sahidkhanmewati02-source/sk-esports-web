@@ -6,13 +6,15 @@ const safeText=(tag,value,className)=>{const el=document.createElement(tag);if(c
 if(!client){list.textContent="Posts are temporarily unavailable.";}
 else loadPosts();
 async function loadPosts(){
- const {data,error}=await client.from("site_posts").select("id,title,content,image_url,video_url,created_at").eq("status","published").order("created_at",{ascending:false});
+ const {data,error}=await client.from("site_posts").select("id,title,content,image_url,video_url,youtube_thumbnail_url,is_pinned,pinned_at,created_at").eq("status","published").order("is_pinned",{ascending:false}).order("pinned_at",{ascending:false,nullsFirst:false}).order("created_at",{ascending:false});
  list.replaceChildren();
  if(error){list.append(safeText("p","Could not load posts right now.","post-empty"));return;}
  if(!data?.length){list.append(safeText("p","No published posts yet. Please check again soon.","post-empty"));return;}
  data.forEach(post=>{
   const card=document.createElement("article");card.className="post-card";card.style.cursor="default";
-  if(post.image_url){const img=document.createElement("img");img.src=post.image_url;img.alt=post.title||"SK ESPORTS post";img.loading="lazy";card.append(img);}
+  const displayImage=post.youtube_thumbnail_url||post.image_url;
+  if(displayImage){const img=document.createElement("img");img.src=displayImage;img.alt=post.title||"SK ESPORTS post";img.loading="lazy";card.append(img);}
+  if(post.is_pinned)card.append(safeText("span","📌 PINNED","post-meta"));
   const copy=document.createElement("div");copy.className="post-card-body";
   copy.append(safeText("p",new Date(post.created_at).toLocaleDateString(),"post-meta"));
   if(post.title)copy.append(safeText("h2",post.title));
