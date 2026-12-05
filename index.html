@@ -4,8 +4,8 @@
 <main class="home-download-only"><section class="home-download-card"><div class="home-download-mark">SK</div><div class="eyebrow">OFFICIAL BGMI TOURNAMENT APPLICATION</div><h1>SK <span>ESPORTS</span></h1><p>Join the battle. Download the official SK ESPORTS Android app.</p><a class="btn primary home-download-btn" href="download.html">⬇ &nbsp; DOWNLOAD APK</a><div class="home-download-meta">LATEST VERSION 1.0.0 <span>•</span> ANDROID</div></section><section class="home-posts-section" aria-labelledby="homePostsHeading">
 <div class="home-posts-wrap">
 <div class="home-posts-heading"><div class="eyebrow">LATEST UPDATES</div><h2 id="homePostsHeading">SK ESPORTS POSTS</h2><p>Latest announcements, photos and updates</p></div>
-<div id="homePostListing" class="home-post-listing"><p class="home-post-state">Loading posts...</p></div>
 <div id="homePinnedLinks" class="home-pinned-links" aria-live="polite"></div>
+<div id="homePostListing" class="home-post-listing"><p class="home-post-state">Loading posts...</p></div>
 </div>
 </section></main>
 <style>
@@ -43,8 +43,8 @@ async function loadHomePosts(db){
   const card=document.createElement("article");card.className="home-post-card";
   const displayImage=post.youtube_thumbnail_url||post.image_url;
   if(displayImage){const img=document.createElement("img");img.src=displayImage;img.alt=post.title||"SK ESPORTS post";img.loading="lazy";card.append(img);}
-  if(post.is_pinned){const pin=document.createElement("p");pin.className="home-post-date";pin.textContent="📌 PINNED";copy.append(pin);}
   const copy=document.createElement("div");copy.className="home-post-copy";
+  if(post.is_pinned){const pin=document.createElement("p");pin.className="home-post-date";pin.textContent="📌 PINNED";copy.append(pin);}
   const date=document.createElement("p");date.className="home-post-date";date.textContent=new Date(post.created_at).toLocaleString();copy.append(date);
   if(post.title){const heading=document.createElement("h3");heading.textContent=post.title;copy.append(heading);}
   if(post.content){const content=document.createElement("div");content.className="home-post-content";content.textContent=post.content;copy.append(content);}
