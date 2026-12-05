@@ -96,28 +96,41 @@ async function saveTextPost(e){
  if(error){message("textPostMessage","Save failed: "+error.message);return;}
  message("textPostMessage","Text post published/saved successfully.");$("textPostForm").reset();loadPosts();
 }
+function youtubeId(raw){
+ try{const u=new URL(raw);if(u.hostname.includes("youtu.be"))return u.pathname.split("/").filter(Boolean)[0]||"";if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()||"";}catch{}return "";
+}
+async function uploadPostImage(file,prefix){
+ if(!file)return null;
+ if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)||file.size>25*1024*1024)throw new Error("Choose JPG, PNG, WebP or GIF up to 25 MB.");
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"-"),path="posts/"+prefix+"-"+Date.now()+"-"+safeName;
+ const {error}=await supabase.storage.from("site-media").upload(path,file,{upsert:false,contentType:file.type});
+ if(error)throw error;
+ return supabase.storage.from("site-media").getPublicUrl(path).data.publicUrl;
+}
 async function saveMediaPost(e){
  e.preventDefault();message("mediaPostMessage","Uploading and saving media post…");
  const {data:userData}=await supabase.auth.getUser();
  if(!userData.user||(userData.user.email||"").toLowerCase()!==ADMIN_EMAIL){message("mediaPostMessage","Admin session expired. Sign in again.");return;}
  const title=val("mediaPostTitle");if(!title){message("mediaPostMessage","Enter a post title.");return;}
  let imageUrl=val("mediaPostUrl")||null;const file=$("mediaPostFile").files[0];
- if(file){
-  if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)||file.size>25*1024*1024){message("mediaPostMessage","Choose JPG, PNG, WebP or GIF up to 25 MB.");return;}
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"-"),path="posts/"+Date.now()+"-"+safeName;
-  const {error}=await supabase.storage.from("site-media").upload(path,file,{upsert:false,contentType:file.type});
-  if(error){message("mediaPostMessage","Media upload failed: "+error.message);return;}
-  imageUrl=supabase.storage.from("site-media").getPublicUrl(path).data.publicUrl;
- }
+ let youtubeThumbnailUrl=val("mediaPostYoutubeThumbnailUrl")||null;
+ try{
+  if(file)imageUrl=await uploadPostImage(file,"post");
+  const thumbFile=$("mediaPostYoutubeThumbnailFile").files[0];
+  if(thumbFile)youtubeThumbnailUrl=await uploadPostImage(thumbFile,"youtube-thumb");
+ }catch(err){message("mediaPostMessage","Image upload failed: "+err.message);return;}
+ const videoUrl=val("mediaPostVideo")||null;
+ const ytId=youtubeId(videoUrl);
+ if(!youtubeThumbnailUrl&&ytId)youtubeThumbnailUrl="https://img.youtube.com/vi/"+ytId+"/hqdefault.jpg";
  if(!imageUrl&&!val("mediaPostVideo")){message("mediaPostMessage","Upload a photo/GIF, paste its URL, or add a video link.");return;}
- const payload={title,content:val("mediaPostContent"),post_type:"announcement",status:$("mediaPostPublic").checked?"published":"draft",image_url:imageUrl,video_url:val("mediaPostVideo")||null,youtube_url:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString(),created_by:userData.user.id};
+ const payload={title,content:val("mediaPostContent"),post_type:"announcement",status:$("mediaPostPublic").checked?"published":"draft",image_url:imageUrl,video_url:videoUrl,youtube_url:null,youtube_thumbnail_url:youtubeThumbnailUrl,is_pinned:false,pinned_at:null,match_date:null,map:null,mode:null,entry_fee:null,prize:null,result:null,updated_at:new Date().toISOString(),created_by:userData.user.id};
  const {error}=await supabase.from("site_posts").insert(payload);
  if(error){message("mediaPostMessage","Save failed: "+error.message);return;}
  message("mediaPostMessage","Media post published/saved successfully.");$("mediaPostForm").reset();loadPosts();
 }
 async function loadPosts(){
  $("postsList").textContent="Loading posts…";
- const {data,error}=await supabase.from("site_posts").select("id,title,content,status,created_at,image_url,video_url").eq("post_type","announcement").order("created_at",{ascending:false});
+ const {data,error}=await supabase.from("site_posts").select("id,title,content,status,created_at,image_url,video_url,is_pinned,youtube_thumbnail_url").eq("post_type","announcement").order("created_at",{ascending:false});
  if(error){$("postsList").textContent="Could not load posts: "+error.message;return;}
  $("postsList").replaceChildren();
  if(!data.length){$("postsList").textContent="No creative posts yet. Create your first post above.";return;}
@@ -126,16 +139,24 @@ async function loadPosts(){
   const info=document.createElement("div"),title=document.createElement("strong");title.textContent=post.title;
   const meta=document.createElement("p");meta.textContent=post.status+" • "+new Date(post.created_at).toLocaleString();info.append(title,meta);
   if(post.image_url){const img=document.createElement("img");img.className="admin-preview";img.src=post.image_url;img.alt=post.title;info.append(img);}if(post.video_url){const video=document.createElement("p");video.textContent="Video: "+post.video_url;info.append(video);}
+  if(post.youtube_thumbnail_url){const thumb=document.createElement("img");thumb.className="admin-preview";thumb.src=post.youtube_thumbnail_url;thumb.alt="YouTube thumbnail";info.append(thumb);}
+  const pin=document.createElement("button");pin.className="btn outline";pin.type="button";pin.textContent=post.is_pinned?"Unpin from Home":"📌 Pin to Home";pin.addEventListener("click",()=>togglePostPin(post));
   const actions=document.createElement("div");actions.className="admin-actions";
   const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>editPost(post));
   const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",()=>deletePost(post));
-  actions.append(edit,del);row.append(info,actions);$("postsList").append(row);
+  actions.append(pin,edit,del);row.append(info,actions);$("postsList").append(row);
  });
 }
 function editPost(p){
  $("postId").value=p.id;$("postStatus").value=p.status;$("postTitle").value=p.title||"";$("postContent").value=p.content||"";
  $("imageUrl").value=p.image_url||"";$("videoUrl").value=p.video_url||"";$("imageFile").value="";$("formHeading").textContent="EDIT CREATIVE POST";$("savePost").textContent="Update creative post";
  $("postForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function togglePostPin(p){
+ const pinned=!p.is_pinned;
+ const {error}=await supabase.from("site_posts").update({is_pinned:pinned,pinned_at:pinned?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq("id",p.id);
+ if(error){message("mediaPostMessage","Pin update failed: "+error.message);return;}
+ message("mediaPostMessage",pinned?"Post pinned to Home Page.":"Post unpinned.");loadPosts();
 }
 async function deletePost(p){
  if(!confirm("Delete this creative post permanently?"))return;
@@ -159,7 +180,7 @@ function updateLinkPreview(){const box=$("linkPreview");if(!box)return;const url
 $("linkUrl").addEventListener("input",updateLinkPreview);
 async function loadLinks(){
  $("linksList").textContent="Loading links…";
- const {data,error}=await supabase.from("site_links").select("id,title,url,category,status,created_at").order("created_at",{ascending:false});
+ const {data,error}=await supabase.from("site_links").select("id,title,url,category,status,created_at,is_pinned").order("created_at",{ascending:false});
  if(error){$("linksList").textContent="Could not load links: "+error.message+" — run the Link Manager SQL setup first.";return;}
  $("linksList").replaceChildren();
  if(!data.length){$("linksList").textContent="No links added yet.";return;}
@@ -168,9 +189,10 @@ async function loadLinks(){
   const info=document.createElement("div"),title=document.createElement("strong");title.textContent=link.title;const logo=document.createElement("img");logo.className="link-brand-icon";logo.src=linkLogo(link.url).src;logo.alt=linkLogo(link.url).brand+" logo";logo.onerror=()=>{logo.src="https://cdn.simpleicons.org/link/8A8F98";};info.append(logo);
   const meta=document.createElement("p");meta.textContent=link.category+" • "+link.status+" • "+link.url;info.append(title,meta);
   const actions=document.createElement("div");actions.className="admin-actions";
+  const pin=document.createElement("button");pin.className="btn outline";pin.type="button";pin.textContent=link.is_pinned?"Unpin from Home":"📌 Pin to Home";pin.addEventListener("click",async()=>{const pinned=!link.is_pinned;const {error}=await supabase.from("site_links").update({is_pinned:pinned,pinned_at:pinned?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq("id",link.id);if(error){message("linkMessage","Pin update failed: "+error.message);return;}message("linkMessage",pinned?"Link pinned to Home Page.":"Link unpinned.");loadLinks();});
   const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>{ $("linkId").value=link.id;$("linkTitle").value=link.title;$("linkUrl").value=link.url;$("linkCategory").value=link.category;$("linkStatus").value=link.status;$("saveLink").textContent="Update link";updateLinkPreview();$("linkManager").scrollIntoView({behavior:"smooth"});});
   const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this link?"))return;const {error}=await supabase.from("site_links").delete().eq("id",link.id);if(error){message("linkMessage","Delete failed: "+error.message);return;}loadLinks();});
-  actions.append(edit,del);row.append(info,actions);$("linksList").append(row);
+  actions.append(pin,edit,del);row.append(info,actions);$("linksList").append(row);
  });
 }
 
