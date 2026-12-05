@@ -5,6 +5,7 @@
 <div class="home-posts-wrap">
 <div class="home-posts-heading"><div class="eyebrow">LATEST UPDATES</div><h2 id="homePostsHeading">SK ESPORTS POSTS</h2><p>Latest announcements, photos and updates</p></div>
 <div id="homePostListing" class="home-post-listing"><p class="home-post-state">Loading posts...</p></div>
+<div id="homePinnedLinks" class="home-pinned-links" aria-live="polite"></div>
 </div>
 </section></main>
 <style>
@@ -16,6 +17,7 @@
 .home-post-listing{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
 .home-post-card{overflow:hidden;background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 8px 24px #1018280d}
 .home-post-card img{display:block;width:100%;max-height:330px;object-fit:cover}
+.home-pinned-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}.home-pinned-link{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:#172033;color:#fff;text-decoration:none;font-weight:800;font-size:13px;border:1px solid #d5b45b}
 .home-post-copy{padding:20px}
 .home-post-date{font-size:11px;color:#8a6a28;font-weight:800;margin:0 0 8px}
 .home-post-copy h3{font-family:'Barlow Condensed',Impact,sans-serif;font-size:28px;line-height:1.05;color:#172033;margin:0 0 12px}
@@ -33,19 +35,25 @@ if(cfg.url&&cfg.anonKey){
  loadHomePosts(db);
 }else{target.textContent="Posts are temporarily unavailable.";}
 async function loadHomePosts(db){
- const {data,error}=await db.from("site_posts").select("id,title,content,image_url,video_url,created_at").eq("status","published").order("created_at",{ascending:false});
+ const {data,error}=await db.from("site_posts").select("id,title,content,image_url,video_url,youtube_thumbnail_url,is_pinned,pinned_at,created_at").eq("status","published").order("is_pinned",{ascending:false}).order("pinned_at",{ascending:false,nullsFirst:false}).order("created_at",{ascending:false});
  target.replaceChildren();
  if(error){target.textContent="Could not load posts right now.";return;}
  if(!data?.length){target.textContent="No published posts yet.";return;}
  data.forEach(post=>{
   const card=document.createElement("article");card.className="home-post-card";
-  if(post.image_url){const img=document.createElement("img");img.src=post.image_url;img.alt=post.title||"SK ESPORTS post";img.loading="lazy";card.append(img);}
+  const displayImage=post.youtube_thumbnail_url||post.image_url;
+  if(displayImage){const img=document.createElement("img");img.src=displayImage;img.alt=post.title||"SK ESPORTS post";img.loading="lazy";card.append(img);}
+  if(post.is_pinned){const pin=document.createElement("p");pin.className="home-post-date";pin.textContent="📌 PINNED";copy.append(pin);}
   const copy=document.createElement("div");copy.className="home-post-copy";
   const date=document.createElement("p");date.className="home-post-date";date.textContent=new Date(post.created_at).toLocaleString();copy.append(date);
   if(post.title){const heading=document.createElement("h3");heading.textContent=post.title;copy.append(heading);}
   if(post.content){const content=document.createElement("div");content.className="home-post-content";content.textContent=post.content;copy.append(content);}
-  if(post.video_url){const link=document.createElement("a");link.className="home-post-video";link.href=post.video_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open video / link ↗";copy.append(link);}
+  if(post.video_url){const link=document.createElement("a");link.className="home-post-video";link.href=post.video_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="▶ Watch video ↗";copy.append(link);}
   card.append(copy);target.append(card);
  });
+ const linksHost=document.getElementById("homePinnedLinks");
+ const {data:links,error:linksError}=await db.from("site_links").select("id,title,url,category,is_pinned,pinned_at,created_at").eq("status","published").eq("is_pinned",true).order("pinned_at",{ascending:false,nullsFirst:false}).order("created_at",{ascending:false});
+ linksHost.replaceChildren();
+ if(!linksError&&links?.length){links.forEach(item=>{const a=document.createElement("a");a.className="home-pinned-link";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="↗ "+item.title;linksHost.append(a);});}
 }
 </script><script type="module" src="assets/js/site-links.js"></script><script src="assets/js/ad-placements.js?v=20261205-ads1"></script></body></html>
