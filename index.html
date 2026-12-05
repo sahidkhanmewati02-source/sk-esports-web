@@ -42,13 +42,12 @@ async function loadHomePosts(db){
  data.forEach(post=>{
   const card=document.createElement("article");card.className="home-post-card";
   const displayImage=post.youtube_thumbnail_url||post.image_url;
-  if(displayImage){const img=document.createElement("img");img.src=displayImage;img.alt=post.title||"SK ESPORTS post";img.loading="lazy";card.append(img);}
+  if(displayImage){const img=document.createElement("img");img.src=displayImage;img.alt=post.title||"SK ESPORTS post";img.loading="lazy";if(post.video_url){const thumbLink=document.createElement("a");thumbLink.href=post.video_url;thumbLink.target="_blank";thumbLink.rel="noopener noreferrer";thumbLink.setAttribute("aria-label","YouTube par video dekhein");thumbLink.append(img);card.append(thumbLink);}else{card.append(img);}}
   const copy=document.createElement("div");copy.className="home-post-copy";
   if(post.is_pinned){const pin=document.createElement("p");pin.className="home-post-date";pin.textContent="📌 PINNED";copy.append(pin);}
   const date=document.createElement("p");date.className="home-post-date";date.textContent=new Date(post.created_at).toLocaleString();copy.append(date);
   if(post.title){const heading=document.createElement("h3");heading.textContent=post.title;copy.append(heading);}
   if(post.content){const content=document.createElement("div");content.className="home-post-content";content.textContent=post.content;copy.append(content);}
-  if(post.video_url){const link=document.createElement("a");link.className="home-post-video";link.href=post.video_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="▶ Watch video ↗";copy.append(link);}
   card.append(copy);target.append(card);
  });
  const linksHost=document.getElementById("homePinnedLinks");
