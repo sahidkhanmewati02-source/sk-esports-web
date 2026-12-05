@@ -140,9 +140,6 @@ input,textarea,select{background:#fff;color:var(--text);border-color:#d0d5dd}
 
 
 /* Publisher ad placeholders: never cover buttons or trigger on click */
-.ad-slot{width:min(100% - 40px,970px);min-height:90px;margin:28px auto 34px;padding:12px;border:1px dashed #64748b55;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--muted);background:#ffffff05;text-align:center;font-size:11px}
-.ad-slot span{font-size:9px;letter-spacing:.16em;font-weight:800;opacity:.7}
-.ad-slot div{font-size:12px;opacity:.7}
 .footer-links{display:inline-flex;gap:14px;margin-left:12px}
 .footer-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
