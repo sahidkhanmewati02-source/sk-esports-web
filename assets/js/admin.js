@@ -37,6 +37,9 @@ if (!configured) {
   $("appUpdateForm").addEventListener("submit", saveAppUpdate);
   $("resetAppUpdate").addEventListener("click", resetAppUpdateForm);
   $("refreshAppUpdates").addEventListener("click", loadAppUpdates);
+  $("adsForm").addEventListener("submit", saveAd);
+  $("resetAd").addEventListener("click", resetAdForm);
+  $("refreshAds").addEventListener("click", loadAds);
   supabase.auth.onAuthStateChange((_event, session) => session ? showDashboard(session.user) : showLogin());
   checkSession();
 }
@@ -59,7 +62,7 @@ async function signOut(){await supabase.auth.signOut();showLogin();}
 function showDashboard(user){
  if((user.email||"").toLowerCase()!==ADMIN_EMAIL)return showLogin();
  loginPanel.classList.add("admin-hidden");dashboard.classList.remove("admin-hidden");
- $("signedInAs").textContent="Signed in as "+user.email;loadPosts();loadLinks();loadAppUpdates();
+ $("signedInAs").textContent="Signed in as "+user.email;loadPosts();loadLinks();loadAppUpdates();loadAds();
 }
 function message(id,text){$(id).textContent=text;}
 function val(id){return $(id).value.trim();}
@@ -179,5 +182,39 @@ async function loadAppUpdates(){
   const actions=document.createElement("div");actions.className="admin-actions";
   const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this app release record? The APK in GitHub Releases will not be deleted."))return;const {error}=await supabase.from("app_updates").delete().eq("id",item.id);if(error){message("appUpdateMessage","Delete failed: "+error.message);return;}loadAppUpdates();});
   actions.append(del);row.append(info,actions);host.append(row);
+ });
+}
+
+
+async function saveAd(e){
+ e.preventDefault();message("adsMessage","Saving ad…");
+ const {data:userData}=await supabase.auth.getUser();
+ if(!userData.user||(userData.user.email||"").toLowerCase()!==ADMIN_EMAIL){message("adsMessage","Admin session expired. Sign in again.");return;}
+ const placement=val("adPlacement"),selector=val("adSelector");
+ if(placement==="selector"&&!selector){message("adsMessage","Enter a CSS selector for custom placement.");return;}
+ const payload={name:val("adName"),network:val("adNetwork")||"Custom",format:val("adFormat"),placement,selector:selector||null,priority:Math.max(0,Math.min(999,Number(val("adPriority"))||10)),ad_code:val("adCode"),enabled:$("adEnabled").checked,updated_at:new Date().toISOString(),created_by:userData.user.id};
+ const id=val("adRecordId");
+ const result=id?await supabase.from("site_ads").update(payload).eq("id",id):await supabase.from("site_ads").insert(payload);
+ if(result.error){message("adsMessage","Save failed: "+result.error.message+" — run the Website Ads SQL setup.");return;}
+ message("adsMessage","Ad saved. Website placements will load enabled ads automatically.");resetAdForm();loadAds();
+}
+function resetAdForm(){$("adsForm").reset();$("adRecordId").value="";$("adPriority").value="10";$("adEnabled").checked=true;$("saveAd").textContent="Save Ad";}
+async function loadAds(){
+ const host=$("adsList");if(!host)return;host.textContent="Loading ads…";
+ const {data,error}=await supabase.from("site_ads").select("id,name,network,format,placement,selector,priority,enabled,created_at").order("priority",{ascending:true}).order("created_at",{ascending:false});
+ if(error){host.textContent="Could not load ads: "+error.message+" — run the Website Ads SQL setup.";return;}
+ host.replaceChildren();if(!data.length){host.textContent="No ads added yet. Add your first ad above.";return;}
+ data.forEach(ad=>{
+  const row=document.createElement("div");row.className="admin-post";
+  const info=document.createElement("div"),title=document.createElement("strong");title.textContent=ad.name;const meta=document.createElement("p");meta.textContent=[ad.network,ad.format.replaceAll("_"," "),ad.placement,ad.enabled?"Enabled":"Disabled","Priority "+ad.priority].join(" • ");info.append(title,meta);
+  const actions=document.createElement("div");actions.className="admin-actions";
+  const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",async()=>{
+   const {data:full,error}=await supabase.from("site_ads").select("id,name,network,format,placement,selector,priority,ad_code,enabled").eq("id",ad.id).single();
+   if(error){message("adsMessage","Could not load ad code: "+error.message);return;}
+   $("adRecordId").value=full.id;$("adName").value=full.name;$("adNetwork").value=full.network;$("adFormat").value=full.format;$("adPlacement").value=full.placement;$("adSelector").value=full.selector||"";$("adPriority").value=full.priority;$("adCode").value=full.ad_code;$("adEnabled").checked=full.enabled;$("saveAd").textContent="Update Ad";$("adsManager").scrollIntoView({behavior:"smooth"});
+  });
+  const toggle=document.createElement("button");toggle.className="btn outline";toggle.type="button";toggle.textContent=ad.enabled?"Disable":"Enable";toggle.addEventListener("click",async()=>{const {error}=await supabase.from("site_ads").update({enabled:!ad.enabled,updated_at:new Date().toISOString()}).eq("id",ad.id);if(error){message("adsMessage","Status update failed: "+error.message);return;}loadAds();});
+  const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this ad unit?"))return;const {error}=await supabase.from("site_ads").delete().eq("id",ad.id);if(error){message("adsMessage","Delete failed: "+error.message);return;}loadAds();});
+  actions.append(edit,toggle,del);row.append(info,actions);host.append(row);
  });
 }
