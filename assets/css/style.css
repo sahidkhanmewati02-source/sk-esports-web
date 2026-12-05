@@ -176,3 +176,8 @@ body{padding-bottom:82px}
 .social-link-copy strong{font-size:14px;overflow-wrap:anywhere}
 .social-link-copy small{font-size:10px;color:#8a8f98;margin-top:3px}
 .social-link-arrow{font-weight:900;color:#a77b25}
+
+/* Normal footer ad slot is in document flow; sticky ads remain fixed. */
+.ad-bottom-flow{width:min(100% - 40px,970px);min-height:90px;margin:28px auto 34px;padding:12px;border:1px dashed #d8c79e;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:#fffdf7;color:#8b7547;text-align:center;font-size:11px}
+.ad-bottom-flow strong{font-size:9px;letter-spacing:.16em;color:#a17b2e}
+.ad-bottom-flow small{font-size:10px;color:#929292}
