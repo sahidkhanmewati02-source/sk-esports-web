@@ -9,9 +9,6 @@
   let slot=document.querySelector("."+classes[placement]);
   if(slot)return slot;
   slot=document.createElement("aside");slot.className=classes[placement]||"ad-inline-slot";slot.setAttribute("aria-label","Advertisement");
-  const strong=document.createElement("strong");strong.textContent="ADVERTISEMENT";
-  const small=document.createElement("small");small.textContent="Ad placement";
-  slot.append(strong,small);
   if(placement==="top"){const header=document.querySelector(".site-header");if(header)header.insertAdjacentElement("afterend",slot);else document.body.prepend(slot);}
   else if(placement==="middle"){const main=document.querySelector("main");if(main){if(document.body.classList.contains("wishes-page")){const cats=document.getElementById("wishCategories");(cats||main.firstElementChild||main).insertAdjacentElement("afterend",slot);}else{const first=main.firstElementChild;if(first)first.insertAdjacentElement("afterend",slot);else main.append(slot);}}}
   else document.body.append(slot);
