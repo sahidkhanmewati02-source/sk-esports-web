@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090814">
+<meta name="description" content="अपना नाम लिखें, सुंदर New Year 2027 animation चुनें और अपनी विश WhatsApp, Facebook और दोस्तों के साथ मुफ्त शेयर करें।">
+<title>अपनी New Year 2027 विश बनाएं | SK ESPORTS</title>
+<style>
+:root{--bg:#090814;--panel:#141126;--panel2:#1b1732;--gold:#ffd700;--gold2:#fff0a3;--muted:#b9b3cc;--line:#39304e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#302052 0,#090814 52%);color:#fff;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;min-height:100vh;padding-bottom:94px}
+.wrap{width:min(100% - 28px,760px);margin:auto}.hero{text-align:center;padding:32px 0 20px}.brand{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(27px,6vw,42px);margin:12px 0 8px;color:var(--gold2);text-shadow:0 0 22px #ffd70055}.hero p{color:var(--muted);margin:0 auto;max-width:540px;line-height:1.6}
+.panel{background:linear-gradient(145deg,#19152c,#100e1d);border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 12px 35px #0005}.step-title{font-size:19px;margin:0 0 15px;color:var(--gold2)}.name-wrap{display:flex;align-items:center;gap:10px;background:#090814;border:1px solid #574a31;border-radius:13px;padding:0 14px}.name-wrap span{font-size:22px}.name-wrap input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:16px 0}.hint{color:var(--muted);font-size:12px;margin:8px 2px 0}
+.anim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.anim-card{position:relative;min-height:72px;text-align:left;background:#0d0b19;color:#eee;border:1px solid #39304e;border-radius:13px;padding:13px 36px 13px 13px;cursor:pointer;font-weight:650;transition:.2s}.anim-card small{display:block;color:#aaa2bb;font-weight:400;margin-top:5px}.anim-card.active{border:1px solid var(--gold);box-shadow:0 0 17px #ffd70030;background:#211b2b}.anim-card .check{display:none;position:absolute;right:12px;top:12px;color:var(--gold);font-size:18px}.anim-card.active .check{display:block}
+.langs{display:flex;flex-wrap:wrap;gap:9px}.lang{background:#0d0b19;color:#e9e4f4;border:1px solid var(--line);border-radius:30px;padding:9px 13px;cursor:pointer}.lang.active{border-color:var(--gold);background:#352a14;color:var(--gold2)}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.countbox{background:#0b0916;border:1px solid #4a3d2a;border-radius:12px;padding:12px 4px}.countbox b{display:block;color:var(--gold);font-size:clamp(21px,5vw,30px);font-variant-numeric:tabular-nums}.countbox span{font-size:11px;color:var(--muted)}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.live{font-size:11px;color:#b6ffbd}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#59e879;margin-right:6px;box-shadow:0 0 8px #59e879}
+.stage{height:330px;position:relative;overflow:hidden;border-radius:16px;border:1px solid #6b5423;background:radial-gradient(ellipse at center,#282044,#080713 75%);display:flex;align-items:center;justify-content:center;text-align:center;isolation:isolate}.stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.wish-copy{padding:16px;max-width:100%;text-shadow:0 2px 4px #000,0 0 12px #000}.wish-name{font-size:clamp(27px,7vw,43px);font-weight:900;line-height:1.15;overflow-wrap:anywhere;color:#fff0a3;text-shadow:0 2px 0 #9b6d00,0 4px 0 #704b00,0 7px 12px #000,0 0 22px #ffd700;transform:perspective(300px) rotateX(8deg)}.from{color:#fff;margin-top:12px;font-size:14px}.wish-title{font-size:clamp(23px,6vw,32px);font-weight:900;color:var(--gold);margin:7px 0;text-shadow:0 0 18px #ffb700}.wish-message{color:#fff4d0;line-height:1.55;font-size:14px;max-width:470px;margin:auto}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.btn{border:1px solid #8c7027;border-radius:30px;background:linear-gradient(135deg,#ffe77a,#c28b08);color:#1b1403;padding:12px 19px;font-weight:800;cursor:pointer}.btn.secondary{background:#201a32;color:#fff;border-color:#514568}.btn:active{transform:scale(.98)}
+.result{display:none}.result.show{display:block}.share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.share-btn{padding:12px 5px;border-radius:12px;border:1px solid var(--line);background:#0c0a17;color:#fff;font-weight:700;cursor:pointer}.share-btn span{display:block;font-size:20px;margin-bottom:5px}.urlrow{display:flex;gap:8px;margin-top:13px}.urlrow input{min-width:0;flex:1;background:#090814;color:#ddd;border:1px solid var(--line);border-radius:10px;padding:11px}.urlrow button{white-space:nowrap}.tip{color:var(--muted);font-size:12px;line-height:1.5}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.how div{background:#0d0b19;padding:13px;border-radius:12px;color:#d9d3e6;font-size:13px}.how b{display:block;color:var(--gold);font-size:18px;margin-bottom:5px}details{border-top:1px solid var(--line);padding:12px 0;color:#eee}details summary{cursor:pointer;font-weight:650}details p{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:0}footer{text-align:center;color:#817991;font-size:12px;padding:25px 0}.sticky{position:fixed;bottom:0;left:0;right:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#090814ed;border-top:1px solid #514322;backdrop-filter:blur(12px);z-index:5}.sticky .btn{display:block;width:min(100%,730px);margin:auto;font-size:16px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#29213d;border:1px solid var(--gold);padding:10px 16px;border-radius:30px;display:none;z-index:10}
+@media(max-width:480px){.panel{padding:16px}.stage{height:310px}.how{grid-template-columns:1fr}.anim-grid{gap:8px}.anim-card{font-size:13px;padding-left:10px}.share-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="brand">SK ESPORTS PRESENTS</div><h1>✨ अपनी विश बनाएं</h1><p>अपना नाम लिखें, शानदार एनिमेशन चुनें और अपनी खास New Year 2027 विश WhatsApp और Facebook पर बिल्कुल मुफ्त शेयर करें।</p></header>
+<!-- AD_SLOT_1 -->
+<section class="panel"><h2 class="step-title">1 अपना नाम लिखें</h2><label class="name-wrap"><span>✍️</span><input id="nameInput" maxlength="32" value="SK Sahid YT" placeholder="अपना नाम लिखें" autocomplete="name"></label><p class="hint">आपका नाम नीचे लाइव प्रिव्यू में दिखाई देगा।</p></section>
+<section class="panel"><h2 class="step-title">2 एनिमेशन चुनें</h2><div class="anim-grid" id="animGrid">
+<button class="anim-card active" data-anim="sparkler">✨ Sparkler Name <small>चमकती सुनहरी चिंगारियां</small><b class="check">✓</b></button>
+<button class="anim-card" data-anim="fireworks">🎆 Royal Fireworks <small>रंगीन आसमानी आतिशबाजी</small><b class="check">✓</b></button>
+<button class="anim-card" data-anim="galaxy">🌌 Galaxy Stars <small>सितारों की आकाशगंगा</small><b class="check">✓</b></button>
+<button class="anim-card" data-anim="countdown">⏳ Midnight Countdown <small>3 - 2 - 1 का जश्न</small><b class="check">✓</b></button>
+<button class="anim-card" data-anim="lanterns">🏮 Sky Lanterns <small>उड़ती हुई रोशन लालटेन</small><b class="check">✓</b></button>
+<button class="anim-card" data-anim="luxe">👑 Golden Luxe <small>रॉयल गोल्डन ग्लो</small><b class="check">✓</b></button>
+<button class="anim-card" data-anim="neon">🌃 Neon City <small>चमकता नियॉन शहर</small><b class="check">✓</b></button>
+<button class="anim-card" data-anim="gift">🎁 Magic Gift <small>जादुई गिफ्ट और चमक</small><b class="check">✓</b></button>
+<button class="anim-card" data-anim="aurora">❄️ Aurora Snow <small>ऑरोरा और बर्फ के कण</small><b class="check">✓</b></button>
+</div></section>
+<section class="panel"><h2 class="step-title">3 मैसेज चुनें</h2><div class="langs" id="langPicker">
+<button class="lang active" data-lang="hi">हिंदी</button><button class="lang" data-lang="en">English</button><button class="lang" data-lang="family">English ❤️ Family</button><button class="lang" data-lang="roman">Roman Urdu</button><button class="lang" data-lang="ur">اردو</button><button class="lang" data-lang="es">Español</button><button class="lang" data-lang="ar">العربية</button><button class="lang" data-lang="bn">বাংলা</button>
+</div></section>
+<!-- AD_SLOT_2 -->
+<section class="panel"><h2 class="step-title">🏆 2027 शुरू होने में</h2><div class="countdown"><div class="countbox"><b id="days">--</b><span>दिन</span></div><div class="countbox"><b id="hours">--</b><span>घंटे</span></div><div class="countbox"><b id="minutes">--</b><span>मिनट</span></div><div class="countbox"><b id="seconds">--</b><span>सेकंड</span></div></div></section>
+<section class="panel"><div class="preview-head"><h2 class="step-title" style="margin:0">लाइव प्रिव्यू</h2><span class="live">LIVE</span></div><div class="stage"><canvas id="fx"></canvas><div class="wish-copy"><div class="wish-name" id="previewName">SK Sahid YT</div><div class="from" id="fromText">की ओर से आपको</div><div class="wish-title" id="titleText">नया साल मुबारक 2027</div><p class="wish-message" id="messageText">आपका नया साल खुशियों, कामयाबी और ढेर सारी मुस्कुराहटों से भर जाए।</p></div></div><div class="controls"><button class="btn secondary" id="soundBtn">🔇 आवाज़ चालू करें</button><button class="btn secondary" id="replayBtn">↻ Replay Animation</button></div></section>
+<section class="panel result" id="result"><h2 class="step-title">✅ आपकी विश तैयार है! नीचे शेयर करें</h2><div class="share-grid">
+<button class="share-btn" id="wa"><span>💬</span>WhatsApp</button><button class="share-btn" id="fb"><span>📘</span>Facebook</button><button class="share-btn" id="tg"><span>✈️</span>Telegram</button><button class="share-btn" id="xshare"><span>𝕏</span>X</button><button class="share-btn" id="more"><span>📤</span>More</button><button class="share-btn" id="copy"><span>🔗</span>Copy Link</button></div><div class="urlrow"><input id="shareUrl" readonly aria-label="Share URL"><button class="btn" id="copy2">Copy</button></div><p class="tip">💡 इस लिंक को अपने WhatsApp Status, Facebook Story और दोस्तों के ग्रुप में शेयर करें। लिंक खोलते ही आपकी नाम वाली विश दिखाई देगी।</p><div class="controls"><button class="btn" id="again">✨ एक और विश बनाएं</button></div></section>
+<section class="panel"><h2 class="step-title">यह कैसे काम करता है?</h2><div class="how"><div><b>1. नाम लिखें</b>अपना नाम डालें और प्रिव्यू देखें।</div><div><b>2. डिजाइन चुनें</b>पसंदीदा एनिमेशन और भाषा चुनें।</div><div><b>3. शेयर करें</b>लिंक कॉपी करें या दोस्तों को भेजें।</div></div></section>
+<section class="panel"><h2 class="step-title">❓ अक्सर पूछे जाने वाले सवाल</h2><details><summary>क्या यह विश बनाना मुफ्त है?</summary><p>हाँ, आप बिना किसी शुल्क के अपनी New Year 2027 विश बना और शेयर कर सकते हैं।</p></details><details><summary>क्या दोस्त भी मेरी विश देख सकते हैं?</summary><p>हाँ, शेयर किया गया लिंक खोलने पर आपके नाम और चुने हुए एनिमेशन के साथ विश दिखाई देगी।</p></details><details><summary>क्या मैं नाम या डिजाइन बदल सकता हूँ?</summary><p>हाँ, नाम, एनिमेशन और भाषा कभी भी बदलकर नई विश बना सकते हैं।</p></details></section>
+<footer>© New year 2026 - Free New Year 2027 wishes with your name<br>SK ESPORTS</footer>
+</div>
+<div class="sticky"><button class="btn" id="makeBtn">✨ मेरी विश बनाएं</button></div><div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const messages={
+hi:{from:'की ओर से आपको',title:'नया साल मुबारक 2027',msg:'आपका नया साल खुशियों, कामयाबी और ढेर सारी मुस्कुराहटों से भर जाए। हर सपना पूरा हो और हर दिन शानदार बने।'},
+en:{from:'sends you',title:'Happy New Year 2027',msg:'May your year be filled with happiness, success, good health and beautiful new beginnings. Wishing you an amazing 2027!'},
+family:{from:'and family send you',title:'Happy New Year 2027 ❤️',msg:'Wishing our wonderful family a year full of love, laughter, good health and precious moments together. With love, always!'},
+roman:{from:'ki taraf se aap ko',title:'Naya Saal Mubarak 2027',msg:'Dua hai ke naya saal aap ke liye khushiyan, kamyabi aur sehat lekar aaye. Har din muskurahaton se bhara ho!'},
+ur:{from:'کی طرف سے آپ کو',title:'نیا سال مبارک 2027',msg:'دعا ہے کہ نیا سال آپ کے لیے خوشیاں، کامیابی اور صحت لے کر آئے۔ آپ کا ہر دن مسکراہٹوں سے بھرا ہو!'},
+es:{from:'te desea',title:'¡Feliz Año Nuevo 2027!',msg:'Que el nuevo año esté lleno de alegría, amor, salud y nuevos logros. ¡Que todos tus sueños se hagan realidad!'},
+ar:{from:'يتمنى لكم',title:'عام جديد سعيد 2027',msg:'أتمنى لكم عاماً مليئاً بالسعادة والنجاح والصحة وبدايات جميلة. كل عام وأنتم بخير!'},
+bn:{from:'এর পক্ষ থেকে আপনাকে',title:'শুভ নববর্ষ ২০২৭',msg:'নতুন বছর আপনার জীবনে আনন্দ, সাফল্য, সুস্বাস্থ্য ও সুন্দর মুহূর্ত নিয়ে আসুক। আপনার সব স্বপ্ন পূরণ হোক!'}
+};
+let anim='sparkler',lang='hi',raf=0,particles=[],sound=false,audioCtx=null,started=0;
+const canvas=$('fx'),ctx=canvas.getContext('2d');
+function fit(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,r.width*d);canvas.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0)}
+function resize(){fit()}addEventListener('resize',resize);fit();
+function rand(a,b){return Math.random()*(b-a)+a}
+function seed(){particles=[];for(let i=0;i<95;i++)particles.push({x:rand(0,canvas.clientWidth),y:rand(0,canvas.clientHeight),vx:rand(-.6,.6),vy:rand(-1.1,.6),r:rand(1,3),life:rand(0,1),h:rand(35,58)})}
+function draw(t){
+const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
+let time=(t-started)/1000;
+if(anim==='countdown'){const n=Math.max(1,3-Math.floor(time%4));ctx.save();ctx.font='900 80px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(255,215,0,.13)';ctx.fillText(String(n),w/2,h/2+25);ctx.restore()}
+for(const p of particles){
+p.x+=p.vx;p.y+=p.vy;if(p.y<-5||p.x<0||p.x>w){p.x=rand(0,w);p.y=h+rand(0,30)}
+let alpha=.35+.55*Math.abs(Math.sin(time*2+p.life*8));
+ctx.save();ctx.globalAlpha=alpha;ctx.beginPath();
+if(anim==='fireworks'||anim==='sparkler'||anim==='luxe'||anim==='gift'){
+const pulse=anim==='fireworks'?Math.abs(Math.sin(time*1.8+p.life*9)):1;
+ctx.arc(p.x,p.y,p.r*(anim==='fireworks'?pulse*2+.5:1),0,Math.PI*2);
+ctx.fillStyle=anim==='fireworks'?['#ffd700','#ff5b8a','#65d9ff','#fff'][Math.floor(p.life*4)%4]:'#ffd700';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.fill();
+}else if(anim==='lanterns'){ctx.fillStyle='#ffb84d';ctx.shadowBlur=18;ctx.shadowColor='#ff9b28';ctx.fillRect(p.x,p.y,5,9)}
+else if(anim==='neon'){ctx.strokeStyle=['#ff3cf7','#38e8ff','#ffd700'][Math.floor(p.life*3)%3];ctx.shadowBlur=12;ctx.shadowColor=ctx.strokeStyle;ctx.strokeRect(p.x,p.y,5,5)}
+else if(anim==='aurora'){ctx.fillStyle='#a9ffec';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}
+else{ctx.fillStyle='#d9caff';ctx.arc(p.x,p.y,p.r*.8,0,Math.PI*2);ctx.fill()}
+ctx.restore();
+}
+if(anim==='aurora'){ctx.save();for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(0,h*(.25+i*.12));for(let x=0;x<=w;x+=12)ctx.lineTo(x,h*(.25+i*.12)+Math.sin(x*.018+time+i)*18);ctx.strokeStyle=['#38ffc6','#8d6bff','#4ccfff'][i];ctx.globalAlpha=.12;ctx.lineWidth=18;ctx.stroke()}ctx.restore()}
+if(anim==='fireworks'&&Math.floor(time*2)!==Math.floor((time-.016)*2)){for(let j=0;j<3;j++){let x=rand(20,w-20),y=rand(20,h*.6);for(let k=0;k<22;k++){let a=k*Math.PI/11;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*rand(12,48),y+Math.sin(a)*rand(12,48));ctx.strokeStyle=['#ffd700','#ff4d9a','#66dfff'][j];ctx.globalAlpha=.7;ctx.stroke()}}}
+raf=requestAnimationFrame(draw)
+}
+function restart(){cancelAnimationFrame(raf);fit();seed();started=performance.now();raf=requestAnimationFrame(draw)}
+function update(){let n=$('nameInput').value.trim()||'आपका नाम';$('previewName').textContent=n;let m=messages[lang];$('fromText').textContent=m.from;$('titleText').textContent=m.title;$('messageText').textContent=m.msg}
+$('nameInput').addEventListener('input',update);
+document.querySelectorAll('.anim-card').forEach(b=>b.addEventListener('click',()=>{anim=b.dataset.anim;document.querySelectorAll('.anim-card').forEach(x=>x.classList.toggle('active',x===b));restart()}));
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;document.querySelectorAll('.lang').forEach(x=>x.classList.toggle('active',x===b));update()}));
+function toast(s){const el=$('toast');el.textContent=s;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2200)}
+function url(){const u=new URL(location.href);u.search='';u.searchParams.set('name',$('nameInput').value.trim()||'SK Sahid YT');u.searchParams.set('anim',anim);u.searchParams.set('lang',lang);return u.toString()}
+function shareText(){return $('nameInput').value.trim()+' '+messages[lang].title+' ✨ '+url()}
+function make(){const u=url();$('shareUrl').value=u;$('result').classList.add('show');history.replaceState({},'',u);$('result').scrollIntoView({behavior:'smooth',block:'center'});$('makeBtn').textContent='✅ विश तैयार है — शेयर करें'}
+$('makeBtn').addEventListener('click',make);
+$('wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank','noopener');
+$('fb').onclick=()=>open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url()),'_blank','noopener');
+$('tg').onclick=()=>open('https://t.me/share/url?url='+encodeURIComponent(url())+'&text='+encodeURIComponent(messages[lang].title),'_blank','noopener');
+$('xshare').onclick=()=>open('https://twitter.com/intent/tweet?text='+encodeURIComponent(messages[lang].title+' ✨')+'&url='+encodeURIComponent(url()),'_blank','noopener');
+async function copy(){try{await navigator.clipboard.writeText(url());toast('लिंक कॉपी हो गया!')}catch(e){$('shareUrl').select();document.execCommand('copy');toast('लिंक कॉपी हो गया!')}}
+$('copy').onclick=copy;$('copy2').onclick=copy;
+$('more').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'New Year 2027 Wish',text:messages[lang].title,url:url()})}catch(e){}}else copy()};
+$('again').onclick=()=>{ $('result').classList.remove('show');history.replaceState({},'',location.pathname);$('makeBtn').textContent='✨ मेरी विश बनाएं';$('nameInput').focus();window.scrollTo({top:0,behavior:'smooth'})};
+$('replayBtn').onclick=restart;
+$('soundBtn').onclick=async()=>{try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();sound=!sound;if(sound){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=880;g.gain.value=.035;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.22)}$('soundBtn').textContent=sound?'🔊 आवाज़ चालू है':'🔇 आवाज़ चालू करें'}catch(e){toast('इस ब्राउज़र में साउंड उपलब्ध नहीं है')}};
+function countdown(){const target=new Date('2027-01-01T00:00:00+05:30').getTime(),d=Math.max(0,target-Date.now());$('days').textContent=Math.floor(d/86400000);$('hours').textContent=Math.floor(d%86400000/3600000);$('minutes').textContent=Math.floor(d%3600000/60000);$('seconds').textContent=Math.floor(d%60000/1000)}
+setInterval(countdown,1000);countdown();
+const params=new URLSearchParams(location.search),pn=params.get('name'),pa=params.get('anim'),pl=params.get('lang');
+if(pn){$('nameInput').value=pn.slice(0,32);if(['sparkler','fireworks','galaxy','countdown','lanterns','luxe','neon','gift','aurora'].includes(pa))anim=pa;if(messages[pl])lang=pl;document.querySelectorAll('.anim-card').forEach(b=>b.classList.toggle('active',b.dataset.anim===anim));document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));update();$('result').classList.add('show');$('shareUrl').value=location.href;$('makeBtn').textContent='✨ अपनी खुद की विश बनाएं'}
+update();restart();
+})();
+</script>
+</body></html>
