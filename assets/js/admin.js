@@ -38,18 +38,23 @@ if (!configured) {
   $("resetAppUpdate").addEventListener("click", resetAppUpdateForm);
   $("refreshAppUpdates").addEventListener("click", loadAppUpdates);
   $("adsForm").addEventListener("submit", saveAd);
-  const showAdsView = view => {
+  const showAdsView = (view, toggleCurrent = false) => {
     const createPanel = $("adsCreatePanel");
     const listPanel = $("adsListPanel");
-    createPanel.hidden = view !== "create";
-    listPanel.hidden = view !== "list";
-    createPanel.classList.toggle("admin-hidden", view !== "create");
-    listPanel.classList.toggle("admin-hidden", view !== "list");
-    if(view === "list") loadAds();
-    $("adsManager").scrollIntoView({behavior:"smooth",block:"start"});
+    const currentIsOpen = view === "create" ? !createPanel.hidden : !listPanel.hidden;
+    const nextView = toggleCurrent && currentIsOpen ? "closed" : view;
+    createPanel.hidden = nextView !== "create";
+    listPanel.hidden = nextView !== "list";
+    createPanel.classList.toggle("admin-hidden", nextView !== "create");
+    listPanel.classList.toggle("admin-hidden", nextView !== "list");
+    if(nextView === "list") loadAds();
   };
-$("openAdsList").addEventListener("click", () => showAdsView("list"));
-  $("openCreateAd").addEventListener("click", () => { resetAdForm(); showAdsView("create"); });
+  $("openAdsList").addEventListener("click", () => showAdsView("list", true));
+  $("openCreateAd").addEventListener("click", () => {
+    const isOpen = !$("adsCreatePanel").hidden;
+    if (!isOpen) resetAdForm();
+    showAdsView("create", true);
+  });
   $("backToAdsList").addEventListener("click", () => showAdsView("list"));
   $("createAdFromList").addEventListener("click", () => { resetAdForm(); showAdsView("create"); });
   $("resetAd").addEventListener("click", resetAdForm);
