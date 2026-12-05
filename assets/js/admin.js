@@ -39,8 +39,12 @@ if (!configured) {
   $("refreshAppUpdates").addEventListener("click", loadAppUpdates);
   $("adsForm").addEventListener("submit", saveAd);
   const showAdsView = view => {
-    $("adsCreatePanel").classList.toggle("admin-hidden", view !== "create");
-    $("adsListPanel").classList.toggle("admin-hidden", view !== "list");
+    const createPanel = $("adsCreatePanel");
+    const listPanel = $("adsListPanel");
+    createPanel.hidden = view !== "create";
+    listPanel.hidden = view !== "list";
+    createPanel.classList.toggle("admin-hidden", view !== "create");
+    listPanel.classList.toggle("admin-hidden", view !== "list");
     if(view === "list") loadAds();
     $("adsManager").scrollIntoView({behavior:"smooth",block:"start"});
   };
@@ -72,7 +76,7 @@ async function signOut(){await supabase.auth.signOut();showLogin();}
 function showDashboard(user){
  if((user.email||"").toLowerCase()!==ADMIN_EMAIL)return showLogin();
  loginPanel.classList.add("admin-hidden");dashboard.classList.remove("admin-hidden");
- $("signedInAs").textContent="Signed in as "+user.email;loadPosts();loadLinks();loadAppUpdates();loadAds();
+ $("signedInAs").textContent="Signed in as "+user.email;loadPosts();loadLinks();loadAppUpdates();
 }
 function message(id,text){$(id).textContent=text;}
 function val(id){return $(id).value.trim();}
