@@ -2,7 +2,7 @@
 /* SK ESPORTS dynamic ad loader. Ad snippets are entered only by the authenticated Super Admin. */
 (()=>{
  const cfg=window.SK_SUPABASE_CONFIG||{};
- const classes={top:"ad-top-strip",middle:"ad-inline-slot",bottom:"ad-bottom-banner",sticky:"ad-bottom-banner"};
+ const classes={top:"ad-top-strip",middle:"ad-inline-slot",bottom:"ad-bottom-flow",sticky:"ad-bottom-banner"};
  const createSlot=(placement)=>{
   if(placement==="head"||placement==="body")return placement==="head"?document.head:document.body;
   if(placement==="selector")return null;
