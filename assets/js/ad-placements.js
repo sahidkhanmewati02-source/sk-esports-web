@@ -41,7 +41,7 @@
  async function load(){
   if(!/^https:\/\//.test(cfg.url||"")||!cfg.anonKey)return;
   try{
-   const endpoint=cfg.url.replace(/\/$/,"")+"/rest/v1/site_ads?select=id,name,format,placement,selector,priority,ad_code&enabled=eq.true&order=priority.asc";
+   const endpoint=cfg.url.replace(/\/$/,"")+"/rest/v1/site_ads?select=id,ad_type,placement,selector,sort_order,ad_code&enabled=eq.true&order=sort_order.asc";
    const response=await fetch(endpoint,{headers:{apikey:cfg.anonKey,Authorization:"Bearer "+cfg.anonKey}});
    if(!response.ok)return;
    const ads=await response.json();
