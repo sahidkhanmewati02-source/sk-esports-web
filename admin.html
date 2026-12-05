@@ -43,7 +43,7 @@
 <div class="admin-field"><label><input id="mediaPostPublic" type="checkbox" checked> Publish this media post publicly on the website</label><p class="muted">Checked = visitors can see it on Posts. Unchecked = save as draft, visible only in Admin.</p></div>
 </div><div class="admin-actions"><button class="btn primary" type="submit">Publish Media Post</button><button class="btn outline" type="button" id="cancelMediaPost">Cancel</button></div><p id="mediaPostMessage" class="muted" role="status"></p></form></section>
 </section>
-<section class="admin-panel" id="adsManager"><h2>WEBSITE ADS MANAGER</h2><p class="muted">Choose what you want to manage. Your saved ad units stay in the list.</p>
+<details class="admin-panel" id="adsManager" style="margin:18px 0;padding:18px"><summary style="cursor:pointer;font-weight:800;font-size:18px;padding:4px 0">WEBSITE ADS MANAGER</summary><div style="padding-top:12px"><p class="muted">Choose what you want to manage. Your saved ad units stay in the list.</p>
 <div class="ads-choice-grid">
 <button class="ads-choice-card" type="button" id="openAdsList"><span class="ads-choice-icon">☷</span><strong>ALL ADS LIST</strong><small>View, edit, enable, disable or delete saved ads</small></button>
 <button class="ads-choice-card" type="button" id="openCreateAd"><span class="ads-choice-icon">＋</span><strong>CREATE NEW AD</strong><small>Add a new ad network, format and placement</small></button>
@@ -60,7 +60,7 @@
 <div class="admin-field"><label for="adCode">Complete ad code *</label><textarea id="adCode" required spellcheck="false" placeholder="Paste the full HTML / JavaScript ad code supplied by your ad network..."></textarea></div>
 <div class="admin-field"><label><input id="adEnabled" type="checkbox" checked> Enable this ad on the website</label></div>
 </div><div class="admin-actions"><button class="btn primary" type="submit" id="saveAd">Save Ad</button><button class="btn outline" type="button" id="resetAd">Clear</button></div><p id="adsMessage" class="muted" role="status"></p></form>
-</div><div id="adsListPanel" class="admin-hidden" hidden><div class="admin-top"><h3>ALL WEBSITE ADS</h3><div class="admin-actions"><button id="refreshAds" class="btn outline" type="button">Refresh</button><button class="btn primary" type="button" id="createAdFromList">＋ Create New Ad</button></div></div><div id="adsList"><p class="muted">Loading ads…</p></div></div></section>
+</div><div id="adsListPanel" class="admin-hidden" hidden><div class="admin-top"><h3>ALL WEBSITE ADS</h3><div class="admin-actions"><button id="refreshAds" class="btn outline" type="button">Refresh</button><button class="btn primary" type="button" id="createAdFromList">＋ Create New Ad</button></div></div><div id="adsList"><p class="muted">Loading ads…</p></div></div></div></details>
 <section class="admin-panel" id="appUpdateManager"><h2>APP UPDATE MANAGER</h2><p class="muted">Publish a new Android APK release or view existing releases.</p>
 <details class="admin-panel" style="margin:12px 0;padding:14px" id="appReleaseCreateDetails">
 <summary style="cursor:pointer;font-weight:800;padding:8px">＋ CREATE NEW RELEASE</summary>
