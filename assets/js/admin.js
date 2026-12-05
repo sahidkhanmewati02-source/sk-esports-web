@@ -38,6 +38,16 @@ if (!configured) {
   $("resetAppUpdate").addEventListener("click", resetAppUpdateForm);
   $("refreshAppUpdates").addEventListener("click", loadAppUpdates);
   $("adsForm").addEventListener("submit", saveAd);
+  const showAdsView = view => {
+    $("adsCreatePanel").classList.toggle("admin-hidden", view !== "create");
+    $("adsListPanel").classList.toggle("admin-hidden", view !== "list");
+    if(view === "list") loadAds();
+    $("adsManager").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  $("openAdsList").addEventListener("click", () => showAdsView("list"));
+  $("openCreateAd").addEventListener("click", () => { resetAdForm(); showAdsView("create"); });
+  $("backToAdsList").addEventListener("click", () => showAdsView("list"));
+  $("createAdFromList").addEventListener("click", () => { resetAdForm(); showAdsView("create"); });
   $("resetAd").addEventListener("click", resetAdForm);
   $("refreshAds").addEventListener("click", loadAds);
   supabase.auth.onAuthStateChange((_event, session) => session ? showDashboard(session.user) : showLogin());
@@ -196,7 +206,7 @@ async function saveAd(e){
  const id=val("adRecordId");
  const result=id?await supabase.from("site_ads").update(payload).eq("id",id):await supabase.from("site_ads").insert(payload);
  if(result.error){message("adsMessage","Save failed: "+result.error.message+" — run the Website Ads SQL setup.");return;}
- message("adsMessage","Ad saved. Website placements will load enabled ads automatically.");resetAdForm();loadAds();
+ message("adsMessage","Ad saved. Website placements will load enabled ads automatically.");resetAdForm();$("adsCreatePanel").classList.add("admin-hidden");$("adsListPanel").classList.remove("admin-hidden");loadAds();
 }
 function resetAdForm(){$("adsForm").reset();$("adRecordId").value="";$("adPriority").value="10";$("adEnabled").checked=true;$("saveAd").textContent="Save Ad";}
 async function loadAds(){
@@ -211,7 +221,7 @@ async function loadAds(){
   const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",async()=>{
    const {data:full,error}=await supabase.from("site_ads").select("id,ad_name,ad_network,ad_type,placement,selector,sort_order,ad_code,enabled").eq("id",ad.id).single();
    if(error){message("adsMessage","Could not load ad code: "+error.message);return;}
-   $("adRecordId").value=full.id;$("adName").value=full.ad_name;$("adNetwork").value=full.ad_network;$("adFormat").value=full.ad_type;$("adPlacement").value=full.placement;$("adSelector").value=full.selector||"";$("adPriority").value=full.sort_order;$("adCode").value=full.ad_code;$("adEnabled").checked=full.enabled;$("saveAd").textContent="Update Ad";$("adsManager").scrollIntoView({behavior:"smooth"});
+   $("adRecordId").value=full.id;$("adName").value=full.ad_name;$("adNetwork").value=full.ad_network;$("adFormat").value=full.ad_type;$("adPlacement").value=full.placement;$("adSelector").value=full.selector||"";$("adPriority").value=full.sort_order;$("adCode").value=full.ad_code;$("adEnabled").checked=full.enabled;$("saveAd").textContent="Update Ad";$("adsCreatePanel").classList.remove("admin-hidden");$("adsListPanel").classList.add("admin-hidden");$("adsManager").scrollIntoView({behavior:"smooth"});
   });
   const toggle=document.createElement("button");toggle.className="btn outline";toggle.type="button";toggle.textContent=ad.enabled?"Disable":"Enable";toggle.addEventListener("click",async()=>{const {error}=await supabase.from("site_ads").update({enabled:!ad.enabled,updated_at:new Date().toISOString()}).eq("id",ad.id);if(error){message("adsMessage","Status update failed: "+error.message);return;}loadAds();});
   const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this ad unit?"))return;const {error}=await supabase.from("site_ads").delete().eq("id",ad.id);if(error){message("adsMessage","Delete failed: "+error.message);return;}loadAds();});
