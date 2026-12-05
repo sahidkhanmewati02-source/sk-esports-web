@@ -34,6 +34,9 @@ if (!configured) {
   $("linkForm").addEventListener("submit", saveLink);
   $("resetLink").addEventListener("click", resetLinkForm);
   $("refreshLinks").addEventListener("click", loadLinks);
+  $("appUpdateForm").addEventListener("submit", saveAppUpdate);
+  $("resetAppUpdate").addEventListener("click", resetAppUpdateForm);
+  $("refreshAppUpdates").addEventListener("click", loadAppUpdates);
   supabase.auth.onAuthStateChange((_event, session) => session ? showDashboard(session.user) : showLogin());
   checkSession();
 }
@@ -56,7 +59,7 @@ async function signOut(){await supabase.auth.signOut();showLogin();}
 function showDashboard(user){
  if((user.email||"").toLowerCase()!==ADMIN_EMAIL)return showLogin();
  loginPanel.classList.add("admin-hidden");dashboard.classList.remove("admin-hidden");
- $("signedInAs").textContent="Signed in as "+user.email;loadPosts();loadLinks();
+ $("signedInAs").textContent="Signed in as "+user.email;loadPosts();loadLinks();loadAppUpdates();
 }
 function message(id,text){$(id).textContent=text;}
 function val(id){return $(id).value.trim();}
@@ -146,5 +149,35 @@ async function loadLinks(){
   const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>{ $("linkId").value=link.id;$("linkTitle").value=link.title;$("linkUrl").value=link.url;$("linkCategory").value=link.category;$("linkStatus").value=link.status;$("saveLink").textContent="Update link";updateLinkPreview();$("linkManager").scrollIntoView({behavior:"smooth"});});
   const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this link?"))return;const {error}=await supabase.from("site_links").delete().eq("id",link.id);if(error){message("linkMessage","Delete failed: "+error.message);return;}loadLinks();});
   actions.append(edit,del);row.append(info,actions);$("linksList").append(row);
+ });
+}
+
+
+async function saveAppUpdate(e){
+ e.preventDefault();message("appUpdateMessage","Saving app update…");
+ const {data:userData}=await supabase.auth.getUser();
+ if(!userData.user||(userData.user.email||"").toLowerCase()!==ADMIN_EMAIL){message("appUpdateMessage","Admin session expired. Sign in again.");return;}
+ const version=val("appVersion"),apkUrl=val("appApkUrl");
+ try{const u=new URL(apkUrl);if(u.protocol!=="https:"||u.hostname!=="github.com"||!u.pathname.includes("/releases/download/"))throw new Error();}catch{message("appUpdateMessage","Paste a valid direct GitHub Releases APK URL.");return;}
+ const payload={version,apk_url:apkUrl,file_size:val("appFileSize")||null,release_notes:val("appReleaseNotes")||"",status:val("appUpdateStatus"),published_at:val("appUpdateStatus")==="published"?new Date().toISOString():null,created_by:userData.user.id,updated_at:new Date().toISOString()};
+ const {error}=await supabase.from("app_updates").insert(payload);
+ if(error){message("appUpdateMessage","Save failed: "+error.message+" — check the App Updates SQL setup.");return;}
+ message("appUpdateMessage","App update saved successfully.");$("appUpdateForm").reset();loadAppUpdates();
+}
+function resetAppUpdateForm(){$("appUpdateForm").reset();}
+async function loadAppUpdates(){
+ const host=$("appUpdatesList");if(!host)return;host.textContent="Loading app releases…";
+ const {data,error}=await supabase.from("app_updates").select("id,version,apk_url,file_size,release_notes,status,created_at").order("created_at",{ascending:false});
+ if(error){host.textContent="Could not load releases: "+error.message+" — run the App Updates SQL setup.";return;}
+ host.replaceChildren();
+ if(!data.length){host.textContent="No app releases yet.";return;}
+ data.forEach(item=>{
+  const row=document.createElement("div");row.className="admin-post";
+  const info=document.createElement("div"),title=document.createElement("strong");title.textContent="Version "+item.version;
+  const meta=document.createElement("p");meta.textContent=item.status+" • "+(item.file_size||"Size not set")+" • "+new Date(item.created_at).toLocaleString();info.append(title,meta);
+  if(item.release_notes){const notes=document.createElement("p");notes.textContent=item.release_notes;info.append(notes);}
+  const actions=document.createElement("div");actions.className="admin-actions";
+  const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this app release record? The APK in GitHub Releases will not be deleted."))return;const {error}=await supabase.from("app_updates").delete().eq("id",item.id);if(error){message("appUpdateMessage","Delete failed: "+error.message);return;}loadAppUpdates();});
+  actions.append(del);row.append(info,actions);host.append(row);
  });
 }
