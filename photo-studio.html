@@ -7,7 +7,7 @@
 <title>AI BGMI Photo Maker | SK ESPORTS</title>
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
-body{background:#f3f6fb;color:#172033}.ai-wrap{width:min(100% - 28px,900px);margin:auto;padding:34px 0 70px}.ai-hero{text-align:center;padding:20px 0 28px}.ai-pill{display:inline-block;padding:7px 13px;border-radius:99px;background:#fff4d9;color:#8b641b;font-size:11px;font-weight:900;letter-spacing:.1em}.ai-hero h1{font-size:clamp(30px,6vw,46px);margin:13px 0 8px}.ai-hero h1 span{color:#b58a37}.ai-hero p{max-width:650px;margin:auto;color:#66738a;line-height:1.6}.ai-panel{background:#fff;border:1px solid #e3e9f2;border-radius:18px;padding:20px;box-shadow:0 8px 26px #14213b0b}.ai-panel h2{margin:0 0 15px;font-size:20px}.ai-field{margin:14px 0}.ai-field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}.ai-field input,.ai-field textarea,.ai-field select{width:100%;box-sizing:border-box;border:1px solid #dce3ed;border-radius:11px;padding:13px;background:white;color:#172033;font:inherit}.ai-field textarea{min-height:115px;resize:vertical}.ai-upload{border:2px dashed #cbd5e3;border-radius:14px;padding:24px;text-align:center;background:#f8faff}.ai-upload input{max-width:100%;margin-top:12px}.ai-preview{display:none;margin-top:16px;text-align:center}.ai-preview img{max-width:100%;max-height:420px;border-radius:12px}.ai-btn{border:0;border-radius:11px;padding:13px 18px;background:#b58a37;color:white;font-weight:900;font-size:14px;width:100%;cursor:not-allowed;opacity:.65}.ai-status{margin-top:13px;color:#66738a;font-size:13px;line-height:1.5}.ai-note{margin-top:14px;background:#f7f8fb;border:1px solid #e7ebf2;padding:12px;border-radius:10px;color:#66738a;font-size:12px;line-height:1.5}@media(max-width:600px){.ai-wrap{padding-top:20px}.ai-panel{padding:15px}}
+body{background:#f3f6fb;color:#172033}.ai-wrap{width:min(100% - 28px,900px);margin:auto;padding:34px 0 70px}.ai-hero{text-align:center;padding:20px 0 28px}.ai-pill{display:inline-block;padding:7px 13px;border-radius:99px;background:#fff4d9;color:#8b641b;font-size:11px;font-weight:900;letter-spacing:.1em}.ai-hero h1{font-size:clamp(30px,6vw,46px);margin:13px 0 8px}.ai-hero h1 span{color:#b58a37}.ai-hero p{max-width:650px;margin:auto;color:#66738a;line-height:1.6}.ai-panel{background:#fff;border:1px solid #e3e9f2;border-radius:18px;padding:20px;box-shadow:0 8px 26px #14213b0b}.ai-panel h2{margin:0 0 15px;font-size:20px}.ai-field{margin:14px 0}.ai-field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}.ai-field input,.ai-field textarea,.ai-field select{width:100%;box-sizing:border-box;border:1px solid #dce3ed;border-radius:11px;padding:13px;background:white;color:#172033;font:inherit}.ai-field textarea{min-height:115px;resize:vertical}.ai-upload{border:2px dashed #cbd5e3;border-radius:14px;padding:24px;text-align:center;background:#f8faff}.ai-upload input{max-width:100%;margin-top:12px}.ai-preview{display:none;margin-top:16px;text-align:center}.ai-preview img{max-width:100%;max-height:420px;border-radius:12px}.ai-btn{border:0;border-radius:11px;padding:13px 18px;background:#b58a37;color:white;font-weight:900;font-size:14px;width:100%;cursor:pointer}.ai-btn:disabled{cursor:wait;opacity:.65}.ai-result{display:none;margin-top:18px;text-align:center}.ai-result img{max-width:100%;max-height:620px;border-radius:14px}.ai-download{display:inline-block;margin-top:12px;padding:11px 18px;background:#172033;color:white;border-radius:10px;text-decoration:none;font-weight:800}.ai-status{margin-top:13px;color:#66738a;font-size:13px;line-height:1.5}.ai-note{margin-top:14px;background:#f7f8fb;border:1px solid #e7ebf2;padding:12px;border-radius:10px;color:#66738a;font-size:12px;line-height:1.5}@media(max-width:600px){.ai-wrap{padding-top:20px}.ai-panel{padding:15px}}
 </style>
 </head>
 <body>
@@ -19,13 +19,70 @@ body{background:#f3f6fb;color:#172033}.ai-wrap{width:min(100% - 28px,900px);marg
 <div class="ai-field"><label for="aiPhoto">1. Apni BGMI character photo upload karo</label><div class="ai-upload">Photo yahan select karo<br><input id="aiPhoto" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="ai-preview" id="aiPreview"><img id="aiPreviewImage" alt="Selected photo preview"></div></div>
 <div class="ai-field"><label for="aiPrompt">2. Photo mein kya change chahiye?</label><textarea id="aiPrompt" placeholder="Example: Character ko royal golden throne par bitha do, cinematic lighting, blue and gold gaming poster background..."></textarea></div>
 <div class="ai-field"><label for="aiStyle">3. Style</label><select id="aiStyle"><option>Choose style</option><option>Royal King</option><option>Attitude</option><option>Fire Effect</option><option>Neon Effect</option><option>Anime Style</option><option>Conqueror Profile</option><option>Cinematic</option><option>Squad Gaming</option></select></div>
-<button class="ai-btn" type="button" disabled>AI Generate</button>
-
+<button class="ai-btn" id="aiGenerate" type="button">AI Generate</button>
+<div class="ai-status" id="aiStatus" role="status" aria-live="polite">Photo select karo, prompt likho aur Generate dabao.</div>
+<div class="ai-result" id="aiResult"><h2>Your AI Photo</h2><img id="aiResultImage" alt="AI generated gaming artwork"><br><a class="ai-download" id="aiDownload" download="SK-ESPORTS-AI-Photo.png">Download Photo</a></div>
 </section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span data-year></span> SK ESPORTS</span><span>Play fair. Respect every player.</span><span class="footer-links"><a href="privacy.html">Privacy Policy</a><a href="admin.html">Website Admin</a></span></div></footer>
 <script>
-(()=>{const input=document.getElementById("aiPhoto"),preview=document.getElementById("aiPreview"),img=document.getElementById("aiPreviewImage");let currentUrl="";input.addEventListener("change",()=>{const file=input.files&&input.files[0];if(currentUrl)URL.revokeObjectURL(currentUrl);if(!file){preview.style.display="none";return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>15*1024*1024){input.value="";preview.style.display="none";document.getElementById("aiStatus").textContent="JPG, PNG ya WebP photo 15 MB tak select karo.";return;}currentUrl=URL.createObjectURL(file);img.src=currentUrl;preview.style.display="block";});})();
+(()=> {
+ const input=document.getElementById("aiPhoto");
+ const preview=document.getElementById("aiPreview");
+ const previewImage=document.getElementById("aiPreviewImage");
+ const prompt=document.getElementById("aiPrompt");
+ const style=document.getElementById("aiStyle");
+ const button=document.getElementById("aiGenerate");
+ const status=document.getElementById("aiStatus");
+ const result=document.getElementById("aiResult");
+ const resultImage=document.getElementById("aiResultImage");
+ const download=document.getElementById("aiDownload");
+ const endpoint="https://ahyvordzwgngxgtxmxku.supabase.co/functions/v1/hyper-handler";
+ const publicKey=window.SK_SUPABASE_CONFIG?.anonKey;
+ let previewUrl="";
+ input.addEventListener("change",()=>{
+   const file=input.files&&input.files[0];
+   if(previewUrl)URL.revokeObjectURL(previewUrl);
+   result.style.display="none";
+   if(!file){preview.style.display="none";return;}
+   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>9*1024*1024){
+     input.value="";preview.style.display="none";
+     status.textContent="JPG, PNG ya WebP photo 9 MB tak select karo.";return;
+   }
+   previewUrl=URL.createObjectURL(file);previewImage.src=previewUrl;preview.style.display="block";
+   status.textContent="Photo select ho gayi. Ab prompt likho.";
+ });
+ button.addEventListener("click",async()=>{
+   const file=input.files&&input.files[0];
+   const instruction=prompt.value.trim();
+   if(!file){status.textContent="Pehle apni BGMI photo upload karo.";return;}
+   if(!instruction){status.textContent="AI ko batane ke liye prompt likho.";prompt.focus();return;}
+   if(!publicKey){status.textContent="Website Supabase configuration nahi mili.";return;}
+   button.disabled=true;button.textContent="AI photo bana raha hai...";status.textContent="Photo AI ko bheji ja rahi hai. Thoda wait karo.";result.style.display="none";
+   try{
+     const base64=await new Promise((resolve,reject)=>{
+       const reader=new FileReader();
+       reader.onload=()=>resolve(String(reader.result).split(",")[1]);
+       reader.onerror=()=>reject(new Error("Photo read nahi ho saki."));
+       reader.readAsDataURL(file);
+     });
+     const response=await fetch(endpoint,{
+       method:"POST",
+       headers:{"Content-Type":"application/json","apikey":publicKey,"Authorization":"Bearer "+publicKey},
+       body:JSON.stringify({imageBase64:base64,mimeType:file.type,prompt:instruction,style:style.value==="Choose style"?"":style.value})
+     });
+     const data=await response.json().catch(()=>({}));
+     if(!response.ok)throw new Error(data.error||("Server error ("+response.status+")."));
+     if(!data.imageBase64)throw new Error(data.error||"AI image return nahi hui.");
+     const imageUrl="data:"+(data.mimeType||"image/png")+";base64,"+data.imageBase64;
+     resultImage.src=imageUrl;download.href=imageUrl;
+     download.download="SK-ESPORTS-AI-Photo."+(data.mimeType==="image/jpeg"?"jpg":"png");
+     result.style.display="block";status.textContent="AI photo ready! Neeche Download Photo dabao.";
+   }catch(error){
+     status.textContent="Error: "+(error.message||"Kuch galat hua. Dobara try karo.");
+   }finally{button.disabled=false;button.textContent="AI Generate";}
+ });
+})();
 </script>
-<script src="assets/js/main.js"></script><script src="assets/js/ad-placements.js"></script>
+<script src="assets/js/supabase-config.js"></script><script src="assets/js/main.js"></script><script src="assets/js/ad-placements.js"></script>
 </body></html>
