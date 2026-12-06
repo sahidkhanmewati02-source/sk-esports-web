@@ -864,7 +864,7 @@ function tr(s, st) { return String(s).replace(/\{Y\}/g, YEAR).replace(/\{n\}/g, 
 /* ===== New Year Wish: app (views, form, share, sound) ===== */
 var C = window.WISHCFG || {}, YEAR = +C.year || 2027, D = document;
 function $(s, r) { return (r || D).querySelector(s); }
-function $$(s, r) { return [].slice.call((r || D).querySelectorAll(s)); }
+function $(s, r) { return [].slice.call((r || D).querySelectorAll(s)); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function el(tag, cls, html) { var e = D.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
@@ -906,7 +906,7 @@ var P = (function () {
 function cleanName(s) { s = String(s || '').replace(/[\u0000-\u001f<>"'`\\{}]/g, '').replace(/\s+/g, ' ').trim(); return Array.from ? Array.from(s).slice(0, 24).join('') : s.slice(0, 24); }
 function idx(v, n) { v = parseInt(v, 10); return v >= 0 && v < n ? v : 0; }
 function base() { return String(C.home || (location.origin + location.pathname)).split('#')[0].split('?')[0]; }
-function wishLink(st) { return base() + '?n=' + encodeURIComponent(st.name) + '&a=' + st.a + '&w=' + st.w; }
+function wishLink(st, creator) { return base() + '?n=' + encodeURIComponent(st.name) + '&a=' + st.a + '&w=' + st.w + (creator ? '&c=1' : ''); }
 function wkey(st) { return st.name + '|' + st.a + '|' + st.w; }
 function giftLink() {
   if (C.gift) return C.gift; var b = $('#wx-gift'); if (!b) return '';
@@ -1038,11 +1038,11 @@ function Form(host, o) {
   var pk = Picker($('.wx-pk', box), function () { if (o.change) o.change('anim'); });
   var chips = $('.wx-chips', box);
   var order = [S.w]; MSG.forEach(function (m, i) { if (i !== S.w) order.push(i); });
-  order.forEach(function (i) { var m = MSG[i], c = el('button', 'wx-chip' + (i === S.w ? ' sel' : ''), esc(m.l)); c.type = 'button'; c.setAttribute('data-i', i); if (m.dir) c.dir = m.dir; c.onclick = function () { S.w = i; $$('.wx-chip', chips).forEach(function (x) { x.classList.toggle('sel', +x.getAttribute('data-i') === i); }); if (o.change) o.change('msg'); }; chips.appendChild(c); });
+  order.forEach(function (i) { var m = MSG[i], c = el('button', 'wx-chip' + (i === S.w ? ' sel' : ''), esc(m.l)); c.type = 'button'; c.setAttribute('data-i', i); if (m.dir) c.dir = m.dir; c.onclick = function () { S.w = i; $('.wx-chip', chips).forEach(function (x) { x.classList.toggle('sel', +x.getAttribute('data-i') === i); }); if (o.change) o.change('msg'); }; chips.appendChild(c); });
   function go() {
     S.name = cleanName(inp.value);
     if (!S.name) { err.hidden = false; box.classList.remove('bad'); void box.offsetWidth; box.classList.add('bad'); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { inp.focus(); }, 350); return; }
-    ls('wx_name', S.name); ss('wx_made', wkey(S)); location.href = wishLink(S);
+    ls('wx_name', S.name); ss('wx_made', wkey(S)); location.href = wishLink(S, true);
   }
   $('.wx-go', box).onclick = go;
   if (o.sticky) { var cb = el('div', 'wx-cta-bar', '<button class="wx-go" type="button"><span>' + esc(T.go) + '</span></button>'); D.body.appendChild(cb); D.body.classList.add('has-cta'); $('button', cb).onclick = go; }
@@ -1124,7 +1124,7 @@ function viewHome() {
 
 function viewWish() {
   D.body.classList.add('v-wish'); var A = $('#wx-app-a'), B = $('#wx-app-b'), Cc = $('#wx-app-c'), m = MSG[S.w];
-  var creator = ss('wx_made') === wkey(S);
+  var creator = P.c === '1' || ss('wx_made') === wkey(S);
   D.title = S.name + ' sent you a Happy New Year ' + YEAR + ' wish 🎆';
   stage = new Stage(A, 'wish'); stage.extra = ' full'; stage.anim(S.a); stage.text(S); stage.tools(true);
   var bar = Bar(S, creator, function () { form.focus(); }), gift = Gift(), shown = false;
