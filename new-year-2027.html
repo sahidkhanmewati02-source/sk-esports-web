@@ -712,8 +712,7 @@ function refreshMini(){
 }
 function restart(){
  mainEngine.set(engineId(anim));mainEngine.start();
- if(miniEngine){miniEngine.set(engineId(anim));miniEngine.start()}
- else refreshMini();
+ refreshMini();
 }
 addEventListener('resize',()=>{mainEngine.resize();if(miniEngine)miniEngine.resize()});
 const stageNode=document.querySelector('.stage');
