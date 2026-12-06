@@ -244,7 +244,7 @@ async function saveAd(e){
  message("adsMessage","Ad saved. Website placements will load enabled ads automatically.");resetAdForm();$("adsCreatePanel").hidden=true;$("adsListPanel").hidden=false;$("adsCreatePanel").classList.add("admin-hidden");$("adsListPanel").classList.remove("admin-hidden");await loadAds();requestAnimationFrame(()=>window.scrollTo(0,savedScrollY));
 }
 function adPageLabel(file){
- const labels={"index.html":"Home Page","download.html":"Download App","updates.html":"Updates","about.html":"About","guide.html":"Guide","posts.html":"Public Posts","wishes.html":"Wishes Blog","card-studio.html":"Card Studio","photo-studio.html":"Photo Studio","new-year-2027.html":"Wishes Card Studio — New Year 2027","links.html":"Links","privacy.html":"Privacy Policy","wish.html":"Wish Redirect Page"};
+ const labels={"index.html":"Home Page","download.html":"Download App","updates.html":"Updates","about.html":"About","guide.html":"Guide","posts.html":"Public Posts","wishes.html":"Wishes Blog","photo-studio.html":"Photo Studio","new-year-2027.html":"Wishes Card Studio — New Year 2027","links.html":"Links","privacy.html":"Privacy Policy","wish.html":"Wish Redirect Page"};
  if(labels[file])return labels[file];
  return file.replace(/\.html?$/i,"").replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
 }
@@ -268,7 +268,7 @@ async function loadAdPageOptions(){
   if(!files.includes("index.html"))files.unshift("index.html");
   [...new Set(files)].sort((a,b)=>a==="index.html"?-1:b==="index.html"?1:adPageLabel(a).localeCompare(adPageLabel(b))).forEach(file=>addAdPageCheckbox(host,file));
  }catch(error){
-  ["index.html","download.html","posts.html","wishes.html","new-year-2027.html","card-studio.html","about.html","updates.html","guide.html","photo-studio.html","links.html","privacy.html"].forEach(file=>addAdPageCheckbox(host,file));
+  ["index.html","download.html","posts.html","wishes.html","new-year-2027.html","about.html","updates.html","guide.html","photo-studio.html","links.html","privacy.html"].forEach(file=>addAdPageCheckbox(host,file));
  }
  host.addEventListener("change",handleAdPageSelection);
 }
