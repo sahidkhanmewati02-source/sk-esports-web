@@ -229,7 +229,7 @@ async function loadAppUpdates(){
 
 
 async function saveAd(e){
- e.preventDefault();message("adsMessage","Saving ad…");
+ e.preventDefault();const savedScrollY=window.scrollY;message("adsMessage","Saving ad…");
  const {data:userData}=await supabase.auth.getUser();
  if(!userData.user||(userData.user.email||"").toLowerCase()!==ADMIN_EMAIL){message("adsMessage","Admin session expired. Sign in again.");return;}
  const placement=val("adPlacement"),selector=val("adSelector");
@@ -241,7 +241,7 @@ async function saveAd(e){
  const id=val("adRecordId");
  const result=id?await supabase.from("site_ads").update(payload).eq("id",id):await supabase.from("site_ads").insert(payload);
  if(result.error){message("adsMessage","Save failed: "+result.error.message+" — run the Website Ads SQL setup.");return;}
- message("adsMessage","Ad saved. Website placements will load enabled ads automatically.");resetAdForm();$("adsCreatePanel").hidden=true;$("adsListPanel").hidden=false;$("adsCreatePanel").classList.add("admin-hidden");$("adsListPanel").classList.remove("admin-hidden");loadAds();
+ message("adsMessage","Ad saved. Website placements will load enabled ads automatically.");resetAdForm();$("adsCreatePanel").hidden=true;$("adsListPanel").hidden=false;$("adsCreatePanel").classList.add("admin-hidden");$("adsListPanel").classList.remove("admin-hidden");await loadAds();requestAnimationFrame(()=>window.scrollTo(0,savedScrollY));
 }
 function adPageLabel(file){
  const labels={"index.html":"Home Page","download.html":"Download App","updates.html":"Updates","about.html":"About","guide.html":"Guide","posts.html":"Public Posts","wishes.html":"Wishes Blog","card-studio.html":"Card Studio","photo-studio.html":"Photo Studio","new-year-2027.html":"Wishes Card Studio — New Year 2027","links.html":"Links","privacy.html":"Privacy Policy","wish.html":"Wish Redirect Page"};
@@ -297,7 +297,7 @@ async function loadAds(){
   const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",async()=>{
    const {data:full,error}=await supabase.from("site_ads").select("id,ad_name,ad_network,ad_type,placement,selector,target_pages,sort_order,ad_code,enabled").eq("id",ad.id).single();
    if(error){message("adsMessage","Could not load ad code: "+error.message);return;}
-   $("adRecordId").value=full.id;$("adName").value=full.ad_name;$("adNetwork").value=full.ad_network;$("adFormat").value=full.ad_type;$("adPlacement").value=full.placement;$("adSelector").value=full.selector||"";setAdTargetPages(full.target_pages||["all"]);$("adPriority").value=full.sort_order;$("adCode").value=full.ad_code;$("adEnabled").checked=full.enabled;$("saveAd").textContent="Update Ad";$("adsCreatePanel").hidden=false;$("adsListPanel").hidden=true;$("adsCreatePanel").classList.remove("admin-hidden");$("adsListPanel").classList.add("admin-hidden");$("adsManager").scrollIntoView({behavior:"smooth"});$("adsCreatePanel").scrollIntoView({behavior:"smooth",block:"start"});
+   $("adRecordId").value=full.id;$("adName").value=full.ad_name;$("adNetwork").value=full.ad_network;$("adFormat").value=full.ad_type;$("adPlacement").value=full.placement;$("adSelector").value=full.selector||"";setAdTargetPages(full.target_pages||["all"]);$("adPriority").value=full.sort_order;$("adCode").value=full.ad_code;$("adEnabled").checked=full.enabled;$("saveAd").textContent="Update Ad";$("adsCreatePanel").hidden=false;$("adsListPanel").hidden=true;$("adsCreatePanel").classList.remove("admin-hidden");$("adsListPanel").classList.add("admin-hidden");
   });
   const toggle=document.createElement("button");toggle.className="btn outline";toggle.type="button";toggle.textContent=ad.enabled?"Disable":"Enable";toggle.addEventListener("click",async()=>{const {error}=await supabase.from("site_ads").update({enabled:!ad.enabled,updated_at:new Date().toISOString()}).eq("id",ad.id);if(error){message("adsMessage","Status update failed: "+error.message);return;}loadAds();});
   const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this ad unit?"))return;const {error}=await supabase.from("site_ads").delete().eq("id",ad.id);if(error){message("adsMessage","Delete failed: "+error.message);return;}loadAds();});
