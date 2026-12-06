@@ -1046,7 +1046,7 @@ function Form(host, o) {
   }
   $('.wx-go', box).onclick = go;
   if (o.sticky) { var cb = el('div', 'wx-cta-bar', '<button class="wx-go" type="button"><span>' + esc(T.go) + '</span></button>'); D.body.appendChild(cb); D.body.classList.add('has-cta'); $('button', cb).onclick = go; }
-  return { focus: function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function () { inp.focus(); }, 500); }, resize: pk.resize };
+  return { focus: function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function () { inp.focus(); }, 500); }, submit: go, resize: pk.resize };
 }
 
 /* ---------- share ---------- */
@@ -1127,7 +1127,7 @@ function viewWish() {
   var creator = P.c === '1' || ss('wx_made') === wkey(S);
   D.title = S.name + ' sent you a Happy New Year ' + YEAR + ' wish 🎆';
   stage = new Stage(A, 'wish'); stage.extra = ' full'; stage.anim(S.a); stage.text(S); stage.tools(true);
-  var bar = Bar(S, creator, function () { form.focus(); }), gift = Gift(), shown = false;
+  var bar = Bar(S, creator, function () { if (form && form.submit) form.submit(); }), gift = Gift(), shown = false;
   stage.onReveal = function () { if (shown) return; shown = true; setTimeout(function () { bar.show(); gift.show(); }, 1400); };
   if (creator) {
     stage.el.appendChild(el('div', 'wx-ready', esc(T.ready)));
