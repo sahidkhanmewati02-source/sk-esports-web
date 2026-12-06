@@ -26,3 +26,9 @@ create policy "Super Admin manages website ads" on public.site_ads for all to au
  with check (lower(coalesce(auth.jwt()->>'email','')) = 'sahidkhanmewati02@gmail.com');
 grant select on public.site_ads to anon, authenticated;
 grant insert, update, delete on public.site_ads to authenticated;
+
+ 
+-- Page targeting for Ads Manager. Existing ads stay visible on all pages.
+alter table public.site_ads
+ add column if not exists target_pages text[] not null default array['all']::text[];
+update public.site_ads set target_pages = array['all']::text[] where target_pages is null or cardinality(target_pages) = 0;
