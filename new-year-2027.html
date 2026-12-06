@@ -107,6 +107,30 @@ footer{color:#a69acb;border-top:1px solid #ffffff12}
 /* Keep the real canvas animation above the stage background and the wish text above it. */
 .stage canvas{z-index:0!important}
 .stage .wish-copy{position:relative;z-index:1}
+
+/* Match the original Blogger theme's name field and sharing panel */
+.name-wrap{
+ width:calc(100% - 18px);max-width:260px;gap:8px;padding:7px 12px;
+ border:2px solid rgba(255,215,120,.65);border-radius:16px;
+ background:rgba(5,3,20,.82);box-shadow:0 0 0 4px rgba(255,215,120,.12),0 10px 28px rgba(0,0,0,.55);
+ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)
+}
+.name-wrap span{font-size:21px}
+.name-wrap input{font:700 17px/1.2 Poppins,'Noto Nastaliq Urdu',sans-serif;padding:10px 2px;color:#fff}
+.name-wrap input::placeholder{color:#b9b0dd;font-weight:600}
+.share-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.share-btn{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:11px 5px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);font:700 12px/1.2 Poppins,sans-serif;transition:transform .18s,border-color .18s}
+.share-btn:active{transform:scale(.96)}
+.share-btn .share-icon{width:25px;height:25px;display:block}
+.share-btn span{display:block;font-size:12px;margin:0}
+.share-btn.share-whatsapp{grid-column:1/-1;min-height:62px;flex-direction:row;gap:10px;border:0;border-radius:18px;padding:17px;color:#fff;background:linear-gradient(180deg,#3cf07f,#1eb954);box-shadow:0 6px 0 #0f7a35,0 16px 36px rgba(37,211,102,.28);font:900 18px/1 Poppins,sans-serif}
+.share-btn.share-whatsapp .share-icon{width:29px;height:29px}
+.share-btn.share-whatsapp span{font-size:18px}
+.urlrow{gap:8px;margin-top:14px}
+.urlrow input{padding:14px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.35);font:600 13px/1 Poppins,sans-serif}
+.urlrow button{border-radius:12px;padding:0 17px;background:linear-gradient(180deg,#fff2b0,#ffd04a 50%,#e8a21b);color:#2a1600;font-weight:900}
+.tip{margin-top:14px;font-size:14px;line-height:1.6;color:var(--muted)}
+@media(max-width:420px){.share-grid{gap:7px}.share-btn{min-height:70px}.name-wrap{max-width:240px}}
 </style>
 </head>
 <body>
