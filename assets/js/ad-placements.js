@@ -38,13 +38,15 @@
  async function load(){
   if(!/^https:\/\//.test(cfg.url||"")||!cfg.anonKey)return;
   try{
-   const endpoint=cfg.url.replace(/\/$/,"")+"/rest/v1/site_ads?select=id,ad_type,placement,selector,sort_order,ad_code&enabled=eq.true&order=sort_order.asc";
+   const endpoint=cfg.url.replace(/\/$/,"")+"/rest/v1/site_ads?select=id,ad_type,placement,selector,target_pages,sort_order,ad_code&enabled=eq.true&order=sort_order.asc";
    const response=await fetch(endpoint,{headers:{apikey:cfg.anonKey,Authorization:"Bearer "+cfg.anonKey}});
    if(!response.ok)return;
    const ads=await response.json();
+   const currentPage=location.pathname.split("/").filter(Boolean).pop()||"index.html";
    const executed=new Set();
    for(const ad of ads){
-    if(!ad.ad_code||executed.has(ad.id))continue;executed.add(ad.id);
+    const pages=Array.isArray(ad.target_pages)&&ad.target_pages.length?ad.target_pages:["all"];
+    if(!ad.ad_code||executed.has(ad.id)||(!pages.includes("all")&&!pages.includes(currentPage)))continue;executed.add(ad.id);
     let target;
     if(ad.placement==="selector"){try{target=document.querySelector(ad.selector||"");}catch{target=null;}if(!target)continue;}
     else target=createSlot(ad.placement);
