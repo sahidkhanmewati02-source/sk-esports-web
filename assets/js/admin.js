@@ -12,6 +12,7 @@ if (!configured) {
   $("loginForm").addEventListener("submit", e => { e.preventDefault(); $("loginMessage").textContent = "Configure Supabase URL and publishable key first."; });
 } else {
   supabase = createClient(cfg.url, cfg.anonKey);
+  loadAdPageOptions();
   $("loginForm").addEventListener("submit", signIn);
   $("signOut").addEventListener("click", signOut);
   $("textPostForm").addEventListener("submit", saveTextPost);
@@ -232,7 +233,7 @@ async function saveAd(e){
  const {data:userData}=await supabase.auth.getUser();
  if(!userData.user||(userData.user.email||"").toLowerCase()!==ADMIN_EMAIL){message("adsMessage","Admin session expired. Sign in again.");return;}
  const placement=val("adPlacement"),selector=val("adSelector");
- const targetPages=[...$("adTargetPages").selectedOptions].map(o=>o.value);
+ const targetPages=[...$("adTargetPages").querySelectorAll('input[name="adTargetPage"]:checked')].map(o=>o.value);
  if(!targetPages.length){message("adsMessage","Select All website pages or at least one page.");return;}
  if(targetPages.includes("all")&&targetPages.length>1){message("adsMessage","All website pages cannot be combined with individual pages.");return;}
  if(placement==="selector"&&!selector){message("adsMessage","Enter a CSS selector for custom placement.");return;}
@@ -242,8 +243,48 @@ async function saveAd(e){
  if(result.error){message("adsMessage","Save failed: "+result.error.message+" — run the Website Ads SQL setup.");return;}
  message("adsMessage","Ad saved. Website placements will load enabled ads automatically.");resetAdForm();$("adsCreatePanel").hidden=true;$("adsListPanel").hidden=false;$("adsCreatePanel").classList.add("admin-hidden");$("adsListPanel").classList.remove("admin-hidden");loadAds();
 }
-function resetAdForm(){$("adsForm").reset();$("adRecordId").value="";$("adPriority").value="10";$("adEnabled").checked=true;[...$("adTargetPages").options].forEach(o=>o.selected=o.value==="all");$("saveAd").textContent="Save Ad";}
-$("adTargetPages").addEventListener("change",()=>{const s=$("adTargetPages"),all=s.querySelector('option[value="all"]');if(all.selected&&s.selectedOptions.length>1){[...s.options].forEach(o=>o.selected=o.value==="all");}else if(s.selectedOptions.length>1)all.selected=false;});
+function adPageLabel(file){
+ const labels={"index.html":"Home Page","download.html":"Download App","updates.html":"Updates","about.html":"About","guide.html":"Guide","posts.html":"Public Posts","wishes.html":"Wishes Blog","card-studio.html":"Card Studio","photo-studio.html":"Photo Studio","new-year-2027.html":"Wishes Card Studio — New Year 2027","links.html":"Links","privacy.html":"Privacy Policy","wish.html":"Wish Redirect Page"};
+ if(labels[file])return labels[file];
+ return file.replace(/\.html?$/i,"").replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+}
+function addAdPageCheckbox(host,file,label){
+ if(host.querySelector('input[name="adTargetPage"][value="'+CSS.escape(file)+'"]'))return;
+ const wrap=document.createElement("label");wrap.className="ad-page-check";
+ const input=document.createElement("input");input.type="checkbox";input.name="adTargetPage";input.value=file;
+ const span=document.createElement("span");span.textContent=label||adPageLabel(file);
+ wrap.append(input,span);host.append(wrap);
+}
+async function loadAdPageOptions(){
+ const host=$("adTargetPages");if(!host)return;
+ host.replaceChildren();
+ addAdPageCheckbox(host,"all","All website pages");
+ try{
+  const response=await fetch(new URL("sitemap.xml",location.href).href,{cache:"no-store"});
+  if(!response.ok)throw new Error("Sitemap unavailable");
+  const xml=new DOMParser().parseFromString(await response.text(),"application/xml");
+  const base=new URL(".",location.href);
+  const files=[...xml.querySelectorAll("loc")].map(node=>{try{const u=new URL(node.textContent.trim());if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return null;const name=u.pathname.split("/").filter(Boolean).pop()||"index.html";return name==="index.html"?"index.html":name;}catch{return null;}}).filter(file=>file&&/\.html?$/i.test(file)&&!["admin.html","404.html"].includes(file));
+  if(!files.includes("index.html"))files.unshift("index.html");
+  [...new Set(files)].sort((a,b)=>a==="index.html"?-1:b==="index.html"?1:adPageLabel(a).localeCompare(adPageLabel(b))).forEach(file=>addAdPageCheckbox(host,file));
+ }catch(error){
+  ["index.html","download.html","posts.html","wishes.html","new-year-2027.html","card-studio.html","about.html","updates.html","guide.html","photo-studio.html","links.html","privacy.html"].forEach(file=>addAdPageCheckbox(host,file));
+ }
+ host.addEventListener("change",handleAdPageSelection);
+}
+function handleAdPageSelection(event){
+ if(event.target.name!=="adTargetPage")return;
+ const host=$("adTargetPages"),all=host.querySelector('input[value="all"]'),checks=[...host.querySelectorAll('input[name="adTargetPage"]')];
+ if(event.target.value==="all"&&all.checked)checks.forEach(input=>{if(input!==all)input.checked=false;});
+ else if(event.target.value!=="all"&&event.target.checked)all.checked=false;
+ if(!checks.some(input=>input.checked))all.checked=true;
+}
+function setAdTargetPages(pages){
+ const host=$("adTargetPages"),selected=Array.isArray(pages)&&pages.length?pages:["all"];
+ selected.filter(file=>file!=="all"&&!host.querySelector('input[name="adTargetPage"][value="'+CSS.escape(file)+'"]')).forEach(file=>addAdPageCheckbox(host,file));
+ host.querySelectorAll('input[name="adTargetPage"]').forEach(input=>input.checked=selected.includes(input.value));
+}
+function resetAdForm(){$("adsForm").reset();$("adRecordId").value="";$("adPriority").value="10";$("adEnabled").checked=true;setAdTargetPages(["all"]);$("saveAd").textContent="Save Ad";}
 async function loadAds(){
  const host=$("adsList");if(!host)return;host.textContent="Loading ads…";
  const {data,error}=await supabase.from("site_ads").select("id,ad_name,ad_network,ad_type,placement,selector,target_pages,sort_order,enabled,created_at").order("sort_order",{ascending:true}).order("created_at",{ascending:false});
@@ -256,7 +297,7 @@ async function loadAds(){
   const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",async()=>{
    const {data:full,error}=await supabase.from("site_ads").select("id,ad_name,ad_network,ad_type,placement,selector,target_pages,sort_order,ad_code,enabled").eq("id",ad.id).single();
    if(error){message("adsMessage","Could not load ad code: "+error.message);return;}
-   $("adRecordId").value=full.id;$("adName").value=full.ad_name;$("adNetwork").value=full.ad_network;$("adFormat").value=full.ad_type;$("adPlacement").value=full.placement;$("adSelector").value=full.selector||"";[...$("adTargetPages").options].forEach(o=>o.selected=(full.target_pages||["all"]).includes(o.value));$("adPriority").value=full.sort_order;$("adCode").value=full.ad_code;$("adEnabled").checked=full.enabled;$("saveAd").textContent="Update Ad";$("adsCreatePanel").hidden=false;$("adsListPanel").hidden=true;$("adsCreatePanel").classList.remove("admin-hidden");$("adsListPanel").classList.add("admin-hidden");$("adsManager").scrollIntoView({behavior:"smooth"});$("adsCreatePanel").scrollIntoView({behavior:"smooth",block:"start"});
+   $("adRecordId").value=full.id;$("adName").value=full.ad_name;$("adNetwork").value=full.ad_network;$("adFormat").value=full.ad_type;$("adPlacement").value=full.placement;$("adSelector").value=full.selector||"";setAdTargetPages(full.target_pages||["all"]);$("adPriority").value=full.sort_order;$("adCode").value=full.ad_code;$("adEnabled").checked=full.enabled;$("saveAd").textContent="Update Ad";$("adsCreatePanel").hidden=false;$("adsListPanel").hidden=true;$("adsCreatePanel").classList.remove("admin-hidden");$("adsListPanel").classList.add("admin-hidden");$("adsManager").scrollIntoView({behavior:"smooth"});$("adsCreatePanel").scrollIntoView({behavior:"smooth",block:"start"});
   });
   const toggle=document.createElement("button");toggle.className="btn outline";toggle.type="button";toggle.textContent=ad.enabled?"Disable":"Enable";toggle.addEventListener("click",async()=>{const {error}=await supabase.from("site_ads").update({enabled:!ad.enabled,updated_at:new Date().toISOString()}).eq("id",ad.id);if(error){message("adsMessage","Status update failed: "+error.message);return;}loadAds();});
   const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this ad unit?"))return;const {error}=await supabase.from("site_ads").delete().eq("id",ad.id);if(error){message("adsMessage","Delete failed: "+error.message);return;}loadAds();});
