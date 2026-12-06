@@ -84,6 +84,25 @@ footer{color:#a69acb;border-top:1px solid #ffffff12}
 .toast{background:#211747;border-color:#ffd76a;box-shadow:0 10px 30px #0009}
 @media(min-width:700px){.hero{padding-top:28px}.panel{padding:24px}.anim-card{min-height:160px}}
 
+
+/* Blogger-theme gift reveal experience: shown to visitors opening a shared wish */
+.wx-gift-gate{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,rgba(73,35,124,.96),rgba(8,5,25,.99) 72%);text-align:center;overflow:auto}
+.wx-gift-gate.on{display:flex;animation:wxGateIn .55s ease both}
+.wx-gift-gate.gone{opacity:0;transform:scale(1.04);transition:opacity .7s,transform .7s;pointer-events:none}
+.wx-gift-inner{width:min(100%,480px);display:flex;flex-direction:column;align-items:center;gap:20px}
+.wx-gift-stars{position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(2px 2px at 78% 22%,#ffd76a,transparent),radial-gradient(1.5px 1.5px at 34% 78%,#fff,transparent),radial-gradient(2px 2px at 88% 76%,#ff8ad1,transparent),radial-gradient(1.5px 1.5px at 55% 50%,#9ad8ff,transparent)}
+.wx-gift-art{width:min(48vw,210px);aspect-ratio:1;filter:drop-shadow(0 18px 30px #0009) drop-shadow(0 0 35px #ffbf5055);animation:wxGiftShake 1.7s ease-in-out infinite}
+.wx-gift-art svg{width:100%;height:100%}
+.wx-gift-heading{font:800 clamp(23px,6vw,34px)/1.3 Poppins,system-ui,sans-serif;color:#fff0b7;text-shadow:0 0 22px #ffd76a55}
+.wx-gift-heading span{display:block;font-size:.62em;font-weight:600;color:#d7c9f2;margin-top:8px}
+.wx-gift-open{border:0;border-radius:99px;padding:17px 32px;font:900 17px Poppins,system-ui,sans-serif;color:#291600;background:linear-gradient(180deg,#fff2b0,#ffd04a 52%,#e8a21b);box-shadow:0 6px 0 #9a6206,0 14px 34px #ffb42870;cursor:pointer;animation:wxGiftPulse 1.6s infinite}
+.wx-gift-open:focus-visible{outline:3px solid white;outline-offset:5px}
+.wx-gift-hint{color:#c7b9e8;font-size:12px}
+@keyframes wxGateIn{from{opacity:0}to{opacity:1}}
+@keyframes wxGiftShake{0%,60%,100%{transform:rotate(0) translateY(0)}65%{transform:rotate(-7deg) translateY(-6px)}70%{transform:rotate(7deg) translateY(-10px)}75%{transform:rotate(-5deg) translateY(-6px)}80%{transform:rotate(4deg)}85%{transform:rotate(0)}}
+@keyframes wxGiftPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.wx-gift-art,.wx-gift-open{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -202,4 +221,38 @@ g.restore()}if(!reduced)requestAnimationFrame(loop)}requestAnimationFrame(loop)}
 update();restart();startMiniAnimations();
 })();
 </script>
+
+<div class="wx-gift-gate" id="wxGiftGate" role="dialog" aria-modal="true" aria-labelledby="wxGiftHeading">
+ <div class="wx-gift-stars" aria-hidden="true"></div>
+ <div class="wx-gift-inner">
+  <div class="wx-gift-art" aria-hidden="true"><svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wxBox" x1="38" y1="90" x2="184" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#ffef9b"/><stop offset=".48" stop-color="#e8a51e"/><stop offset="1" stop-color="#9e4a13"/></linearGradient><linearGradient id="wxRibbon" x1="95" y1="20" x2="125" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#fff4c2"/><stop offset=".5" stop-color="#ff4e87"/><stop offset="1" stop-color="#b80e50"/></linearGradient></defs><ellipse cx="110" cy="194" rx="78" ry="12" fill="#000" opacity=".35"/><path d="M37 83h146v101a12 12 0 0 1-12 12H49a12 12 0 0 1-12-12V83Z" fill="url(#wxBox)" stroke="#fff0a6" stroke-width="4"/><path d="M96 83h28v113H96z" fill="url(#wxRibbon)"/><path d="M25 69a8 8 0 0 1 8-8h154a8 8 0 0 1 8 8v24H25V69Z" fill="#ffd76a" stroke="#fff0a6" stroke-width="4"/><path d="M96 61h28v32H96z" fill="url(#wxRibbon)"/><path d="M109 61C47 61 50 9 82 17c18 5 27 28 28 44Zm2 0c62 0 59-52 27-44-18 5-27 28-27 44Z" fill="url(#wxRibbon)" stroke="#ffe9a0" stroke-width="4"/><path d="M52 115h15m86 0h15M52 140h15m86 0h15" stroke="#fff3bd" stroke-width="4" stroke-linecap="round" opacity=".6"/><path d="m25 25 5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12Zm169 23 4 9 9 4-9 4-4 9-4-9-9-4 9-4 4-9Z" fill="#fff2a8"/></svg></div>
+  <div class="wx-gift-heading" id="wxGiftHeading">🎁 आपके लिए एक खास New Year विश!<span id="wxGiftSub">आपके दोस्त ने आपके लिए एक सरप्राइज भेजा है।</span></div>
+  <button class="wx-gift-open" id="wxGiftOpen" type="button">गिफ्ट खोलें ✨</button>
+  <div class="wx-gift-hint">टैप करके अपना सरप्राइज देखें</div>
+ </div>
+</div>
+
+<script>
+(function(){
+ const p=new URLSearchParams(location.search),name=p.get('name');
+ if(!name||!name.trim())return;
+ const gate=document.getElementById('wxGiftGate'),btn=document.getElementById('wxGiftOpen');
+ if(!gate||!btn)return;
+ gate.classList.add('on');
+ const sub=document.getElementById('wxGiftSub');
+ const who=name.trim().slice(0,32);
+ sub.textContent=who+' ने आपके लिए एक सरप्राइज भेजा है।';
+ const openGift=function(){
+   if(gate.classList.contains('gone'))return;
+   btn.disabled=true;btn.textContent='✨ सरप्राइज खुल रहा है...';
+   gate.classList.add('gone');
+   try{sessionStorage.setItem('skny2027_opened','1')}catch(e){}
+   setTimeout(function(){gate.remove();document.querySelector('.stage')?.scrollIntoView({behavior:'smooth',block:'center'});},720);
+ };
+ btn.addEventListener('click',openGift);
+ gate.addEventListener('click',function(e){if(e.target===gate)openGift()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!gate.classList.contains('gone'))openGift()});
+})();
+</script>
+
 </body></html>
