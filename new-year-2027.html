@@ -103,6 +103,10 @@ footer{color:#a69acb;border-top:1px solid #ffffff12}
 @keyframes wxGiftPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @media(prefers-reduced-motion:reduce){.wx-gift-art,.wx-gift-open{animation:none!important}}
 
+
+/* Keep the real canvas animation above the stage background and the wish text above it. */
+.stage canvas{z-index:0!important}
+.stage .wish-copy{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -699,25 +703,31 @@ const mainEngine=new Engine(canvas,{
  nameRect:()=>{const a=canvas.getBoundingClientRect(),b=$('previewName').getBoundingClientRect();return{x:b.left-a.left,y:b.top-a.top,w:b.width,h:b.height}},
  yearRect:()=>{const a=canvas.getBoundingClientRect(),b=$('titleText').getBoundingClientRect();return{x:b.left-a.left,y:b.top-a.top,w:b.width,h:b.height}}
 });
-let miniEngine=null,miniCard=null,miniObserver=null;
-function refreshMini(){
- if(miniEngine){miniEngine.stop();miniEngine=null}
- if(miniObserver){miniObserver.disconnect();miniObserver=null}
- miniCard=document.querySelector('.anim-card[data-anim="'+anim+'"]');
- if(!miniCard)return;
- const cv=miniCard.querySelector('canvas');
- miniEngine=new Engine(cv,{id:engineId(anim),small:true,year:2027,sfx:()=>{},nameText:()=>$('nameInput').value.trim()||'Your Name'});
- const start=()=>miniEngine&&miniEngine.start(),stop=()=>miniEngine&&miniEngine.stop();
- if('IntersectionObserver'in window){miniObserver=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?start():stop())},{rootMargin:'40px'});miniObserver.observe(miniCard)}else start();
+const miniEngines=[];
+function startMiniAnimations(){
+ const cards=[...document.querySelectorAll('.anim-card')];
+ let observer=null;
+ if('IntersectionObserver'in window){
+  observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   const item=miniEngines.find(x=>x.card===entry.target);
+   if(item){if(entry.isIntersecting)item.engine.start();else item.engine.stop()}
+  }),{rootMargin:'80px'});
+ }
+ cards.forEach(card=>{
+  const id=engineId(card.dataset.anim),cv=card.querySelector('canvas');
+  if(!cv)return;
+  const engine=new Engine(cv,{id,small:true,year:2027,sfx:()=>{},nameText:()=>$('nameInput').value.trim()||'Your Name'});
+  const item={card,engine};miniEngines.push(item);
+  if(observer)observer.observe(card);else engine.start();
+ });
 }
 function restart(){
  mainEngine.set(engineId(anim));mainEngine.start();
- refreshMini();
 }
-addEventListener('resize',()=>{mainEngine.resize();if(miniEngine)miniEngine.resize()});
+addEventListener('resize',()=>{mainEngine.resize();miniEngines.forEach(x=>x.engine.resize())});
 const stageNode=document.querySelector('.stage');
 if(stageNode&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?mainEngine.start():mainEngine.stop()),{rootMargin:'80px'}).observe(stageNode)}
-function update(){let n=$('nameInput').value.trim()||'आपका नाम';$('previewName').textContent=n;let m=messages[lang];$('fromText').textContent=m.from;$('titleText').textContent=m.title;$('messageText').textContent=m.msg;if($('result').classList.contains('show')){const u=url();$('shareUrl').value=u;history.replaceState({},'',u)}}
+function update(){let n=$('nameInput').value.trim()||'आपका नाम';$('previewName').textContent=n;if(typeof mainEngine!=='undefined')mainEngine.relayout();let m=messages[lang];$('fromText').textContent=m.from;$('titleText').textContent=m.title;$('messageText').textContent=m.msg;if($('result').classList.contains('show')){const u=url();$('shareUrl').value=u;history.replaceState({},'',u)}}
 $('nameInput').addEventListener('input',update);
 const nameOverlay=$('nameOverlay'),nameInput=$('nameInput');['pointerdown','touchstart','mousedown','click'].forEach(type=>nameInput.addEventListener(type,e=>e.stopPropagation()));nameInput.addEventListener('keydown',e=>e.stopPropagation());function selectAnimation(b){anim=b.dataset.anim;document.querySelectorAll('.anim-card').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});b.appendChild(nameOverlay);restart()}document.querySelectorAll('.anim-card').forEach(b=>{b.addEventListener('click',()=>selectAnimation(b));b.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===b){e.preventDefault();selectAnimation(b)}})});
 document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;document.querySelectorAll('.lang').forEach(x=>x.classList.toggle('active',x===b));update()}));
@@ -740,7 +750,7 @@ function countdown(){const target=new Date('2027-01-01T00:00:00+05:30').getTime(
 setInterval(countdown,1000);countdown();
 const params=new URLSearchParams(location.search),pn=params.get('name'),pa=params.get('anim'),pl=params.get('lang');
 if(pn){$('nameInput').value=pn.slice(0,32);if(['sparkler','fireworks','galaxy','countdown','lanterns','luxe','neon','gift','aurora'].includes(pa))anim=pa;if(messages[pl])lang=pl;document.querySelectorAll('.anim-card').forEach(b=>{b.classList.toggle('active',b.dataset.anim===anim);b.setAttribute('aria-pressed',String(b.dataset.anim===anim));if(b.dataset.anim===anim)b.appendChild($('nameOverlay'))});document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));update();$('result').classList.add('show');$('shareUrl').value=location.href;$('makeBtn').textContent='✨ अपनी खुद की विश बनाएं'}
-update();restart();
+update();restart();startMiniAnimations();
 })();
 </script>
 
