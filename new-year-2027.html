@@ -1109,7 +1109,7 @@ function viewHome() {
   D.body.classList.add('v-home'); var A = $('#wx-app-a'), B = $('#wx-app-b'), Cc = $('#wx-app-c');
   /* the make-a-wish card comes first so every visitor understands right away */
   var top = el('div', 'wx-wrap wx-first'); A.appendChild(top);
-  form = Form(top, { title: esc(T.make), tag: 'h1', cls: 'top', sticky: true, sub: esc(T.sub), prefill: ls('wx_name'), change: function (k) {
+  form = Form(top, { title: esc(T.make), tag: 'h1', cls: 'top', sticky: true, sub: esc(T.sub), prefill: '', change: function (k) {
     if (!stage) return; if (k === 'anim') { stage.anim(S.a); } stage.text(S);
   } });
   B.appendChild(el('div', 'wx-intro', '<h2 class="wx-h1">' + esc(tr(T.h1)) + ' <span>' + esc(T.h1b) + '</span></h2>'));
