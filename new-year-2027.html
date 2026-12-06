@@ -864,7 +864,7 @@ function tr(s, st) { return String(s).replace(/\{Y\}/g, YEAR).replace(/\{n\}/g, 
 /* ===== New Year Wish: app (views, form, share, sound) ===== */
 var C = window.WISHCFG || {}, YEAR = +C.year || 2027, D = document;
 function $(s, r) { return (r || D).querySelector(s); }
-function $(s, r) { return [].slice.call((r || D).querySelectorAll(s)); }
+function $$(s, r) { return [].slice.call((r || D).querySelectorAll(s)); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function el(tag, cls, html) { var e = D.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
@@ -1038,7 +1038,7 @@ function Form(host, o) {
   var pk = Picker($('.wx-pk', box), function () { if (o.change) o.change('anim'); });
   var chips = $('.wx-chips', box);
   var order = [S.w]; MSG.forEach(function (m, i) { if (i !== S.w) order.push(i); });
-  order.forEach(function (i) { var m = MSG[i], c = el('button', 'wx-chip' + (i === S.w ? ' sel' : ''), esc(m.l)); c.type = 'button'; c.setAttribute('data-i', i); if (m.dir) c.dir = m.dir; c.onclick = function () { S.w = i; $('.wx-chip', chips).forEach(function (x) { x.classList.toggle('sel', +x.getAttribute('data-i') === i); }); if (o.change) o.change('msg'); }; chips.appendChild(c); });
+  order.forEach(function (i) { var m = MSG[i], c = el('button', 'wx-chip' + (i === S.w ? ' sel' : ''), esc(m.l)); c.type = 'button'; c.setAttribute('data-i', i); if (m.dir) c.dir = m.dir; c.onclick = function () { S.w = i; $$('.wx-chip', chips).forEach(function (x) { x.classList.toggle('sel', +x.getAttribute('data-i') === i); }); if (o.change) o.change('msg'); }; chips.appendChild(c); });
   function go() {
     S.name = cleanName(inp.value);
     if (!S.name) { err.hidden = false; box.classList.remove('bad'); void box.offsetWidth; box.classList.add('bad'); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { inp.focus(); }, 350); return; }
