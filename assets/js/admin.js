@@ -280,8 +280,9 @@ function handleAdPageSelection(event){
  if(!checks.some(input=>input.checked))all.checked=true;
 }
 function setAdTargetPages(pages){
- const host=$("adTargetPages"),selected=Array.isArray(pages)&&pages.length?pages:["all"];
- selected.filter(file=>file!=="all"&&!host.querySelector('input[name="adTargetPage"][value="'+CSS.escape(file)+'"]')).forEach(file=>addAdPageCheckbox(host,file));
+ const host=$("adTargetPages");
+ const selected=(Array.isArray(pages)&&pages.length?pages:["all"]).map(file=>file==="card-studio.html"?"new-year-2027.html":file);
+ selected.filter(file=>file!=="all"&&!["wish.html","wishes.html","card-studio.html"].includes(file)&&!host.querySelector('input[name="adTargetPage"][value="'+CSS.escape(file)+'"]')).forEach(file=>addAdPageCheckbox(host,file));
  host.querySelectorAll('input[name="adTargetPage"]').forEach(input=>input.checked=selected.includes(input.value));
 }
 function resetAdForm(){$("adsForm").reset();$("adRecordId").value="";$("adPriority").value="10";$("adEnabled").checked=true;setAdTargetPages(["all"]);$("saveAd").textContent="Save Ad";}
