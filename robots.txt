@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Sitemap: https://sahidkhanmewati02-source.github.io/sk-esports-web/sitemap.xml
+Sitemap: https://skplaystudio.github.io/sk-esports-web/sitemap.xml
