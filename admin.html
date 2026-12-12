@@ -6,6 +6,32 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
 .admin-wrap{max-width:900px;padding-top:48px;padding-bottom:70px}.admin-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 12px 32px #1018280d;margin:18px 0}.admin-grid{display:grid;grid-template-columns:1fr;gap:14px}.admin-field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.admin-field input,.admin-field textarea,.admin-field select{width:100%;max-width:none;margin:0}.admin-field textarea{min-height:125px;padding:12px;border:1px solid #d0d5dd;border-radius:7px;font:inherit}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.admin-post{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;justify-content:space-between;align-items:center}.admin-post:last-child{border:0}.admin-post p{margin:3px 0;color:var(--muted);font-size:12px}.admin-message{padding:10px 12px;border-radius:8px;background:#fff8e8;color:#725416;font-size:13px;margin:12px 0}.ads-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}.ads-choice-card{min-height:82px;padding:12px 14px;border:1px solid #dce3ef;border-radius:12px;background:linear-gradient(145deg,#fff,#f4f8ff);color:#17233b;text-align:left;display:flex;flex-direction:row;align-items:center;gap:10px;cursor:pointer;box-shadow:0 5px 14px #14213d0b}.ads-choice-card:hover{border-color:#3975d7;transform:translateY(-1px)}.ads-choice-icon{font-size:22px;color:#2463c5;flex:0 0 auto}.ads-choice-card strong{font-size:13px;letter-spacing:.03em}.ads-choice-card small{font-size:11px;line-height:1.35;color:#667085;display:block}@media(max-width:520px){.ads-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ads-choice-card{min-height:76px;padding:10px;gap:7px;flex-direction:column;align-items:flex-start}.ads-choice-card small{font-size:10px}}.ad-page-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px;border:1px solid #dce3ef;border-radius:12px;background:#f8faff;max-height:300px;overflow:auto}.ad-page-check{display:flex!important;align-items:center;gap:9px;margin:0!important;padding:10px;border:1px solid #e3e9f2;border-radius:9px;background:#fff;font-size:13px!important;font-weight:650!important;cursor:pointer}.ad-page-check input{width:18px;height:18px;max-width:18px;margin:0;accent-color:#2563eb;flex:0 0 auto}.ad-page-check:has(input:checked){border-color:#3975d7;background:#edf4ff;color:#174a9c}@media(max-width:520px){.ad-page-checklist{grid-template-columns:1fr;gap:7px}.ad-page-check{padding:9px}}.admin-hidden{display:none!important}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-preview{max-width:180px;max-height:120px;object-fit:cover;border-radius:8px;margin-top:8px}@media(max-width:650px){.admin-panel{padding:16px}.admin-post{align-items:flex-start;flex-direction:column}}
+
+/* Admin dashboard contrast fix — keep every control readable in the studio dark theme */
+.admin-wrap{color:#f4f7fb}
+.admin-wrap h1,.admin-wrap h2,.admin-wrap h3,.admin-wrap summary{color:#f4f7fb}
+.admin-wrap .admin-panel{background:linear-gradient(145deg,#142238,#0d1726)!important;border:1px solid #354961!important;color:#f4f7fb;box-shadow:0 16px 42px #0005}
+.admin-wrap .admin-panel[style*="background:#fbfcff"]{background:#101d30!important}
+.admin-wrap .admin-panel p,.admin-wrap .muted{color:#aebbd0}
+.admin-wrap .admin-field label{color:#e8edf5}
+.admin-wrap .admin-field input,.admin-wrap .admin-field textarea,.admin-wrap .admin-field select{background:#091321!important;color:#f4f7fb!important;border:1px solid #435873!important}
+.admin-wrap .admin-field input:focus,.admin-wrap .admin-field textarea:focus,.admin-wrap .admin-field select:focus{outline:2px solid #55d8e866;outline-offset:2px}
+.admin-wrap input[type="checkbox"]{accent-color:#e8bd62}
+.admin-wrap .ads-choice-card{background:linear-gradient(145deg,#1a2b42,#101b2c)!important;border:1px solid #435873!important;color:#f4f7fb!important;box-shadow:0 8px 22px #0004}
+.admin-wrap .ads-choice-card strong{color:#f4f7fb!important}
+.admin-wrap .ads-choice-card small{color:#aebbd0!important}
+.admin-wrap .ads-choice-icon{color:#e8bd62!important}
+.admin-wrap .ads-choice-card:hover{border-color:#e8bd62!important}
+.admin-wrap .ad-page-checklist{background:#0b1524!important;border-color:#354961!important}
+.admin-wrap .ad-page-check{background:#142238!important;border-color:#354961!important;color:#e8edf5!important}
+.admin-wrap .ad-page-check:has(input:checked){background:#1d3550!important;border-color:#55d8e8!important;color:#f4f7fb!important}
+.admin-wrap .admin-message{background:#3b301b!important;color:#f6dfa0!important;border:1px solid #80683d}
+.admin-wrap .admin-post{border-color:#354961}
+.admin-wrap .admin-post p{color:#aebbd0}
+.admin-wrap details>summary{color:#f4f7fb}
+.admin-wrap .btn.outline{background:#ffffff08!important;border-color:#526780!important;color:#f4f7fb!important}
+@media(max-width:520px){.admin-wrap{padding-top:34px}.admin-wrap .admin-panel{padding:14px}.admin-wrap .ads-choice-card{min-height:82px}}
+
 </style>
 </head>
 <body>
