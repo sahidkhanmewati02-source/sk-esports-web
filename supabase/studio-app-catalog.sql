@@ -56,3 +56,18 @@ values
 ('super-block-blast','1.1.0','https://github.com/skplaystudio/block-blast-android/releases/download/v1.1.0/app-release.apk','45.9 MB','Official SUPER BLOCK BLAST release v1.1.0.','published',now()),
 ('sk-esports','1.0.0','https://github.com/skplaystudio/sk-esports-app/releases/download/v1.0.0/app-release.apk','58.7 MB','Official SK ESPORTS release v1.0.0.','published',now())
 on conflict (app_id,version) do nothing;
+
+-- Reuse the existing site-media bucket for uploaded application logos.
+-- These path-scoped policies do not change photo-template permissions.
+drop policy if exists "SK app logos public read" on storage.objects;
+create policy "SK app logos public read" on storage.objects
+for select to anon, authenticated
+using (bucket_id = 'site-media' and (storage.foldername(name))[1] = 'app-logos');
+drop policy if exists "SK app logos admin upload" on storage.objects;
+create policy "SK app logos admin upload" on storage.objects
+for insert to authenticated
+with check (
+  bucket_id = 'site-media'
+  and (storage.foldername(name))[1] = 'app-logos'
+  and lower(coalesce(auth.jwt() ->> 'email','')) = 'sahidkhanmewati02@gmail.com'
+);
