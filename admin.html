@@ -109,8 +109,30 @@
 <details class="admin-panel" style="margin:12px 0;padding:14px" id="linkListDetails">
 <summary style="cursor:pointer;font-weight:800;padding:8px">☷ ALL LINKS</summary>
 <div class="admin-top"><h3>ALL LINKS</h3><button id="refreshLinks" class="btn outline" type="button">Refresh</button></div><div id="linksList"><p class="muted">Loading links…</p></div>
-</details></div></details><section class="admin-panel"><div class="admin-top"><h2>ALL CREATIVE POSTS</h2><button id="refreshPosts" class="btn outline" type="button">Refresh</button></div><div id="postsList"><p class="muted">Loading posts…</p></div></section>
+</details></div></details><section class="admin-panel" id="studioAppManager"><h2>APPLICATIONS CATALOG MANAGER</h2><p class="muted">Add apps, upload their logos, publish APK releases and manage what appears on the public Download App page.</p>
+<details class="admin-panel" open style="margin:12px 0;padding:14px"><summary style="cursor:pointer;font-weight:800;padding:8px">＋ ADD / EDIT APPLICATION</summary>
+<form id="studioAppForm"><input id="studioAppId" type="hidden"><div class="admin-grid">
+<div class="admin-field"><label for="studioAppName">Application name *</label><input id="studioAppName" required maxlength="90" placeholder="e.g. MY NEW GAME"></div>
+<div class="admin-field"><label for="studioAppCategory">Category</label><input id="studioAppCategory" maxlength="70" placeholder="ANDROID GAME / UTILITY APP"></div>
+<div class="admin-field"><label for="studioAppDescription">Description</label><textarea id="studioAppDescription" maxlength="500" placeholder="Short app description"></textarea></div>
+<div class="admin-field"><label for="studioAppLogoFile">Upload app logo (PNG/JPG/WebP, max 5 MB)</label><input id="studioAppLogoFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div class="admin-field"><label for="studioAppLogoUrl">Or app logo image URL</label><input id="studioAppLogoUrl" type="url" placeholder="https://..."></div>
+<div class="admin-field"><label for="studioAppRepo">GitHub repository (for live APK count)</label><input id="studioAppRepo" placeholder="owner/repository"></div>
+<div class="admin-field"><label for="studioAppGuide">Existing app guide page (optional)</label><input id="studioAppGuide" placeholder="download.html"></div>
+<div class="admin-field"><label for="studioAppStatus">Visibility</label><select id="studioAppStatus"><option value="published">Publish on Download App</option><option value="draft">Save as draft</option></select></div>
+</div><div class="admin-actions"><button class="btn primary" type="submit" id="studioAppSave">Add Application</button><button class="btn outline" type="button" id="studioAppReset">Clear</button></div><p id="studioAppMessage" class="muted" role="status"></p></form></details>
+<details class="admin-panel" style="margin:12px 0;padding:14px"><summary style="cursor:pointer;font-weight:800;padding:8px">☷ ALL APPLICATIONS</summary><div id="studioAppsList">Loading applications…</div></details>
+<details class="admin-panel" style="margin:12px 0;padding:14px"><summary style="cursor:pointer;font-weight:800;padding:8px">＋ PUBLISH APP RELEASE</summary>
+<form id="studioReleaseForm"><div class="admin-grid">
+<div class="admin-field"><label for="studioReleaseApp">Select application *</label><select id="studioReleaseApp" required></select></div>
+<div class="admin-field"><label for="studioReleaseVersion">Version *</label><input id="studioReleaseVersion" required maxlength="30" placeholder="e.g. 1.0.0"></div>
+<div class="admin-field"><label for="studioReleaseUrl">Direct GitHub APK URL *</label><input id="studioReleaseUrl" type="url" required placeholder="https://github.com/.../releases/download/.../app.apk"></div>
+<div class="admin-field"><label for="studioReleaseSize">APK size</label><input id="studioReleaseSize" placeholder="e.g. 45 MB"></div>
+<div class="admin-field"><label for="studioReleaseNotes">What's new</label><textarea id="studioReleaseNotes" placeholder="Release notes"></textarea></div>
+<div class="admin-field"><label for="studioReleaseStatus">Status</label><select id="studioReleaseStatus"><option value="published">Publish release</option><option value="draft">Save draft</option></select></div>
+</div><div class="admin-actions"><button class="btn primary" type="submit">Save App Release</button><button class="btn outline" type="button" id="studioReleaseReset">Clear</button></div><p id="studioReleaseMessage" class="muted" role="status"></p></form></details>
+<details class="admin-panel" style="margin:12px 0;padding:14px"><summary style="cursor:pointer;font-weight:800;padding:8px">☷ ALL APP RELEASES</summary><div class="admin-top"><h3>Release history</h3><button class="btn outline" type="button" id="studioAppsRefresh">Refresh</button></div><div id="studioReleasesList">Loading releases…</div></details></section>\n<section class="admin-panel"><div class="admin-top"><h2>ALL CREATIVE POSTS</h2><button id="refreshPosts" class="btn outline" type="button">Refresh</button></div><div id="postsList"><p class="muted">Loading posts…</p></div></section>
 </section></main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span data-year></span> SK ESPORTS</span><span>© SK PLAY STUDIO</span><a href="posts.html">Public posts</a></div></footer>
-<script src="assets/js/main.js"></script><script src="assets/js/supabase-config.js"></script><script type="module" src="assets/js/admin.js?v=20261207-wishesblog-finalfix"></script>
+<script src="assets/js/main.js"></script><script src="assets/js/supabase-config.js"></script><script type="module" src="assets/js/admin.js?v=20261207-wishesblog-finalfix"></script><script src="assets/js/supabase-config.js"></script><script type="module" src="assets/js/apps-admin.js?v=1"></script>
 </body></html>
