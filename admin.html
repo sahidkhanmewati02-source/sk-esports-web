@@ -5,6 +5,37 @@
 <meta name="theme-color" content="#f7f8fb"><title>SK PLAY STUDIO · Private Admin Panel</title>
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
+/* Compact admin layout: presentation only; existing controls, IDs and handlers stay intact. */
+.admin-wrap{max-width:900px;padding-top:24px;padding-bottom:36px}
+.admin-wrap>.admin-panel,.admin-wrap #dashboard>.admin-panel{margin:9px 0;padding:12px}
+.admin-wrap .admin-top{gap:8px}
+.admin-wrap #dashboard>.admin-top{margin:4px 0 10px}
+.admin-wrap #dashboard>.admin-top h2{margin:0;font-size:19px}
+.admin-wrap #dashboard>.admin-top .muted{margin:3px 0}
+.admin-wrap .admin-panel h2{font-size:16px;margin:0 0 8px}
+.admin-wrap .admin-panel h3{font-size:14px;margin:4px 0 8px}
+.admin-wrap .admin-actions{gap:6px;margin-top:9px}
+.admin-wrap .admin-actions .btn{padding:8px 11px;font-size:12px}
+.admin-wrap .admin-grid{gap:9px}
+.admin-wrap .admin-field label{margin-bottom:4px}
+.admin-wrap .admin-field textarea{min-height:95px}
+.admin-wrap details.admin-panel{padding:0!important;overflow:hidden}
+.admin-wrap details.admin-panel>summary{padding:12px 14px!important;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:13px!important}
+.admin-wrap details.admin-panel>summary::-webkit-details-marker{display:none}
+.admin-wrap details.admin-panel>summary:after,.admin-wrap details.admin-compact-section>summary:after{content:"＋";font-size:17px;color:#e8bd62;line-height:1}
+.admin-wrap details.admin-panel[open]>summary:after,.admin-wrap details.admin-compact-section[open]>summary:after{content:"−"}
+.admin-wrap details.admin-panel[open]>summary{border-bottom:1px solid #354961}
+.admin-wrap details.admin-panel>summary+div{padding:10px 12px}
+.admin-wrap .admin-compact-section{margin:9px 0;border:1px solid #354961;border-radius:12px;background:linear-gradient(145deg,#142238,#0d1726);overflow:hidden}
+.admin-wrap .admin-compact-section>summary{padding:12px 14px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;color:#f4f7fb;font-size:13px;font-weight:850}
+.admin-wrap .admin-compact-section>summary::-webkit-details-marker{display:none}
+.admin-wrap .admin-compact-content{padding:10px 12px;border-top:1px solid #354961}
+.admin-wrap .admin-compact-content>.admin-panel{margin:8px 0;padding:12px}
+.admin-wrap .admin-compact-content>details.admin-panel{margin:8px 0}
+.admin-wrap #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.admin-wrap #tabs button{margin:0;min-width:0;text-align:left;padding:9px 10px;font-size:12px;line-height:1.25;border:1px solid #354961;border-radius:9px;background:#142238;color:#e8edf5}
+.admin-wrap #tabs button.active{background:#e8bd62;color:#172238;border-color:#e8bd62}
+@media(max-width:520px){.admin-wrap{padding-top:20px}.admin-wrap .admin-panel{padding:12px}.admin-wrap .admin-compact-content{padding:8px}.admin-wrap details.admin-panel>summary,.admin-wrap .admin-compact-section>summary{padding:11px 12px!important}}
 .admin-wrap{max-width:900px;padding-top:48px;padding-bottom:70px}.admin-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 12px 32px #1018280d;margin:18px 0}.admin-grid{display:grid;grid-template-columns:1fr;gap:14px}.admin-field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.admin-field input,.admin-field textarea,.admin-field select{width:100%;max-width:none;margin:0}.admin-field textarea{min-height:125px;padding:12px;border:1px solid #d0d5dd;border-radius:7px;font:inherit}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.admin-post{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;justify-content:space-between;align-items:center}.admin-post:last-child{border:0}.admin-post p{margin:3px 0;color:var(--muted);font-size:12px}.admin-message{padding:10px 12px;border-radius:8px;background:#fff8e8;color:#725416;font-size:13px;margin:12px 0}.ads-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}.ads-choice-card{min-height:82px;padding:12px 14px;border:1px solid #dce3ef;border-radius:12px;background:linear-gradient(145deg,#fff,#f4f8ff);color:#17233b;text-align:left;display:flex;flex-direction:row;align-items:center;gap:10px;cursor:pointer;box-shadow:0 5px 14px #14213d0b}.ads-choice-card:hover{border-color:#3975d7;transform:translateY(-1px)}.ads-choice-icon{font-size:22px;color:#2463c5;flex:0 0 auto}.ads-choice-card strong{font-size:13px;letter-spacing:.03em}.ads-choice-card small{font-size:11px;line-height:1.35;color:#667085;display:block}@media(max-width:520px){.ads-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ads-choice-card{min-height:76px;padding:10px;gap:7px;flex-direction:column;align-items:flex-start}.ads-choice-card small{font-size:10px}}.ad-page-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px;border:1px solid #dce3ef;border-radius:12px;background:#f8faff;max-height:300px;overflow:auto}.ad-page-check{display:flex!important;align-items:center;gap:9px;margin:0!important;padding:10px;border:1px solid #e3e9f2;border-radius:9px;background:#fff;font-size:13px!important;font-weight:650!important;cursor:pointer}.ad-page-check input{width:18px;height:18px;max-width:18px;margin:0;accent-color:#2563eb;flex:0 0 auto}.ad-page-check:has(input:checked){border-color:#3975d7;background:#edf4ff;color:#174a9c}@media(max-width:520px){.ad-page-checklist{grid-template-columns:1fr;gap:7px}.ad-page-check{padding:9px}}.admin-hidden{display:none!important}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-preview{max-width:180px;max-height:120px;object-fit:cover;border-radius:8px;margin-top:8px}@media(max-width:650px){.admin-panel{padding:16px}.admin-post{align-items:flex-start;flex-direction:column}}
 
 /* Admin dashboard contrast fix — keep every control readable in the studio dark theme */
@@ -46,7 +77,7 @@
 <div class="admin-actions"><button class="btn primary" type="submit">Sign in securely</button></div><p id="loginMessage" class="muted" role="status"></p></form></section>
 <section id="dashboard" class="admin-hidden">
 <div class="admin-top"><div><div class="eyebrow">SUPER ADMIN CONTROL</div><h2>WISHES & CREATIVE POSTS</h2><p id="signedInAs" class="muted"></p></div><button id="signOut" class="btn outline" type="button">Sign out</button></div>
-<section class="admin-panel"><h2>CREATE CONTENT</h2>
+<details class="admin-compact-section"><summary>CREATE CONTENT</summary><div class="admin-compact-content"><h2>CREATE CONTENT</h2>
 <div class="admin-actions" style="margin:12px 0 20px">
 <button class="btn primary" type="button" id="quickTextPost">＋ Add Text Post</button>
 <button class="btn outline" type="button" id="quickMediaPost">＋ Add Media Post</button>
@@ -71,7 +102,7 @@
 <p class="muted">If you leave the thumbnail empty, YouTube's thumbnail will be used automatically when available.</p>
 <div class="admin-field"><label><input id="mediaPostPublic" type="checkbox" checked> Publish this media post publicly on the website</label><p class="muted">Checked = visitors can see it on Posts. Unchecked = save as draft, visible only in Admin.</p></div>
 </div><div class="admin-actions"><button class="btn primary" type="submit">Publish Media Post</button><button class="btn outline" type="button" id="cancelMediaPost">Cancel</button></div><p id="mediaPostMessage" class="muted" role="status"></p></form></section>
-</section>
+</div></details>
 <details class="admin-panel" id="adsManager" style="margin:12px 0;padding:12px"><summary style="cursor:pointer;font-weight:800;font-size:15px;padding:3px 0">WEBSITE ADS MANAGER</summary><div style="padding-top:12px"><p class="muted">Choose what you want to manage. Your saved ad units stay in the list.</p>
 <div class="ads-choice-grid">
 <button class="ads-choice-card" type="button" id="openAdsList"><span class="ads-choice-icon">☷</span><strong>ALL ADS LIST</strong><small>View, edit, enable, disable or delete saved ads</small></button>
@@ -91,7 +122,7 @@
 <div class="admin-field"><label><input id="adEnabled" type="checkbox" checked> Enable this ad on the website</label></div>
 </div><div class="admin-actions"><button class="btn primary" type="submit" id="saveAd">Save Ad</button><button class="btn outline" type="button" id="resetAd">Clear</button></div><p id="adsMessage" class="muted" role="status"></p></form>
 </div><div id="adsListPanel" class="admin-hidden" hidden><div class="admin-top"><h3>ALL WEBSITE ADS</h3><div class="admin-actions"><button id="refreshAds" class="btn outline" type="button">Refresh</button><button class="btn primary" type="button" id="createAdFromList">＋ Create New Ad</button></div></div><div id="adsList"><p class="muted">Loading ads…</p></div></div></div></details>
-<section class="admin-panel" id="appUpdateManager"><h2>APP UPDATE MANAGER</h2><p class="muted">Publish a new Android APK release or view existing releases.</p>
+<details class="admin-compact-section" id="appUpdateManager"><summary>APP UPDATE MANAGER</summary><div class="admin-compact-content"><h2>APP UPDATE MANAGER</h2><p class="muted">Publish a new Android APK release or view existing releases.</p>
 <details class="admin-panel" style="margin:12px 0;padding:14px" id="appReleaseCreateDetails">
 <summary style="cursor:pointer;font-weight:800;padding:8px">＋ CREATE NEW RELEASE</summary>
 <p class="muted">Upload the APK to GitHub Releases first, then paste its direct download URL here.</p>
@@ -100,7 +131,7 @@
 <details class="admin-panel" style="margin:12px 0;padding:14px" id="appReleaseHistoryDetails">
 <summary style="cursor:pointer;font-weight:800;padding:8px">☷ ALL RELEASES</summary>
 <div class="admin-top"><h3>APP RELEASE HISTORY</h3><button id="refreshAppUpdates" class="btn outline" type="button">Refresh</button></div><div id="appUpdatesList"><p class="muted">Loading app releases…</p></div>
-</details></section>
+</details></div></details>
 <details class="admin-panel" id="linkManager" style="margin:12px 0;padding:12px"><summary style="cursor:pointer;font-weight:800;font-size:15px;padding:3px 0">ABOUT PAGE LINKS MANAGER</summary><div style="padding-top:12px"><p class="muted">Add or edit the links displayed on the public About page: YouTube, Telegram, Instagram, WhatsApp and any other website.</p>
 <details class="admin-panel" style="margin:12px 0;padding:14px" id="linkCreateDetails">
 <summary style="cursor:pointer;font-weight:800;padding:8px">＋ ADD / EDIT LINK</summary>
@@ -109,7 +140,7 @@
 <details class="admin-panel" style="margin:12px 0;padding:14px" id="linkListDetails">
 <summary style="cursor:pointer;font-weight:800;padding:8px">☷ ALL LINKS</summary>
 <div class="admin-top"><h3>ALL LINKS</h3><button id="refreshLinks" class="btn outline" type="button">Refresh</button></div><div id="linksList"><p class="muted">Loading links…</p></div>
-</details></div></details><section class="admin-panel" id="studioAppManager"><h2>APPLICATIONS CATALOG MANAGER</h2><p class="muted">Add apps, upload their logos, publish APK releases and manage what appears on the public Download App page.</p>
+</details></div></details><details class="admin-compact-section" id="studioAppManager"><summary>APPLICATIONS CATALOG MANAGER</summary><div class="admin-compact-content"><h2>APPLICATIONS CATALOG MANAGER</h2><p class="muted">Add apps, upload their logos, publish APK releases and manage what appears on the public Download App page.</p>
 <details class="admin-panel" open style="margin:12px 0;padding:14px"><summary style="cursor:pointer;font-weight:800;padding:8px">＋ ADD / EDIT APPLICATION</summary>
 <form id="studioAppForm"><input id="studioAppId" type="hidden"><div class="admin-grid">
 <div class="admin-field"><label for="studioAppName">Application name *</label><input id="studioAppName" required maxlength="90" placeholder="e.g. MY NEW GAME"></div>
@@ -131,7 +162,7 @@
 <div class="admin-field"><label for="studioReleaseNotes">What's new</label><textarea id="studioReleaseNotes" placeholder="Release notes"></textarea></div>
 <div class="admin-field"><label for="studioReleaseStatus">Status</label><select id="studioReleaseStatus"><option value="published">Publish release</option><option value="draft">Save draft</option></select></div>
 </div><div class="admin-actions"><button class="btn primary" type="submit">Save App Release</button><button class="btn outline" type="button" id="studioReleaseReset">Clear</button></div><p id="studioReleaseMessage" class="muted" role="status"></p></form></details>
-<details class="admin-panel" style="margin:12px 0;padding:14px"><summary style="cursor:pointer;font-weight:800;padding:8px">☷ ALL APP RELEASES</summary><div class="admin-top"><h3>Release history</h3><button class="btn outline" type="button" id="studioAppsRefresh">Refresh</button></div><div id="studioReleasesList">Loading releases…</div></details></section>\n<section class="admin-panel"><div class="admin-top"><h2>ALL CREATIVE POSTS</h2><button id="refreshPosts" class="btn outline" type="button">Refresh</button></div><div id="postsList"><p class="muted">Loading posts…</p></div></section>
+<details class="admin-panel" style="margin:12px 0;padding:14px"><summary style="cursor:pointer;font-weight:800;padding:8px">☷ ALL APP RELEASES</summary><div class="admin-top"><h3>Release history</h3><button class="btn outline" type="button" id="studioAppsRefresh">Refresh</button></div><div id="studioReleasesList">Loading releases…</div></details></div></details>\n<details class="admin-compact-section"><summary>ALL CREATIVE POSTS</summary><div class="admin-compact-content"><div class="admin-top"><h2>ALL CREATIVE POSTS</h2><button id="refreshPosts" class="btn outline" type="button">Refresh</button></div><div id="postsList"><p class="muted">Loading posts…</p></div></div></details>
 </section></main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span data-year></span> SK ESPORTS</span><span>© SK PLAY STUDIO</span><a href="posts.html">Public posts</a></div></footer>
 <script src="assets/js/main.js"></script><script src="assets/js/supabase-config.js"></script><script type="module" src="assets/js/admin.js?v=20261207-wishesblog-finalfix"></script><script src="assets/js/supabase-config.js"></script><script type="module" src="assets/js/apps-admin.js?v=1"></script>
