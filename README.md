@@ -1,9 +1,12 @@
-# SK ESPORTS Official Website
+# SK PLAY STUDIO Official Website
 
-Mobile-first static website for SK ESPORTS BGMI tournaments.
+Mobile-first official SK PLAY STUDIO website for its application catalog, downloads, support and creator features.
 
 ## Files
-- `index.html` — home page
+- `index.html` — SK PLAY STUDIO home page with application search
+- `applications.html` — official application catalog
+- `app-super-block-blast.html` — SUPER BLOCK BLAST download and installation guide
+- `download.html` — SK ESPORTS app download, updates and BGMI guide
 - `updates.html` — announcements and future public results feed
 - `wish.html` — personalised New Year 2027 greeting with share links
 - `guide.html` — APK installation and tournament guide
