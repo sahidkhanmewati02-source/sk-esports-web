@@ -53,8 +53,8 @@ on conflict (id) do nothing;
 
 insert into public.studio_app_releases (app_id,version,apk_url,file_size,release_notes,status,published_at)
 values
-('super-block-blast','1.1.0','https://github.com/skplaystudio/block-blast-android/releases/download/v1.1.0/app-release.apk','45.9 MB','Official SUPER BLOCK BLAST release v1.1.0.','published',now()),
-('sk-esports','1.0.0','https://github.com/skplaystudio/sk-esports-app/releases/download/v1.0.0/app-release.apk','58.7 MB','Official SK ESPORTS release v1.0.0.','published',now())
+('super-block-blast','1.1.0','https://github.com/skplaystudio/block-blast-android/releases/download/v1.1.0/app-release.apk',null,'Official SUPER BLOCK BLAST release v1.1.0.','published',now()),
+('sk-esports','1.0.0','https://github.com/skplaystudio/sk-esports-app/releases/download/v1.0.0/app-release.apk',null,'Official SK ESPORTS release v1.0.0.','published',now())
 on conflict (app_id,version) do nothing;
 
 -- Reuse the existing site-media bucket for uploaded application logos.
